@@ -36,6 +36,25 @@ HINTS = [
     "Script \"Amen.\" / Owl Eyes \"Amen to that\": Whisper did not hear any \"Amen\" in the audio; no subtitle invented.",
     "~152.7 s \"Poor Desi\": script has \"poor son-of-a-bitch\"; audio unclear. Kept as heard: please confirm.",
 ]
+# line-by-line check against the script (Fitzgerald ch. 9 text the scenes follow) and both Whisper runs:
+# (time of first old word, first old word, number of old words, new text or "" = not subtitled, reason)
+EDITS = [
+    (18.6, 'shocks', 4, "shocks in my life to me.", "small.en heard 'to me' (script: 'shocks of my life to me')"),
+    (21.8, 'Oh,', 4, "I cannot come", "script 'I cannot come down now'; 'calm'/'come' sound alike; 'Oh' was a breath"),
+    (30.9, 'You', 5, "Yours truly, Meyer Wolfsheim.", "letter sign-off in the script; ASR 'You is truly made emotion'"),
+    (35.3, 'Gatsby', 4, "Gatsby's funeral will be tomorrow.", "script 'Gatsby's funeral is tomorrow'; audio has 'be' (small.en: 'video tomorrow')"),
+    (52.7, 'shoes', 1, "shoes?", "question"),
+    (58.4, 'I', 8, "I saw it in the Chicago newspaper.", "script line; same rhythm as ASR 'I thought they should come to the newspaper'"),
+    (60.4, 'with', 3, "", "ASR 'with all energy' is unclear (low confidence); not subtitled"),
+    (62.9, 'would', 1, "Would", "capital"), (66.5, 'no', 3, "No, thank you.", "punctuation"), (68.1, 'alright', 2, "Alright then.", "punctuation"),
+    (74.8, 'still', 1, "", "'still' unclear (small.en: 'steal'); not subtitled"),
+    (74.3, 'to', 1, "to...", "line trails off"),
+    (83.2, 'What', 3, "We were good friends.", "script 'We were close friends'; small.en 'We're good friends'"),
+    (91.4, 'Goodnight,', 3, "Goodnight, goodnight, baby.", "punctuation"),
+    (122.0, 'Mr.', 2, "Mr. Gatsby.", "name: ASR 'Mr. Kanski' / 'Mr. President'; script 'say goodbye to Jay Gatsby'"),
+    (148.7, "I'm", 2, "My God,", "script 'Why, my God! they used to go there by the hundreds'; small.en 'On God'"),
+    (152.7, 'Poor', 2, "", "ASR 'Poor Desi' / 'Or that's me'; script 'The poor son-of-a-bitch'; unclear, not subtitled"),
+]
 norm = lambda w: re.sub(r"[^a-z']", "", w.lower())
 
 
@@ -73,6 +92,19 @@ def build_words():
             if [norm(x["w"]) for x in words[i:i + len(b)]] == [norm(x) for x in b]:
                 words[i]["w"] = good; words[i]["e"] = words[i + len(b) - 1]["e"]; words[i]["fixed_from"] = bad
                 del words[i + 1:i + len(b)]; break
+    edits_done = []
+    for t, first, n, new, why in EDITS:
+        i = next((k for k, w in enumerate(words) if abs(w["s"] - t) < 0.6 and w["w"] == first and not w.get("edited")), None)
+        if i is None: print("EDIT NOT FOUND", t, new); continue
+        old = words[i:i + n]; s0, s1 = old[0]["s"], old[-1]["e"]; toks = new.split()
+        edits_done.append(dict(t=s0, old=" ".join(w["w"] for w in old), new=new or "(not subtitled)", why=why))
+        if not toks:
+            dropped.append(dict(s=s0, e=s1, text=" ".join(w["w"] for w in old), why=why)); del words[i:i + n]; continue
+        L = [len(x) + 1 for x in toks]; tt = s0; rep = []
+        for x, l in zip(toks, L):
+            d_ = (s1 - s0) * l / sum(L); rep.append(dict(w=x, s=round(tt, 3), e=round(tt + d_, 3), p=1.0, seg=old[0]["seg"], edited=True, fixed_from=" ".join(w["w"] for w in old))); tt += d_
+        words[i:i + n] = rep
+    json.dump(edits_done, open(os.path.join(WORK, "edits_done.json"), "w"), indent=1)
     # second opinion: diff against the other model
     disagree = set()
     if alt:
@@ -85,7 +117,7 @@ def build_words():
     act, floor = vad()
     for i, w in enumerate(words):
         w["key"] = norm(w["w"]) in {norm(k) for k in KEY}
-        w["uncertain"] = w["p"] < 0.5 or i in disagree
+        w["uncertain"] = (w["p"] < 0.5 or i in disagree) and not w.get("edited")
         # snap to VAD: start no earlier than speech onset, end no later than speech end
         a, b = int(w["s"] * 100), int(w["e"] * 100)
         seg = act[a:b + 1]
@@ -118,6 +150,23 @@ def chunks_of(words):
         cur.append(i)
         if re.search(r"[.?!]$", w["w"]) and not w["w"].endswith("Mr.") and len(" ".join(words[j]["w"] for j in cur)) > 18: flush()
     flush()
+    # no tiny fragments: a chunk of < 3 words (other than a shouted name) joins its neighbour if it fits
+    txt = lambda c: " ".join(words[j]["w"] for j in c)
+    k = 0
+    while k < len(out):
+        c = out[k]
+        if len(c) < 3 and not all(words[j]["w"].endswith("!") for j in c):
+            for nb in (k + 1, k - 1):
+                if 0 <= nb < len(out):
+                    a, b = (c, out[nb]) if nb > k else (out[nb], c)
+                    gap = words[b[0]]["s"] - words[a[-1]]["e"]
+                    cut = any(words[a[-1]]["s"] < x <= words[b[0]]["s"] for x in SCENE_CUTS)
+                    if gap < 0.9 and not cut and len(txt(a + b)) <= 2 * MAXC - 2:
+                        out[min(k, nb)] = a + b; del out[max(k, nb)]; k = max(0, min(k, nb) - 1); break
+            else:
+                k += 1; continue
+            continue
+        k += 1
     return out
 
 

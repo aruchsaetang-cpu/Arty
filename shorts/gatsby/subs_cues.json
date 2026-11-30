@@ -86,41 +86,53 @@
  },
  {
   "start": 18.59,
-  "end": 21.71,
-  "text": "shocks in my life. I / hardly can believe it.",
+  "end": 19.71,
+  "text": "shocks in my life to me.",
   "first_word": 18.62,
   "line_px": [
-   639,
-   725
+   814
   ],
   "max_px": 1680,
-  "last_word_end": 21.79,
+  "last_word_end": 19.63,
   "words": [
    31,
    32,
    33,
    34,
    35,
-   36,
+   36
+  ]
+ },
+ {
+  "start": 19.75,
+  "end": 21.71,
+  "text": "I hardly can believe it.",
+  "first_word": 19.78,
+  "line_px": [
+   758
+  ],
+  "max_px": 1680,
+  "last_word_end": 21.79,
+  "words": [
    37,
    38,
-   39
+   39,
+   40,
+   41
   ]
  },
  {
   "start": 21.75,
-  "end": 26.89,
-  "text": "Oh, I cannot calm down now as I / am tied up in some very important",
+  "end": 27.69,
+  "text": "I cannot come down now as I am tied / up in some very important business",
   "first_word": 21.78,
   "line_px": [
-   1107,
-   1192
+   1272,
+   1250
   ],
   "max_px": 1680,
-  "last_word_end": 26.97,
+  "last_word_end": 27.77,
   "words": [
-   40,
-   41,
    42,
    43,
    44,
@@ -133,23 +145,23 @@
    51,
    52,
    53,
-   54
+   54,
+   55,
+   56
   ]
  },
  {
-  "start": 26.93,
+  "start": 27.73,
   "end": 30.83,
-  "text": "business and cannot get / mixed up in this thing now.",
-  "first_word": 26.96,
+  "text": "and cannot get mixed / up in this thing now.",
+  "first_word": 27.76,
   "line_px": [
-   863,
-   926
+   758,
+   701
   ],
   "max_px": 1680,
   "last_word_end": 30.63,
   "words": [
-   55,
-   56,
    57,
    58,
    59,
@@ -157,21 +169,21 @@
    61,
    62,
    63,
-   64
+   64,
+   65
   ]
  },
  {
   "start": 30.87,
   "end": 33.3,
-  "text": "You is truly made emotion.",
+  "text": "Yours truly, Meyer Wolfsheim.",
   "first_word": 30.9,
   "line_px": [
-   927
+   1126
   ],
   "max_px": 1680,
   "last_word_end": 33.05,
   "words": [
-   65,
    66,
    67,
    68,
@@ -180,34 +192,23 @@
  },
  {
   "start": 33.83,
-  "end": 35.25,
-  "text": "Oh, Klipspringer?",
+  "end": 37.26,
+  "text": "Oh, Klipspringer? Gatsby's / funeral will be tomorrow.",
   "first_word": 33.86,
   "line_px": [
-   712
-  ],
-  "max_px": 1680,
-  "last_word_end": 35.07,
-  "words": [
-   70,
-   71
-  ]
- },
- {
-  "start": 35.29,
-  "end": 37.26,
-  "text": "Gatsby funeral be tomorrow.",
-  "first_word": 35.32,
-  "line_px": [
-   1175
+   1097,
+   998
   ],
   "max_px": 1680,
   "last_word_end": 37.01,
   "words": [
+   70,
+   71,
    72,
    73,
    74,
-   75
+   75,
+   76
   ]
  },
  {
@@ -222,14 +223,14 @@
   "max_px": 1680,
   "last_word_end": 39.84,
   "words": [
-   76,
    77,
    78,
    79,
    80,
    81,
    82,
-   83
+   83,
+   84
   ]
  },
  {
@@ -243,13 +244,13 @@
   "max_px": 1680,
   "last_word_end": 42.35,
   "words": [
-   84,
    85,
    86,
    87,
    88,
    89,
-   90
+   90,
+   91
   ]
  },
  {
@@ -263,8 +264,8 @@
   "max_px": 1680,
   "last_word_end": 43.25,
   "words": [
-   91,
-   92
+   92,
+   93
   ]
  },
  {
@@ -278,12 +279,12 @@
   "max_px": 1680,
   "last_word_end": 44.89,
   "words": [
-   93,
    94,
    95,
    96,
    97,
-   98
+   98,
+   99
   ]
  },
  {
@@ -297,12 +298,12 @@
   "max_px": 1680,
   "last_word_end": 46.93,
   "words": [
-   99,
    100,
    101,
    102,
    103,
-   104
+   104,
+   105
   ]
  },
  {
@@ -317,7 +318,6 @@
   "max_px": 1680,
   "last_word_end": 50.35,
   "words": [
-   105,
    106,
    107,
    108,
@@ -327,40 +327,28 @@
    112,
    113,
    114,
-   115
+   115,
+   116
   ]
  },
  {
   "start": 50.31,
-  "end": 53.27,
-  "text": "to bring you a tennis shoes",
+  "end": 54.49,
+  "text": "to bring you a tennis shoes? Hi,",
   "first_word": 50.34,
   "line_px": [
-   1022
-  ],
-  "max_px": 1680,
-  "last_word_end": 53.14,
-  "words": [
-   116,
-   117,
-   118,
-   119,
-   120,
-   121
-  ]
- },
- {
-  "start": 53.31,
-  "end": 54.49,
-  "text": "Hi,",
-  "first_word": 53.34,
-  "line_px": [
-   102
+   1179
   ],
   "max_px": 1680,
   "last_word_end": 54.45,
   "words": [
-   122
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123
   ]
  },
  {
@@ -374,38 +362,24 @@
   "max_px": 1680,
   "last_word_end": 55.87,
   "words": [
-   123,
    124,
-   125
+   125,
+   126
   ]
  },
  {
   "start": 56.33,
-  "end": 57.53,
-  "text": "Gatsby's son",
+  "end": 59.71,
+  "text": "Gatsby's son I saw it in / the Chicago newspaper.",
   "first_word": 56.36,
   "line_px": [
-   548
-  ],
-  "max_px": 1680,
-  "last_word_end": 57.28,
-  "words": [
-   126,
-   127
-  ]
- },
- {
-  "start": 58.34,
-  "end": 59.71,
-  "text": "I thought they should / come to the newspaper",
-  "first_word": 58.37,
-  "line_px": [
-   748,
-   827
+   882,
+   852
   ],
   "max_px": 1680,
   "last_word_end": 59.46,
   "words": [
+   127,
    128,
    129,
    130,
@@ -417,49 +391,49 @@
   ]
  },
  {
-  "start": 60.34,
-  "end": 61.97,
-  "text": "with all energy",
-  "first_word": 60.37,
-  "line_px": [
-   523
-  ],
-  "max_px": 1680,
-  "last_word_end": 61.72,
-  "words": [
-   136,
-   137,
-   138
-  ]
- },
- {
   "start": 62.83,
   "end": 65.37,
-  "text": "would you like a coffee?",
+  "text": "Would you like a coffee?",
   "first_word": 62.86,
   "line_px": [
-   841
+   849
   ],
   "max_px": 1680,
   "last_word_end": 65.12,
   "words": [
+   136,
+   137,
+   138,
    139,
-   140,
+   140
+  ]
+ },
+ {
+  "start": 66.45,
+  "end": 67.63,
+  "text": "No, thank you.",
+  "first_word": 66.48,
+  "line_px": [
+   504
+  ],
+  "max_px": 1680,
+  "last_word_end": 67.38,
+  "words": [
    141,
    142,
    143
   ]
  },
  {
-  "start": 66.45,
-  "end": 67.63,
-  "text": "no thank you",
-  "first_word": 66.48,
+  "start": 68.07,
+  "end": 70.223,
+  "text": "Alright then. coffee?",
+  "first_word": 68.1,
   "line_px": [
-   458
+   731
   ],
   "max_px": 1680,
-  "last_word_end": 67.38,
+  "last_word_end": 70.13,
   "words": [
    144,
    145,
@@ -467,53 +441,23 @@
   ]
  },
  {
-  "start": 68.07,
-  "end": 70.223,
-  "text": "alright then coffee?",
-  "first_word": 68.1,
-  "line_px": [
-   699
-  ],
-  "max_px": 1680,
-  "last_word_end": 70.13,
-  "words": [
-   147,
-   148,
-   149
-  ]
- },
- {
   "start": 72.17,
-  "end": 74.69,
-  "text": "I don't know what you want to",
+  "end": 75.02,
+  "text": "I don't know what you want to...",
   "first_word": 72.2,
   "line_px": [
-   1045
+   1103
   ],
   "max_px": 1680,
   "last_word_end": 74.77,
   "words": [
+   147,
+   148,
+   149,
    150,
    151,
    152,
-   153,
-   154,
-   155,
-   156
-  ]
- },
- {
-  "start": 74.73,
-  "end": 75.63,
-  "text": "still",
-  "first_word": 74.76,
-  "line_px": [
-   141
-  ],
-  "max_px": 1680,
-  "last_word_end": 75.06,
-  "words": [
-   157
+   153
   ]
  },
  {
@@ -527,28 +471,29 @@
   "max_px": 1680,
   "last_word_end": 82.23,
   "words": [
+   154,
+   155,
+   156,
+   157,
    158,
-   159,
-   160,
-   161,
-   162,
-   163
+   159
   ]
  },
  {
   "start": 83.13,
   "end": 84.05,
-  "text": "What good friends?",
+  "text": "We were good friends.",
   "first_word": 83.16,
   "line_px": [
-   702
+   788
   ],
   "max_px": 1680,
   "last_word_end": 83.8,
   "words": [
-   164,
-   165,
-   166
+   160,
+   161,
+   162,
+   163
   ]
  },
  {
@@ -562,13 +507,13 @@
   "max_px": 1680,
   "last_word_end": 87.02,
   "words": [
+   164,
+   165,
+   166,
    167,
    168,
    169,
-   170,
-   171,
-   172,
-   173
+   170
   ]
  },
  {
@@ -582,9 +527,9 @@
   "max_px": 1680,
   "last_word_end": 89.09,
   "words": [
-   174,
-   175,
-   176
+   171,
+   172,
+   173
   ]
  },
  {
@@ -598,26 +543,26 @@
   "max_px": 1680,
   "last_word_end": 90.94,
   "words": [
-   177,
-   178,
-   179,
-   180
+   174,
+   175,
+   176,
+   177
   ]
  },
  {
   "start": 91.41,
-  "end": 92.48,
-  "text": "Goodnight, Goodnight baby.",
+  "end": 92.857,
+  "text": "Goodnight, goodnight, baby.",
   "first_word": 91.44,
   "line_px": [
-   983
+   994
   ],
   "max_px": 1680,
-  "last_word_end": 92.23,
+  "last_word_end": 92.78,
   "words": [
-   181,
-   182,
-   183
+   178,
+   179,
+   180
   ]
  },
  {
@@ -631,7 +576,7 @@
   "max_px": 1680,
   "last_word_end": 95.87,
   "words": [
-   184
+   181
   ]
  },
  {
@@ -645,7 +590,7 @@
   "max_px": 1680,
   "last_word_end": 97.75,
   "words": [
-   185
+   182
   ]
  },
  {
@@ -659,7 +604,7 @@
   "max_px": 1680,
   "last_word_end": 98.83,
   "words": [
-   186
+   183
   ]
  },
  {
@@ -673,7 +618,7 @@
   "max_px": 1680,
   "last_word_end": 100.72,
   "words": [
-   187
+   184
   ]
  },
  {
@@ -687,7 +632,7 @@
   "max_px": 1680,
   "last_word_end": 102.83,
   "words": [
-   188
+   185
   ]
  },
  {
@@ -701,7 +646,7 @@
   "max_px": 1680,
   "last_word_end": 105.03,
   "words": [
-   189
+   186
   ]
  },
  {
@@ -715,10 +660,10 @@
   "max_px": 1680,
   "last_word_end": 109.06,
   "words": [
-   190,
-   191,
-   192,
-   193
+   187,
+   188,
+   189,
+   190
   ]
  },
  {
@@ -732,10 +677,10 @@
   "max_px": 1680,
   "last_word_end": 111.89,
   "words": [
-   194,
-   195,
-   196,
-   197
+   191,
+   192,
+   193,
+   194
   ]
  },
  {
@@ -749,36 +694,36 @@
   "max_px": 1680,
   "last_word_end": 116.81,
   "words": [
+   195,
+   196,
+   197,
    198,
    199,
-   200,
-   201,
-   202,
-   203
+   200
   ]
  },
  {
   "start": 117.1,
   "end": 122.94,
-  "text": "We are here today to say / goodbye to Mr. Kanski.",
+  "text": "We are here today to say / goodbye to Mr. Gatsby.",
   "first_word": 117.13,
   "line_px": [
    859,
-   859
+   915
   ],
   "max_px": 1680,
   "last_word_end": 122.69,
   "words": [
+   201,
+   202,
+   203,
    204,
    205,
    206,
    207,
    208,
    209,
-   210,
-   211,
-   212,
-   213
+   210
   ]
  },
  {
@@ -793,6 +738,9 @@
   "max_px": 1680,
   "last_word_end": 126.82,
   "words": [
+   211,
+   212,
+   213,
    214,
    215,
    216,
@@ -801,10 +749,7 @@
    219,
    220,
    221,
-   222,
-   223,
-   224,
-   225
+   222
   ]
  },
  {
@@ -819,16 +764,16 @@
   "max_px": 1680,
   "last_word_end": 130.63,
   "words": [
+   223,
+   224,
+   225,
    226,
    227,
    228,
    229,
    230,
    231,
-   232,
-   233,
-   234,
-   235
+   232
   ]
  },
  {
@@ -842,12 +787,12 @@
   "max_px": 1680,
   "last_word_end": 132.98,
   "words": [
+   233,
+   234,
+   235,
    236,
    237,
-   238,
-   239,
-   240,
-   241
+   238
   ]
  },
  {
@@ -861,12 +806,12 @@
   "max_px": 1680,
   "last_word_end": 134.36,
   "words": [
+   239,
+   240,
+   241,
    242,
    243,
-   244,
-   245,
-   246,
-   247
+   244
   ]
  },
  {
@@ -880,10 +825,10 @@
   "max_px": 1680,
   "last_word_end": 135.08,
   "words": [
-   248,
-   249,
-   250,
-   251
+   245,
+   246,
+   247,
+   248
   ]
  },
  {
@@ -897,9 +842,9 @@
   "max_px": 1680,
   "last_word_end": 135.38,
   "words": [
-   252,
-   253,
-   254
+   249,
+   250,
+   251
   ]
  },
  {
@@ -913,8 +858,8 @@
   "max_px": 1680,
   "last_word_end": 137.0,
   "words": [
-   255,
-   256
+   252,
+   253
   ]
  },
  {
@@ -928,14 +873,14 @@
   "max_px": 1680,
   "last_word_end": 144.1,
   "words": [
+   254,
+   255,
+   256,
    257,
    258,
    259,
    260,
-   261,
-   262,
-   263,
-   264
+   261
   ]
  },
  {
@@ -949,80 +894,52 @@
   "max_px": 1680,
   "last_word_end": 146.04,
   "words": [
+   262,
+   263,
+   264,
    265,
    266,
-   267,
+   267
+  ]
+ },
+ {
+  "start": 146.38,
+  "end": 148.59,
+  "text": "Ah, almost, almost.",
+  "first_word": 146.41,
+  "line_px": [
+   680
+  ],
+  "max_px": 1680,
+  "last_word_end": 148.34,
+  "words": [
    268,
    269,
    270
   ]
  },
  {
-  "start": 146.38,
-  "end": 147.73,
-  "text": "Ah, almost,",
-  "first_word": 146.41,
-  "line_px": [
-   404
-  ],
-  "max_px": 1680,
-  "last_word_end": 147.48,
-  "words": [
-   271,
-   272
-  ]
- },
- {
-  "start": 148.31,
-  "end": 148.65,
-  "text": "almost.",
-  "first_word": 148.34,
-  "line_px": [
-   272
-  ],
-  "max_px": 1680,
-  "last_word_end": 148.34,
-  "words": [
-   273
-  ]
- },
- {
   "start": 148.69,
   "end": 150.87,
-  "text": "I'm glad people used to / come here by the hundreds.",
+  "text": "My God, people used to / come here by the hundreds.",
   "first_word": 148.72,
   "line_px": [
-   805,
+   817,
    973
   ],
   "max_px": 1680,
   "last_word_end": 150.62,
   "words": [
+   271,
+   272,
+   273,
    274,
    275,
    276,
    277,
    278,
    279,
-   280,
-   281,
-   282,
-   283
-  ]
- },
- {
-  "start": 152.65,
-  "end": 153.55,
-  "text": "Poor Desi.",
-  "first_word": 152.68,
-  "line_px": [
-   358
-  ],
-  "max_px": 1680,
-  "last_word_end": 153.01,
-  "words": [
-   284,
-   285
+   280
   ]
  }
 ]

@@ -118,7 +118,8 @@
    "prob": 0.171,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "alt_model": "room"
   },
   {
    "w": "to",
@@ -285,38 +286,63 @@
   {
    "w": "shocks",
    "start": 18.62,
-   "end": 19.05,
-   "prob": 0.333,
+   "end": 18.9,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "NICK"
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "alt_model": "talks",
+   "fixed_from": "shocks in my life."
   },
   {
    "w": "in",
-   "start": 19.04,
-   "end": 19.31,
-   "prob": 0.825,
+   "start": 18.89,
+   "end": 19.03,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "fixed_from": "shocks in my life."
   },
   {
    "w": "my",
-   "start": 19.3,
-   "end": 19.38,
-   "prob": 0.998,
+   "start": 19.02,
+   "end": 19.15,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "fixed_from": "shocks in my life."
   },
   {
-   "w": "life.",
-   "start": 19.36,
-   "end": 19.63,
-   "prob": 0.998,
+   "w": "life",
+   "start": 19.14,
+   "end": 19.35,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "fixed_from": "shocks in my life."
+  },
+  {
+   "w": "to",
+   "start": 19.34,
+   "end": 19.47,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "fixed_from": "shocks in my life."
+  },
+  {
+   "w": "me.",
+   "start": 19.46,
+   "end": 19.63,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "fixed_from": "shocks in my life."
   },
   {
    "w": "I",
@@ -364,40 +390,35 @@
    "speaker_guess": "NICK"
   },
   {
-   "w": "Oh,",
-   "start": 21.78,
-   "end": 22.69,
-   "prob": 0.208,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "NICK"
-  },
-  {
    "w": "I",
-   "start": 22.68,
-   "end": 22.76,
-   "prob": 0.38,
+   "start": 21.78,
+   "end": 22.04,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "NICK"
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "fixed_from": "Oh, I cannot calm"
   },
   {
    "w": "cannot",
-   "start": 22.68,
-   "end": 23.13,
-   "prob": 0.839,
+   "start": 22.03,
+   "end": 22.93,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "fixed_from": "Oh, I cannot calm"
   },
   {
-   "w": "calm",
-   "start": 23.12,
+   "w": "come",
+   "start": 22.92,
    "end": 23.57,
-   "prob": 0.657,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "alt_model": "calm",
+   "fixed_from": "Oh, I cannot calm"
   },
   {
    "w": "down",
@@ -514,7 +535,8 @@
    "prob": 0.444,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "alt_model": "I"
   },
   {
    "w": "cannot",
@@ -589,49 +611,48 @@
    "speaker_guess": "NICK"
   },
   {
-   "w": "You",
+   "w": "Yours",
    "start": 30.9,
-   "end": 30.98,
-   "prob": 0.761,
+   "end": 31.33,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "alt_model": "You used to be. You made your most of it.",
+   "fixed_from": "You is truly made emotion."
   },
   {
-   "w": "is",
-   "start": 30.9,
-   "end": 31.21,
-   "prob": 0.472,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "NICK"
-  },
-  {
-   "w": "truly",
-   "start": 31.2,
-   "end": 31.75,
-   "prob": 0.944,
+   "w": "truly,",
+   "start": 31.32,
+   "end": 31.83,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "alt_model": "You used to be. You made your most of it.",
+   "fixed_from": "You is truly made emotion."
   },
   {
-   "w": "made",
-   "start": 31.74,
-   "end": 32.45,
-   "prob": 0.208,
+   "w": "Meyer",
+   "start": 31.82,
+   "end": 32.26,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "NICK"
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "alt_model": "You used to be. You made your most of it.",
+   "fixed_from": "You is truly made emotion."
   },
   {
-   "w": "emotion.",
-   "start": 32.44,
+   "w": "Wolfsheim.",
+   "start": 32.25,
    "end": 33.05,
-   "prob": 0.425,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "NICK"
+   "prob": 1.0,
+   "key": true,
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "alt_model": "You used to be. You made your most of it.",
+   "fixed_from": "You is truly made emotion."
   },
   {
    "w": "Oh,",
@@ -648,45 +669,63 @@
    "end": 35.07,
    "prob": 0.51,
    "key": true,
-   "uncertain": false,
+   "uncertain": true,
    "speaker_guess": "NICK",
+   "alt_model": "Cliff's made a Gatsby",
    "fixed_from": "click spring up."
   },
   {
-   "w": "Gatsby",
+   "w": "Gatsby's",
    "start": 35.32,
-   "end": 35.71,
-   "prob": 0.709,
+   "end": 35.76,
+   "prob": 1.0,
    "key": true,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "alt_model": "Cliff's made a Gatsby",
+   "fixed_from": "Gatsby funeral be tomorrow."
   },
   {
    "w": "funeral",
-   "start": 35.7,
-   "end": 36.23,
-   "prob": 0.545,
+   "start": 35.75,
+   "end": 36.14,
+   "prob": 1.0,
    "key": true,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "fixed_from": "Gatsby funeral be tomorrow."
+  },
+  {
+   "w": "will",
+   "start": 36.13,
+   "end": 36.38,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "alt_model": "video",
+   "fixed_from": "Gatsby funeral be tomorrow."
   },
   {
    "w": "be",
-   "start": 36.22,
-   "end": 36.73,
-   "prob": 0.541,
+   "start": 36.37,
+   "end": 36.53,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "alt_model": "video",
+   "fixed_from": "Gatsby funeral be tomorrow."
   },
   {
    "w": "tomorrow.",
-   "start": 36.72,
+   "start": 36.52,
    "end": 37.01,
-   "prob": 0.939,
+   "prob": 1.0,
    "key": true,
    "uncertain": false,
-   "speaker_guess": "NICK"
+   "speaker_guess": "NICK",
+   "fixed_from": "Gatsby funeral be tomorrow."
   },
   {
    "w": "Be",
@@ -991,8 +1030,9 @@
    "end": 48.77,
    "prob": 0.65,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "NICK"
+   "uncertain": true,
+   "speaker_guess": "NICK",
+   "alt_model": "going to"
   },
   {
    "w": "come",
@@ -1094,13 +1134,14 @@
    "speaker_guess": "NICK"
   },
   {
-   "w": "shoes",
+   "w": "shoes?",
    "start": 52.74,
    "end": 53.14,
-   "prob": 0.497,
+   "prob": 1.0,
    "key": true,
-   "uncertain": true,
-   "speaker_guess": "NICK"
+   "uncertain": false,
+   "speaker_guess": "NICK",
+   "fixed_from": "shoes"
   },
   {
    "w": "Hi,",
@@ -1135,8 +1176,9 @@
    "end": 55.87,
    "prob": 0.593,
    "key": true,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
    "w": "Gatsby's",
@@ -1144,8 +1186,9 @@
    "end": 57.21,
    "prob": 0.525,
    "key": true,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
    "w": "son",
@@ -1153,116 +1196,97 @@
    "end": 57.28,
    "prob": 0.544,
    "key": true,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
    "w": "I",
+   "start": 58.04,
+   "end": 58.141,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "I thought they should come to the newspaper"
+  },
+  {
+   "w": "saw",
+   "start": 58.141,
+   "end": 58.342,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "I thought they should come to the newspaper"
+  },
+  {
+   "w": "it",
    "start": 58.37,
-   "end": 58.57,
-   "prob": 0.122,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "thought",
-   "start": 58.56,
-   "end": 58.64,
-   "prob": 0.408,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "they",
-   "start": 58.58,
-   "end": 58.73,
-   "prob": 0.125,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "should",
-   "start": 58.72,
-   "end": 58.87,
-   "prob": 0.785,
+   "end": 58.5,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "I thought they should come to the newspaper"
   },
   {
-   "w": "come",
-   "start": 58.86,
-   "end": 59.03,
-   "prob": 0.436,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "to",
-   "start": 59.02,
-   "end": 59.17,
-   "prob": 0.524,
+   "w": "in",
+   "start": 58.49,
+   "end": 58.65,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "I thought they should come to the newspaper"
   },
   {
    "w": "the",
-   "start": 59.16,
-   "end": 59.27,
-   "prob": 0.659,
+   "start": 58.64,
+   "end": 58.85,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "I thought they should come to the newspaper"
   },
   {
-   "w": "newspaper",
-   "start": 59.26,
+   "w": "Chicago",
+   "start": 58.84,
+   "end": 59.25,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "I thought they should come to the newspaper"
+  },
+  {
+   "w": "newspaper.",
+   "start": 59.24,
    "end": 59.46,
-   "prob": 0.205,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "with",
-   "start": 60.37,
-   "end": 60.93,
-   "prob": 0.109,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "all",
-   "start": 60.92,
-   "end": 61.21,
-   "prob": 0.614,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "I thought they should come to the newspaper"
   },
   {
-   "w": "energy",
-   "start": 61.2,
-   "end": 61.72,
-   "prob": 0.202,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "would",
+   "w": "Would",
    "start": 62.86,
    "end": 63.58,
-   "prob": 0.131,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "would"
   },
   {
    "w": "you",
@@ -1270,8 +1294,9 @@
    "end": 63.88,
    "prob": 0.983,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
    "w": "like",
@@ -1279,8 +1304,9 @@
    "end": 64.19,
    "prob": 0.997,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
    "w": "a",
@@ -1288,8 +1314,9 @@
    "end": 64.29,
    "prob": 0.939,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
    "w": "coffee?",
@@ -1297,53 +1324,64 @@
    "end": 65.12,
    "prob": 0.939,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
-   "w": "no",
+   "w": "No,",
    "start": 66.48,
-   "end": 66.82,
-   "prob": 0.301,
+   "end": 66.73,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "no thank you"
   },
   {
    "w": "thank",
-   "start": 66.81,
+   "start": 66.72,
    "end": 67.02,
-   "prob": 0.597,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "no thank you"
   },
   {
-   "w": "you",
-   "start": 67.02,
+   "w": "you.",
+   "start": 67.08,
    "end": 67.38,
-   "prob": 0.99,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "no thank you"
   },
   {
-   "w": "alright",
+   "w": "Alright",
    "start": 68.1,
-   "end": 68.46,
-   "prob": 0.257,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "then",
-   "start": 68.46,
-   "end": 69.76,
-   "prob": 0.922,
+   "end": 69.049,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "alright then"
+  },
+  {
+   "w": "then.",
+   "start": 69.049,
+   "end": 69.76,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
+   "fixed_from": "alright then"
   },
   {
    "w": "coffee?",
@@ -1352,7 +1390,8 @@
    "prob": 0.497,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats."
   },
   {
    "w": "I",
@@ -1396,8 +1435,9 @@
    "end": 73.65,
    "prob": 0.617,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "you're going"
   },
   {
    "w": "want",
@@ -1405,26 +1445,19 @@
    "end": 74.27,
    "prob": 0.563,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "you're going"
   },
   {
-   "w": "to",
+   "w": "to...",
    "start": 74.26,
    "end": 74.77,
-   "prob": 0.382,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
-  },
-  {
-   "w": "still",
-   "start": 74.76,
-   "end": 75.06,
-   "prob": 0.045,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "fixed_from": "to"
   },
   {
    "w": "Were",
@@ -1481,31 +1514,46 @@
    "speaker_guess": "HENRY GATZ / NICK"
   },
   {
-   "w": "What",
+   "w": "We",
    "start": 83.16,
-   "end": 83.39,
-   "prob": 0.531,
+   "end": 83.25,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "We're",
+   "fixed_from": "What good friends?"
+  },
+  {
+   "w": "were",
+   "start": 83.24,
+   "end": 83.4,
+   "prob": 1.0,
+   "key": false,
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "We're",
+   "fixed_from": "What good friends?"
   },
   {
    "w": "good",
-   "start": 83.38,
+   "start": 83.39,
    "end": 83.49,
-   "prob": 0.959,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "fixed_from": "What good friends?"
   },
   {
-   "w": "friends?",
-   "start": 83.52,
+   "w": "friends.",
+   "start": 83.538,
    "end": 83.8,
-   "prob": 0.871,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "fixed_from": "What good friends?"
   },
   {
    "w": "Jimmy",
@@ -1567,8 +1615,9 @@
    "end": 87.02,
    "prob": 0.558,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "day. It's the second day, please."
   },
   {
    "w": "No,",
@@ -1603,8 +1652,9 @@
    "end": 90.26,
    "prob": 0.864,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "I'm impressed."
   },
   {
    "w": "a",
@@ -1612,8 +1662,9 @@
    "end": 90.4,
    "prob": 0.994,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "I'm impressed."
   },
   {
    "w": "good",
@@ -1630,35 +1681,41 @@
    "end": 90.94,
    "prob": 0.991,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "night,"
   },
   {
    "w": "Goodnight,",
    "start": 91.44,
-   "end": 91.59,
-   "prob": 0.718,
+   "end": 91.97,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "night,",
+   "fixed_from": "Goodnight, Goodnight baby."
   },
   {
-   "w": "Goodnight",
-   "start": 91.66,
-   "end": 91.99,
-   "prob": 0.204,
+   "w": "goodnight,",
+   "start": 91.96,
+   "end": 92.23,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": false,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "night,",
+   "fixed_from": "Goodnight, Goodnight baby."
   },
   {
    "w": "baby.",
-   "start": 91.98,
-   "end": 92.23,
-   "prob": 0.629,
+   "start": 92.493,
+   "end": 92.78,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "fixed_from": "Goodnight, Goodnight baby."
   },
   {
    "w": "Jimmy!",
@@ -1666,8 +1723,9 @@
    "end": 95.87,
    "prob": 0.693,
    "key": true,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Daddy! Daddy!"
   },
   {
    "w": "Jimmy!",
@@ -1675,8 +1733,9 @@
    "end": 97.75,
    "prob": 0.554,
    "key": true,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "uncertain": true,
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Daddy! Daddy!"
   },
   {
    "w": "Jimmy!",
@@ -1685,7 +1744,8 @@
    "prob": 0.263,
    "key": true,
    "uncertain": true,
-   "speaker_guess": "HENRY GATZ / NICK"
+   "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Daddy! Daddy!"
   },
   {
    "w": "Jimmy!",
@@ -1729,8 +1789,9 @@
    "end": 108.79,
    "prob": 0.623,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "buddy, sir."
   },
   {
    "w": "is",
@@ -1738,8 +1799,9 @@
    "end": 108.97,
    "prob": 0.908,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "buddy, sir."
   },
   {
    "w": "he?",
@@ -1748,7 +1810,8 @@
    "prob": 0.194,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "buddy, sir."
   },
   {
    "w": "Hello,",
@@ -1792,8 +1855,9 @@
    "end": 114.46,
    "prob": 0.662,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "(nothing)"
   },
   {
    "w": "I",
@@ -1801,8 +1865,9 @@
    "end": 114.91,
    "prob": 0.802,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "(nothing)"
   },
   {
    "w": "think",
@@ -1810,8 +1875,9 @@
    "end": 115.17,
    "prob": 0.972,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "(nothing)"
   },
   {
    "w": "this",
@@ -1819,8 +1885,9 @@
    "end": 115.44,
    "prob": 0.709,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "(nothing)"
   },
   {
    "w": "is",
@@ -1828,8 +1895,9 @@
    "end": 115.91,
    "prob": 0.953,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "(nothing)"
   },
   {
    "w": "it.",
@@ -1838,7 +1906,8 @@
    "prob": 0.435,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "(nothing)"
   },
   {
    "w": "We",
@@ -1873,8 +1942,9 @@
    "end": 120.99,
    "prob": 0.757,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "to get"
   },
   {
    "w": "to",
@@ -1915,20 +1985,23 @@
   {
    "w": "Mr.",
    "start": 121.96,
-   "end": 122.25,
-   "prob": 0.591,
+   "end": 122.24,
+   "prob": 1.0,
    "key": false,
    "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "fixed_from": "Mr. Kanski."
   },
   {
-   "w": "Kanski.",
-   "start": 122.52,
+   "w": "Gatsby.",
+   "start": 122.23,
    "end": 122.69,
-   "prob": 0.123,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "prob": 1.0,
+   "key": true,
+   "uncertain": false,
+   "speaker_guess": "MINISTER",
+   "alt_model": "President. It",
+   "fixed_from": "Mr. Kanski."
   },
   {
    "w": "He",
@@ -1936,8 +2009,9 @@
    "end": 123.12,
    "prob": 0.797,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "President. It"
   },
   {
    "w": "was",
@@ -1955,7 +2029,8 @@
    "prob": 0.469,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "a great time to give you more time"
   },
   {
    "w": "thankful",
@@ -1964,7 +2039,8 @@
    "prob": 0.37,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "a great time to give you more time"
   },
   {
    "w": "that",
@@ -1973,7 +2049,8 @@
    "prob": 0.286,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "a great time to give you more time"
   },
   {
    "w": "he",
@@ -1981,8 +2058,9 @@
    "end": 124.75,
    "prob": 0.538,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "a great time to give you more time"
   },
   {
    "w": "could",
@@ -1991,7 +2069,8 @@
    "prob": 0.098,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "a great time to give you more time"
   },
   {
    "w": "work",
@@ -2000,7 +2079,8 @@
    "prob": 0.371,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "a great time to give you more time"
   },
   {
    "w": "hard",
@@ -2008,8 +2088,9 @@
    "end": 125.89,
    "prob": 0.957,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "a great time to give you more time"
   },
   {
    "w": "to",
@@ -2116,8 +2197,9 @@
    "end": 130.07,
    "prob": 0.95,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "we have,"
   },
   {
    "w": "had,",
@@ -2125,8 +2207,9 @@
    "end": 130.63,
    "prob": 0.643,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "we have,"
   },
   {
    "w": "but",
@@ -2143,8 +2226,9 @@
    "end": 131.55,
    "prob": 0.635,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "the money"
   },
   {
    "w": "he",
@@ -2152,8 +2236,9 @@
    "end": 131.75,
    "prob": 0.989,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "the money"
   },
   {
    "w": "is",
@@ -2207,7 +2292,8 @@
    "prob": 0.467,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "him,",
@@ -2215,8 +2301,9 @@
    "end": 133.82,
    "prob": 0.912,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "he",
@@ -2225,7 +2312,8 @@
    "prob": 0.296,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "knows.",
@@ -2233,8 +2321,9 @@
    "end": 134.36,
    "prob": 0.561,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "And",
@@ -2243,7 +2332,8 @@
    "prob": 0.387,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "he",
@@ -2251,8 +2341,9 @@
    "end": 135.01,
    "prob": 0.87,
    "key": false,
-   "uncertain": false,
-   "speaker_guess": "MINISTER"
+   "uncertain": true,
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "really",
@@ -2261,7 +2352,8 @@
    "prob": 0.164,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "knows.",
@@ -2270,7 +2362,8 @@
    "prob": 0.119,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "need them most. May"
   },
   {
    "w": "The",
@@ -2288,7 +2381,8 @@
    "prob": 0.438,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "President please come in."
   },
   {
    "w": "is,",
@@ -2297,7 +2391,8 @@
    "prob": 0.235,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "President please come in."
   },
   {
    "w": "I'm",
@@ -2306,7 +2401,8 @@
    "prob": 0.292,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "President please come in."
   },
   {
    "w": "here.",
@@ -2315,7 +2411,8 @@
    "prob": 0.109,
    "key": false,
    "uncertain": true,
-   "speaker_guess": "MINISTER"
+   "speaker_guess": "MINISTER",
+   "alt_model": "President please come in."
   },
   {
    "w": "Nobody",
@@ -2471,22 +2568,25 @@
    "speaker_guess": "OWL EYES / NICK"
   },
   {
-   "w": "I'm",
+   "w": "My",
    "start": 148.72,
-   "end": 148.92,
-   "prob": 0.194,
+   "end": 148.85,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "OWL EYES / NICK"
+   "uncertain": false,
+   "speaker_guess": "OWL EYES / NICK",
+   "alt_model": "On",
+   "fixed_from": "I'm glad"
   },
   {
-   "w": "glad",
-   "start": 148.91,
+   "w": "God,",
+   "start": 148.84,
    "end": 149.07,
-   "prob": 0.323,
+   "prob": 1.0,
    "key": false,
-   "uncertain": true,
-   "speaker_guess": "OWL EYES / NICK"
+   "uncertain": false,
+   "speaker_guess": "OWL EYES / NICK",
+   "fixed_from": "I'm glad"
   },
   {
    "w": "people",
@@ -2559,24 +2659,6 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "OWL EYES / NICK"
-  },
-  {
-   "w": "Poor",
-   "start": 152.68,
-   "end": 152.83,
-   "prob": 0.828,
-   "key": false,
-   "uncertain": false,
-   "speaker_guess": "OWL EYES / NICK"
-  },
-  {
-   "w": "Desi.",
-   "start": 152.82,
-   "end": 153.01,
-   "prob": 0.227,
-   "key": false,
-   "uncertain": true,
-   "speaker_guess": "OWL EYES / NICK"
   }
  ],
  "dropped": [
@@ -2585,6 +2667,24 @@
    "e": 78.72,
    "text": "Gats, Gats, Gats, Gats, Gats, Gats, Gats",
    "why": "repeated-token loop (Whisper hallucination on murmur/noise)"
+  },
+  {
+   "s": 60.34,
+   "e": 61.98,
+   "text": "with all energy",
+   "why": "ASR 'with all energy' is unclear (low confidence); not subtitled"
+  },
+  {
+   "s": 74.76,
+   "e": 75.06,
+   "text": "still",
+   "why": "'still' unclear (small.en: 'steal'); not subtitled"
+  },
+  {
+   "s": 152.68,
+   "e": 153.28,
+   "text": "Poor Desi.",
+   "why": "ASR 'Poor Desi' / 'Or that's me'; script 'The poor son-of-a-bitch'; unclear, not subtitled"
   }
  ]
 }
