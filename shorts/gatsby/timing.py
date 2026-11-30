@@ -6,10 +6,10 @@ INTRO = dict(
     N=129,        # 4.30 s
     BG_IN=13,     # 0.40 s of pure black, then the haze / light shafts fade in
     BG_FULL=34,
-    HIT=37,       # title cuts in at enormous scale (boom)
-    ZOOM0=43,     # rapid zoom-out starts (whoosh)
-    LAND=53,      # zoom-out reaches its overshoot (soft impact, shimmer)
-    SETTLE=61,    # lockup settled
+    HIT=37,       # title cuts in at enormous scale (= main boom of the reference sound)
+    ZOOM0=47,     # rapid zoom-out starts (ref sound's sweep; 10 frames after the hit, as in the reference)
+    LAND=57,      # zoom-out reaches its overshoot
+    SETTLE=64,    # lockup settled
     FADE0=100,    # dip to black ...
     FADE1=118,    # ... fully black from here to the end (film starts after)
 )

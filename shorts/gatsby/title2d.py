@@ -21,7 +21,7 @@ def sm(x):
 # ------------------------------------------------------------------ background
 def read_bg(start, dur, n, slow=1.0):
     """n frames of 1920x1080 float RGB from the film (separate decode; the film file is untouched)."""
-    vf = f"setpts={slow}*PTS,fps=30,scale={W}:{H}:flags=lanczos"
+    vf = f"setpts={slow}*PTS,{'framerate=30' if slow > 1 else 'fps=30'},scale={W}:{H}:flags=lanczos"
     cmd = ["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(dur), "-i", SRC, "-vf", vf,
            "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout

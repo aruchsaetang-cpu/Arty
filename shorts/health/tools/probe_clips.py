@@ -1,5 +1,5 @@
 """A. Inspect every raw clip: ffprobe facts -> clips.json, 16 kHz mono wav for Whisper, low-res SDR proxy, contact sheet.
-Resumable (skips outputs that exist).   python3 shorts/health/tools/inspect.py"""
+Resumable (skips outputs that exist).   python3 shorts/health/tools/probe_clips.py"""
 import glob, json, os, subprocess
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(HERE, "../../local_refs/health/raw")

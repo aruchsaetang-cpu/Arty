@@ -1,4 +1,5 @@
-"""Synthesized cinematic sound for the GATSBY FUNERAL intro (numpy only, 48 kHz stereo).
+"""Sound for the GATSBY FUNERAL intro = the reference video's own audio, aligned to the title hit (main()).
+The synth helpers below are used by sfx_outro.py (48 kHz stereo).
   python3 shorts/gatsby/sfx_intro.py  -> shorts/gatsby/out/intro.wav
 Sync (frames, 30 fps, see timing.py): sub rise in the black -> BOOM on HIT (title cut-in) ->
 whoosh ZOOM0..LAND (zoom-out) -> soft impact + shimmer tail on LAND -> fade to silence by FADE1."""
@@ -82,38 +83,36 @@ def write(path, buf):
     print("wrote", path, f"{len(buf) / SR:.3f}s peak -1.5 dBFS")
 
 
+REF = os.path.join(HERE, "..", "..", "local_refs", "gatsby", "ref.mp4")   # user's reference (local only)
+REF_HIT = 0.636     # measured: strongest low-band onset of the reference sound (spectral flux, 5 ms hop)
+REF_PRE = 0.326     # measured: earlier transient (the reference's cut to black)
+
+
+def load_ref():
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", REF, "-vn", "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+
+
 def main():
+    """The intro uses the reference video's own sound (user request), placed unchanged (no speed/pitch change)
+    so its main hit lands on the title cut-in frame HIT; picture timing was retimed to the sound."""
     T = INTRO
-    total = T["N"] / 30
-    buf = np.zeros((int(round(total * SR)), 2))
-    ir = reverb_ir(2.8, 2.4)
-    hit, z0, land = t(T["HIT"]), t(T["ZOOM0"]), t(T["LAND"])
-    # 1) sub rise in the black: 26 -> 44 Hz with a swelling rumble, cut exactly at the hit
-    n = int(hit * SR); tt = np.arange(n) / SR
-    f = 26 + 18 * (tt / hit) ** 2
-    rise = np.sin(2 * np.pi * np.cumsum(f) / SR) * (tt / hit) ** 2 * 0.55
-    rise += lp(rng.normal(0, 1, n), 120) * (tt / hit) ** 2.5 * 0.5
-    rise += bp(rng.normal(0, 1, n), 2000, 9000) * (tt / hit) ** 6 * 0.18       # reverse-air suck into the hit
-    rise *= np.minimum(1, (hit - tt) / 0.004)                                  # hard edge on the hit
-    place(buf, rise * 0.3, 0.0)
-    # 2) BOOM on the title cut-in
-    place(buf, reverb(boom(2.6, amp=1.6), ir, 0.3), hit)
-    # 3) whoosh across the zoom-out, panning L->R a little
-    wd = land - z0 + 0.5
-    w = whoosh(wd, peak_at=(land - z0) * 0.35, amp=0.6)
-    pan = np.linspace(-0.5, 0.4, len(w))
-    st = np.stack([w * np.cos((pan + 1) * np.pi / 4), w * np.sin((pan + 1) * np.pi / 4)], 1) * 1.414
-    place(buf, reverb(st, ir, 0.25), z0 - 0.05)
-    # 4) soft low impact where the lockup lands + shimmer tail
-    place(buf, boom(1.6, 80, 45, 0.35), land)
-    place(buf, reverb(shimmer(3.0, 0.5, 659.25), ir, 0.55), land)
-    place(buf, reverb(shimmer(3.0, 0.3, 987.77), ir, 0.6), land + 0.06, pan=0.3)
-    # fade to silence at FADE1 (picture is black from there)
-    tt = np.arange(len(buf)) / SR
-    g = np.clip((t(T["FADE1"]) - tt) / (t(T["FADE1"]) - t(T["FADE0"]) + 0.3), 0, 1) ** 1.5
-    buf *= g[:, None]
+    buf = np.zeros((int(round(T["N"] / 30 * SR)), 2))
+    ref = load_ref()
+    off = t(T["HIT"]) - REF_HIT                      # 1.200 - 0.636 = 0.564 s
+    n = len(ref); tt = np.arange(n) / SR
+    env = np.clip(tt / 0.02, 0, 1) * np.clip((tt[-1] - tt) / 0.40, 0, 1) ** 1.5   # 20 ms in, 0.4 s tail fade
+    place(buf, ref * env[:, None], off)
+    print(f"ref placed at {off:.3f}s: hit {off + REF_HIT:.3f}s = frame {(off + REF_HIT) * 30 + 1:.2f}, "
+          f"ends {off + n / SR:.3f}s = frame {(off + n / SR) * 30 + 1:.1f}")
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    write(os.path.join(HERE, "out", "intro.wav"), buf)
+    pcm = (np.clip(buf, -1, 1) * 32767).astype(np.int16)     # gain unchanged (ref peak is about -5.5 dBFS)
+    import wave
+    with wave.open(os.path.join(HERE, "out", "intro.wav"), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+    print("peak dBFS", round(20 * np.log10(np.abs(buf).max()), 2))
 
 
 if __name__ == "__main__":

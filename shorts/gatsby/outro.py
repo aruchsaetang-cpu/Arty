@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import title2d as T2
 from timing import OUTRO as T
 
-BG_START, SLOW = 91.0, 2.0      # body on the table, half speed (separate copy)
+BG_START, SLOW = 90.65, 2.5     # body on the table, half speed (separate copy)
 LINE = [("THE END", 300, 92, 0.62, 0, 0)]
 
 
