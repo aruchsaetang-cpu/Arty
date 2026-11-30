@@ -1,138 +1,101 @@
-"""GATSBY FUNERAL - cinematic intro title (real 3D, Blender Cycles CPU).
-
-  /root/.venvs/bpy/bin/python shorts/gatsby/intro.py                # render all needed frames (resumable)
-  STILLS=40,48,70 /root/.venvs/bpy/bin/python shorts/gatsby/intro.py  # test stills only
-Env: SAMPLES (24), SCALE (100 = 1920x1080), OUT (frames dir).
-Frames 1..BG_IN-1 and FADE1..N are pure black and are made in post.py (not rendered).
+"""GATSBY FUNERAL - intro title (2D motion graphics over a black-toned film shot), after the reference:
+black -> dark scene fades in -> title cuts in ENORMOUS (sliced by the frame) -> fast ease-out zoom-out with
+motion blur -> tiny overshoot -> hold with glow / sheen -> dip to black (film starts after).
+  python3 shorts/gatsby/sfx_intro.py && python3 shorts/gatsby/intro.py   -> shorts/gatsby/out/intro.mp4
+  python3 shorts/gatsby/intro.py --stills 40,48,70                      -> out/stills/
 """
-import math, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import math, os, sys, time
 import numpy as np
-import bpy
-import glib as G
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import title2d as T2
 from timing import INTRO as T
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("OUT", os.path.join(HERE, "frames_intro"))
-SAMPLES = int(os.environ.get("SAMPLES", "24"))
-SCALE = int(os.environ.get("SCALE", "100"))
+BG_START = 39.0          # film shot: phone call in silhouette against the window (separate copy)
 
-scn = G.reset()
-G.render_settings(scn, samples=SAMPLES)
-scn.render.resolution_percentage = SCALE
-scn.render.motion_blur_position = "START"      # shutter opens on the frame: the title cut lands exactly on HIT
-scn.frame_start, scn.frame_end = 1, T["N"]
-rng = np.random.default_rng(7)
-
-# ------------------------------------------------------------------ title lockup
-gold = G.gold_mat("champagne", base=(0.96, 0.76, 0.45), rough=0.24)
-gold2 = G.gold_mat("champagne_line2", base=(0.93, 0.84, 0.68), rough=0.3)
-Y2 = -1.2                                   # line 2 sits 1.2 m in front of line 1 -> real parallax in the dolly
-l1 = G.text("GATSBY", weight=300, size=1.0, spacing=1.45, extrude=0.06, bevel=0.012, mat=gold, loc=(0, 0, 0.30))
-l2 = G.text("FUNERAL", weight=400, size=0.34, spacing=2.1, extrude=0.03, bevel=0.006, mat=gold2, loc=(0, Y2, -0.52))
-bpy.context.view_layer.update()
-W1 = l1.dimensions.x; W2 = l2.dimensions.x
-bars = []
-for s in (-1, 1):   # thin art-deco rules either side of line 2
-    bars.append(G.bar(f"rule{s}", (0.55, 0.012, 0.012), (s * (W2 / 2 + 0.45), Y2, -0.52), gold2))
-title = [l1, l2] + bars
-print("title widths", round(W1, 2), round(W2, 2))
-
-ZC = 0.05                                      # optical centre of the lockup
-D = W1 / (0.4235 * 0.40)                       # GATSBY spans 40% of frame width when settled (85 mm)
-D0 = D / 5.2                                   # enormous: letters sliced by the frame edges
-print("D", round(D, 2), "D0", round(D0, 2))
-
-# ------------------------------------------------------------------ atmosphere
-# atmosphere (haze + light shafts) is a 2D layer in post.py: volumes cost >20 s/frame on this CPU
-
-# stars far behind
-n = 900
-pts = np.c_[rng.uniform(-70, 70, n), rng.uniform(85, 110, n), rng.uniform(-30, 42, n)]
-G.points_mesh("stars", pts, rng.uniform(0.025, 0.07, n) * (rng.random(n) ** 2 * 1.5 + 0.4),
-              G.emit_mat("star", (0.9, 0.92, 1.0), 6.0), subdiv=1)
-
-# dust / embers between camera path and title, three drifting layers
-dust_m = G.emit_mat("dust", (1.0, 0.75, 0.40), 9.0)
-for i, (cnt, drift) in enumerate([(700, (0.6, 0.0, 0.5)), (600, (-0.5, 0.0, 0.35)), (500, (0.25, 0.0, -0.3))]):
-    y = rng.uniform(-D * 1.15, 14, cnt)
-    spread = 0.26 * (y + D * 1.2) + 1.5        # roughly fills the view cone from the far camera position
-    pts = np.c_[rng.uniform(-1, 1, cnt) * spread * 1.1, y, rng.uniform(-1, 1, cnt) * spread * 0.62 + ZC]
-    ob = G.points_mesh(f"dust{i}", pts, rng.uniform(0.004, 0.016, cnt), dust_m, subdiv=1)
-    ob.location = (0, 0, 0); ob.keyframe_insert("location", frame=1)
-    ob.location = drift; ob.keyframe_insert("location", frame=T["N"])
-    G.key_linear(ob)
-
-# ------------------------------------------------------------------ lights
-cam = G.camera(lens=85, fstop=2.0)
-key = G.area_light("key", 2600, 14, color=(1.0, 0.93, 0.82), loc=(0, 1.2, 2.0))
-key.parent = cam                                # metal faces always mirror this soft box -> readable gold
-shafts = []
-rimr = G.spot("rim", 1500, (6, 6, 5), (0, 0, 0), angle_deg=25, blend=0.5, color=(1.0, 0.9, 0.75))
-rimr.visible_volume_scatter = False
-shafts.append((rimr, 1500))
-green = G.points_mesh("greenlight", np.array([[-26.0, 80.0, -4.0]]), [0.25], G.emit_mat("green", (0.25, 1.0, 0.45), 40.0), subdiv=2)
+L1 = [("GATSBY", 400, 118, 0.48, -38, 0)]
+L2 = [("FUNERAL", 600, 31, 0.95, 70, 120)]
 
 
-def bg_gain(f):
-    g = G.smooth((f - T["BG_IN"] + 4) / (T["BG_FULL"] - T["BG_IN"] + 4))
-    flash = 0.9 * math.exp(-max(0, f - T["HIT"]) / 4.0) if f >= T["HIT"] else 0.0
-    return g * (1 + flash)
-
-
-# ------------------------------------------------------------------ camera move
-def cam_dist(f):
-    a, b = D0, D0 * 1.12
-    if f < T["HIT"]:
-        return D0 * 0.9
+def scale(f):
+    """Title scale (1 = settled). Log-space interpolation so the zoom reads like a camera dolly."""
+    s_hit, s_z0, s_over = 6.2, 5.4, 0.955
     if f <= T["ZOOM0"]:
-        return a + (b - a) * (f - T["HIT"]) / (T["ZOOM0"] - T["HIT"])
-    over = D * 1.05
+        return s_hit + (s_z0 - s_hit) * (f - T["HIT"]) / (T["ZOOM0"] - T["HIT"])
     if f <= T["LAND"]:
         x = (f - T["ZOOM0"]) / (T["LAND"] - T["ZOOM0"])
-        e = 1 - (1 - x) ** 4                      # violent start, long soft ease-out (like the reference)
-        return math.exp(math.log(b) + (math.log(over) - math.log(b)) * e)
+        e = 1 - (1 - x) ** 4                     # violent start, long soft ease-out
+        return math.exp(math.log(s_z0) + (math.log(s_over) - math.log(s_z0)) * e)
     if f <= T["SETTLE"]:
-        return over + (D - over) * G.smoother((f - T["LAND"]) / (T["SETTLE"] - T["LAND"]))
-    return D * (1 - 0.06 * G.smooth((f - T["SETTLE"]) / (T["N"] - T["SETTLE"]) * 1.4) ** 1.0)
+        x = (f - T["LAND"]) / (T["SETTLE"] - T["LAND"]); x = x * x * x * (x * (6 * x - 15) + 10)
+        return s_over + (1 - s_over) * x
+    return 1 + 0.045 * ((f - T["SETTLE"]) / (T["N"] - T["SETTLE"]))      # slow push-in during the hold
 
 
-def cam_off(f):   # starts off-centre (letters sliced), slides to centre during the zoom
-    if f < T["ZOOM0"]:
-        x = (f - T["HIT"]) / (T["ZOOM0"] - T["HIT"])
-        return W1 * (0.16 - 0.03 * max(0, x)), 0.10
-    x = G.ease_out_cubic((f - T["ZOOM0"]) / (T["LAND"] - T["ZOOM0"] + 4))
-    return W1 * 0.13 * (1 - x), 0.10 * (1 - x)
+def offset(f):   # starts off-centre (only part of the letters visible) and slides home with the zoom
+    if f <= T["ZOOM0"]:
+        return (-150.0 - 25 * (f - T["HIT"]) / (T["ZOOM0"] - T["HIT"]), 18.0)
+    x = min(1, (f - T["ZOOM0"]) / (T["LAND"] - T["ZOOM0"] + 3)); e = 1 - (1 - x) ** 3
+    return (-175.0 * (1 - e), 18.0 * (1 - e))
 
 
-for f in range(1, T["N"] + 1):
-    d = cam_dist(f); ox, oz = cam_off(f)
-    if f < T["HIT"]:   # establishing: slow drift up through the haze toward the light
-        k = (f - 1) / (T["HIT"] - 1)
-        cam.location = (W1 * 0.18, -d, ZC - 0.6 + 0.5 * k)
-        cam.rotation_euler = (math.pi / 2 + math.radians(7 - 4 * k), 0, 0)
-    else:
-        cam.location = (ox, -d, ZC + oz)
-        cam.rotation_euler = (math.pi / 2, 0, 0)
-    cam.data.dof.focus_distance = d if f >= T["HIT"] else 30.0
-    cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
-    cam.data.dof.keyframe_insert("focus_distance", frame=f)
-    g = bg_gain(f)
-    for s, e in shafts:
-        s.data.energy = e * g; s.data.keyframe_insert("energy", frame=f)
-    key.data.energy = 2600 * (1 + 0.6 * math.exp(-max(0, f - T["HIT"]) / 5.0)); key.data.keyframe_insert("energy", frame=f)
-G.key_linear(cam); G.key_linear(cam.data)
-for s, _ in shafts: G.key_linear(s.data)
-G.key_linear(key.data)
+def gain(f):
+    if f < T["BG_IN"] or f >= T["FADE1"]: return 0.0
+    up = float(T2.sm((f - T["BG_IN"] + 1) / (T["BG_FULL"] - T["BG_IN"] + 1)))
+    dn = 1 - float(T2.sm((f - T["FADE0"]) / (T["FADE1"] - T["FADE0"])))
+    return up * dn
 
-for ob in title:   # hard cut-in of the title on HIT
-    ob.hide_render = True; ob.keyframe_insert("hide_render", frame=1)
-    ob.hide_render = False; ob.keyframe_insert("hide_render", frame=T["HIT"])
+
+def main():
+    stills = [int(s) for s in sys.argv[sys.argv.index("--stills") + 1].split(",")] if "--stills" in sys.argv else None
+    out = os.path.join(HERE, "out"); os.makedirs(out, exist_ok=True)
+    t0 = time.time()
+    bg = T2.read_bg(BG_START, T["N"] / 30 + 0.2, T["N"])
+    l1, l2 = T2.Lockup(L1), T2.Lockup(L2)
+    dust = T2.Dust(170)
+    print(f"setup {time.time() - t0:.1f}s", flush=True)
+    enc = None if stills else T2.encoder(os.path.join(out, "intro.mp4"), os.path.join(out, "intro.wav"))
+    for f in (stills or range(1, T["N"] + 1)):
+        g = gain(f)
+        if g <= 0 and not stills:
+            enc.stdin.write(np.zeros((T2.H, T2.W, 3), np.uint8).tobytes()); continue
+        tf = time.time()
+        k = (f - 1) / (T["N"] - 1)
+        x = T2.grade_black(bg[f - 1], 1.0 + 0.07 * k)
+        title_on = f >= T["HIT"]
+        if title_on:   # rack the scene out of focus behind the title, and dim it a little
+            dof = min(1.0, (f - T["HIT"]) / 6) * 0.75
+            small = Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8)).resize((T2.W // 6, T2.H // 6), Image.BILINEAR)
+            blur = np.asarray(small.resize((T2.W, T2.H), Image.BICUBIC)).astype(np.float32) / 255
+            x = (x * (1 - dof) + blur * dof) * 0.85
+        flash = math.exp(-(f - T["HIT"]) / 3.5) if title_on else 0.0
+        x = x + T2.shafts_layer(f) * (0.10 + 0.10 * flash) * min(1, g * 1.4)
+        s_now = scale(f) if title_on else 6.0
+        x = x + dust.layer(f, zoom_px=0.05 * (s_now - 1)) * 0.06
+        if title_on:
+            nsub = 28 if T["ZOOM0"] - 1 <= f <= T["LAND"] + 1 else (4 if f < T["SETTLE"] else 1)
+            a1 = T2.blur_alpha(l1, scale, f, nsub, offset)
+            s2 = lambda ff: 1 + (scale(ff) - 1) * 1.28           # second line is "nearer": parallax
+            a2 = T2.blur_alpha(l2, s2, f, nsub, offset)
+            a = np.clip(a1 + a2, 0, 1)
+            s = scale(f); cy = T2.H / 2 + (offset(f)[1] - 38) * s
+            sheen = None
+            if f >= T["SETTLE"] - 2:
+                pos = -600 + (T2.W + 1200) * (f - T["SETTLE"] + 2) / 34
+                sheen = np.exp(-((T2._xx + T2._yy * 0.45 - pos) / 70) ** 2)
+            col = T2.gold(a, cy, 118 * s, sheen)
+            x = x * (1 - a[..., None]) + col * a[..., None]
+            x = x + T2.glow(a, 0.28 + 0.3 * flash)
+        rgb = T2.finish(x, g)
+        if stills:
+            os.makedirs(os.path.join(out, "stills"), exist_ok=True)
+            Image.fromarray(rgb).save(os.path.join(out, "stills", f"intro_f{f:04d}.png"))
+        else:
+            enc.stdin.write(rgb.tobytes())
+        print(f"frame {f} {time.time() - tf:.2f}s", flush=True)
+    if enc:
+        enc.stdin.close(); enc.wait(); print("wrote intro.mp4 rc", enc.returncode, f"total {time.time() - t0:.0f}s")
+
 
 if __name__ == "__main__":
-    stills = os.environ.get("STILLS")
-    if stills:
-        frames = [int(s) for s in stills.split(",")]
-        G.render_frames(frames, OUT + "_test", "intro-test")
-    else:
-        G.render_frames(range(T["BG_IN"], T["FADE1"]), OUT, "intro")
+    main()

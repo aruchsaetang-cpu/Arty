@@ -95,12 +95,12 @@ def main():
     rise += lp(rng.normal(0, 1, n), 120) * (tt / hit) ** 2.5 * 0.5
     rise += bp(rng.normal(0, 1, n), 2000, 9000) * (tt / hit) ** 6 * 0.18       # reverse-air suck into the hit
     rise *= np.minimum(1, (hit - tt) / 0.004)                                  # hard edge on the hit
-    place(buf, rise, 0.0)
+    place(buf, rise * 0.3, 0.0)
     # 2) BOOM on the title cut-in
-    place(buf, reverb(boom(2.6), ir, 0.3), hit)
+    place(buf, reverb(boom(2.6, amp=1.6), ir, 0.3), hit)
     # 3) whoosh across the zoom-out, panning L->R a little
     wd = land - z0 + 0.5
-    w = whoosh(wd, peak_at=(land - z0) * 0.35, amp=0.9)
+    w = whoosh(wd, peak_at=(land - z0) * 0.35, amp=0.6)
     pan = np.linspace(-0.5, 0.4, len(w))
     st = np.stack([w * np.cos((pan + 1) * np.pi / 4), w * np.sin((pan + 1) * np.pi / 4)], 1) * 1.414
     place(buf, reverb(st, ir, 0.25), z0 - 0.05)

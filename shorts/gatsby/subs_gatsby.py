@@ -25,6 +25,17 @@ DROP_LOOP = re.compile(r"^(\w+)(, \1){3,}$")
 KEY = {"gatsby", "gatsby's", "gatz", "jimmy", "jimmy!", "funeral", "tomorrow", "carraway", "wolfsheim", "klipspringer",
        "klipspringer?", "goodbye", "flowers", "tennis", "shoes", "amen", "amen.", "picnic", "dead", "father", "son"}
 
+HINTS = [
+    "~49-53 s \"...ask to bring you a tennis shoes\": script has Klipspringer asking for his tennis shoes; wording as heard.",
+    "~56.3 s \"I'm Henry Gatz, Gatsby's son\": Henry Gatz is Gatsby's FATHER in the script; Whisper (both runs) heard \"son\". Maybe \"Gatsby's father\" or a line slip by the actor.",
+    "~58-62 s \"I thought they should come to the newspaper with all energy\": low confidence; script line differs; may be wrong.",
+    "~76-79 s Whisper wrote \"Gats, Gats, Gats...\" (7x) over quiet murmur: dropped (not shown). If someone says a line here, it has no subtitle.",
+    "~95-105 s six \"Jimmy!\" calls: energy shows voice at each; if fewer calls are spoken, delete extras.",
+    "~117-123 s \"say goodbye to Mr. Kanski\": script says \"Jay Gatsby\"; the name is unclear in the audio. Kept as heard: please confirm (likely \"Mr. Gatsby\").",
+    "~123-137 s minister speech: many low-confidence words (\"thankful\", \"When we meet him, he knows\", \"The reason is, I'm here\").",
+    "Script \"Amen.\" / Owl Eyes \"Amen to that\": Whisper did not hear any \"Amen\" in the audio; no subtitle invented.",
+    "~152.7 s \"Poor Desi\": script has \"poor son-of-a-bitch\"; audio unclear. Kept as heard: please confirm.",
+]
 norm = lambda w: re.sub(r"[^a-z']", "", w.lower())
 
 
@@ -210,6 +221,7 @@ def main():
     rv.append("- \"Gats\" -> \"Gatz\" (Henry Gatz) wherever Whisper wrote it")
     rv += ["", "## Not shown as subtitles (Whisper invented text from murmur/noise)", ""]
     rv += [f"- {d['s']:.2f}-{d['e']:.2f}s: \"{d['text']}\" ({d['why']})" for d in dropped]
+    rv += ["", "## Heard vs the script (please confirm with the user; subtitles show what Whisper heard)", ""] + [f"- {h}" for h in HINTS]
     rv += ["", "## Uncertain words (shown as heard; please confirm)", "", "| time | heard (medium) | other model | confidence |", "|---|---|---|---|"]
     for w in words:
         if w["uncertain"]:

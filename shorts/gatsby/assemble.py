@@ -59,12 +59,14 @@ def bookend(name, d_default):
 def film_part():
     p = os.path.join(WORK, f"film_part_{PRESET}.mp4")
     subs = os.path.join(HERE, "subs.ass"); fonts = os.path.join(HERE, "fonts")
-    if os.path.exists(p) and os.path.getmtime(p) > max(os.path.getmtime(subs), os.path.getmtime(__file__)):
-        return p
+    import hashlib
+    key = hashlib.sha1((open(subs, "rb").read().hex() + PRESET + "lanczos-unsharp0.25").encode()).hexdigest()
+    if os.path.exists(p) and os.path.exists(p + ".key") and open(p + ".key").read() == key:
+        return p      # the film part only changes when the subtitles change: reuse it
     vf = ("scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int,unsharp=5:5:0.25:5:5:0.0,setsar=1,"
           f"ass={subs}:fontsdir={fonts},format=yuv420p")
     run("ffmpeg", "-v", "error", "-stats_period", "10", "-y", "-i", SRC, "-an", "-vf", vf, *X264, p + ".tmp.mp4")
-    os.replace(p + ".tmp.mp4", p)
+    os.replace(p + ".tmp.mp4", p); open(p + ".key", "w").write(key)
     return p
 
 
