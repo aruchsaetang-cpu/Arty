@@ -21,7 +21,7 @@ def probe(f):
     return dict(file=os.path.basename(f), w=v["width"], h=v["height"], rotation=rot, codec=v["codec_name"],
                 pix_fmt=v["pix_fmt"], transfer=v.get("color_transfer"), r_fps=v["r_frame_rate"], avg_fps=round(num / den, 3),
                 nb_frames=int(v.get("nb_frames", 0)), dur=float(j["format"]["duration"]),
-                audio=[dict(codec=s["codec_name"], ch=s.get("channels"), sr=s.get("sample_rate")) for s in a],
+                audio=[dict(codec=s.get("codec_name", "unknown"), ch=s.get("channels"), sr=s.get("sample_rate")) for s in a],
                 created=j["format"].get("tags", {}).get("com.apple.quicktime.creationdate"))
 
 def run(cmd):
@@ -38,7 +38,7 @@ for f in sorted(glob.glob(os.path.join(RAW, "*.MOV"))):
         run(["ffmpeg", "-v", "error", "-y", "-i", f, "-map", "0:a:0", "-c:a", "pcm_f32le", "-ar", "48000", wav48])
     prox = os.path.join(WORK, b + "_proxy.mp4")
     if not os.path.exists(prox):
-        run(["nice", "-n", "10", "ffmpeg", "-v", "error", "-y", "-threads", "2", "-i", f, "-map", "0:v:0", "-map", "0:a:0",
+        run(["nice", "-n", "19", "ffmpeg", "-v", "error", "-y", "-threads", "2", "-i", f, "-map", "0:v:0", "-map", "0:a:0",
              "-vf", "fps=10,scale=640:-2:flags=bilinear," + TONEMAP, "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
              "-c:a", "aac", "-b:a", "96k", prox + ".tmp.mp4"])
         os.replace(prox + ".tmp.mp4", prox)
