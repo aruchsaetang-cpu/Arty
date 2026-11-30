@@ -123,7 +123,7 @@ def ts(t):
 
 def ass(words, chunks, film_dur):
     # Aura caption look at 1920x1080 (Aura: 86 px / key 104 px / 9 px stroke on a 1080-wide portrait frame)
-    FS, KS = 66, 80; BORD = 4.5          # stroke 9 px in CSS = 4.5 px outside the glyph, scaled for 66 px
+    FS, KS = 72, 86; BORD = 5          # stroke 9 px in CSS = 4.5 px outside the glyph, scaled for 66 px
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1920
@@ -133,8 +133,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter Display Black,{FS},&H00FFFFFF,&H00FFFFFF,&H00140D0A,&H00000000,0,0,0,0,100,100,-1,0,1,{BORD},0,2,160,160,86,1
-Style: Glow,Inter Display Black,{FS},&HFFFFFFFF,&HFFFFFFFF,&H00FFFFFF,&HFF000000,0,0,0,0,100,100,-1,0,1,7,0,2,160,160,86,1
+Style: Cap,Inter Display Black,{FS},&H00FFFFFF,&H00FFFFFF,&H00140D0A,&H00000000,0,0,0,0,100,100,0,0,1,{BORD},0,2,120,120,84,1
+Style: Glow,Inter Display Black,{FS},&HFFFFFFFF,&HFFFFFFFF,&H00FFFFFF,&HFF000000,0,0,0,0,100,100,0,0,1,8,0,2,120,120,84,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -170,8 +170,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         fade = "{\\fad(0,60)}"
         ev.append(f"Dialogue: 1,{ts(s)},{ts(e)},Glow,,0,0,0,,{fade}{{\\blur9}}" + "\\N".join(glow))
         ev.append(f"Dialogue: 2,{ts(s)},{ts(e)},Cap,,0,0,0,,{fade}" + "\\N".join(main))
+        from PIL import ImageFont
+        fnt = {z: ImageFont.truetype(os.path.join(HERE, "fonts", "InterDisplay-Black.otf"), z) for z in (FS, KS)}
+        it2 = iter(c); widths = []
+        for line in lines:
+            ids = [next(it2) for _ in line]
+            widths.append(round(sum(fnt[KS if words[i]["key"] else FS].getlength(words[i]["w"]) for i in ids)
+                                + fnt[FS].getlength(" ") * (len(ids) - 1) + 2 * BORD))
         spans.append(dict(start=round(s, 3), end=round(e, 3), text=" / ".join(" ".join(l) for l in lines),
-                          first_word=words[c[0]]["s"], last_word_end=words[c[-1]]["e"], words=c))
+                          first_word=words[c[0]]["s"], line_px=widths, max_px=1920 - 2 * 120, last_word_end=words[c[-1]]["e"], words=c))
     open(os.path.join(HERE, "subs.ass"), "w").write(hdr + "\n".join(ev) + "\n")
     json.dump(spans, open(os.path.join(HERE, "subs_cues.json"), "w"), indent=1)
     return spans
