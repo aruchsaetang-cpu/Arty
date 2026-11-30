@@ -36,3 +36,10 @@ shorts/kuro_oni/combat/**/__pycache__/
 shorts/kuro_oni/frames_s1v4/
 shorts/kuro_oni/frames_s1v4_hd/
 shorts/kuro_oni/stills_s1v4/
+
+# large work files from agents
+shorts/gatsby/work/*.npy
+shorts/gatsby/work/*.wav
+shorts/gatsby/work/*.png
+shorts/health/raw/
+shorts/health/work/
