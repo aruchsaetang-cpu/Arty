@@ -17,7 +17,7 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 SRC = os.path.join(ROOT, "local_refs", "gatsby", "gatsby_src.mov")
 OUT = os.path.join(HERE, "out"); WORK = os.path.join(HERE, "work")
-SR = 48000; FPS = 30; DIP = 0.4; SFX_OVER_FILM_DB = 3.0
+SR = 48000; FPS = 30; DIP = 0.4; SFX_OVER_FILM_DB = 3.0; TRIM_DB = -0.7
 PH = "--placeholder" in sys.argv
 PRESET = sys.argv[sys.argv.index("--preset") + 1] if "--preset" in sys.argv else "slow"
 X264 = ["-c:v", "libx264", "-profile:v", "high", "-preset", PRESET, "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS),
@@ -115,9 +115,9 @@ def main():
         gains[nm] = (f_lufs + SFX_OVER_FILM_DB - lufs(p)) if has_audio(p) and not PH else 0.0
     A = np.concatenate([bookend_audio(intro, ni * SR // FPS, True, gains["intro"]), film_mix,
                         bookend_audio(outro, no * SR // FPS, False, gains["outro"])])
-    pk = np.abs(A).max()
-    if pk > 0.85:   # safety only (should not trigger: the film is quiet); scales the bookends, never the dialogue
-        print("WARNING: peak", pk)
+    # the source dialogue itself already peaks at -1.0 dBTP; one global -0.7 dB trim keeps the AAC file under -1 dBTP
+    # (inaudible level change, no limiter, no compression: the film's dynamics stay as recorded)
+    A *= 10 ** (TRIM_DB / 20); pk = np.abs(A).max()
     mixp = os.path.join(WORK, "final_mix.wav"); sf.write(mixp, A.astype(np.float32), SR, subtype="FLOAT")
     lst = os.path.join(WORK, "concat.txt")
     open(lst, "w").write("".join(f"file '{x}'\n" for x in (iv, fv, ov)))
@@ -125,7 +125,7 @@ def main():
         "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", str(SR), "-movflags", "+faststart", "-shortest", FINAL)
     info = dict(final=FINAL, intro_src=intro, outro_src=outro, intro_frames=ni, film_frames=nf, outro_frames=no,
                 film_start_s=ni / FPS, film_end_s=(ni + nf) / FPS, total_s=(ni + nf + no) / FPS, film_lufs=f_lufs,
-                gain_db=gains, preset=PRESET, peak=float(pk), placeholder=PH)
+                gain_db=gains, global_trim_db=TRIM_DB, preset=PRESET, peak=float(pk), placeholder=PH)
     json.dump(info, open(os.path.join(WORK, "assemble_placeholder.json" if PH else "assemble.json"), "w"), indent=1)
     print(json.dumps(info, indent=1))
 

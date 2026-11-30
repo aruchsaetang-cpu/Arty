@@ -128,7 +128,7 @@ def sheet(name, idx, cols=6, w=320, h=180):
 total = NI + NF + A["outro_frames"]
 j1 = sheet("joins", [max(0, NI + d) for d in (-30, -12, -6, -3, -1, 0, 1, 3)] + [NI + NF + d for d in (-3, -1, 0, 1, 3, 6, 12, 30)], cols=8, w=240, h=135)
 j2 = sheet("intro_outro", [int(x) for x in np.linspace(0, NI - 1, 6)] + [int(x) for x in np.linspace(NI + NF, total - 1, 6)])
-rs = sorted(random.Random(3).sample(cues, 12)); j3 = sheet("subs", [NI + int((q["start"] + q["end"]) / 2 * FPS) for q in rs])
+rs = sorted(random.Random(3).sample(cues, 12), key=lambda q: q["start"]); j3 = sheet("subs", [NI + int((q["start"] + q["end"]) / 2 * FPS) for q in rs])
 j4 = sheet("cuts", [NI + c["frame"] + d for c in cuts[::3] for d in (-1, 0)], cols=8, w=240, h=135)
 rep += ["", "## (f) Contact sheets (viewed)", "", f"- {j1}", f"- {j2}", f"- {j3}", f"- {j4}", "",
         f"**Overall: {'PASS' if ok_all else 'see FAIL lines'}**"]
