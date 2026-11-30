@@ -25,7 +25,7 @@ scn.frame_start, scn.frame_end = 1, T["N"]
 rng = np.random.default_rng(7)
 
 # ------------------------------------------------------------------ title lockup
-gold = G.gold_mat("champagne", base=(0.95, 0.80, 0.55), rough=0.24)
+gold = G.gold_mat("champagne", base=(0.96, 0.76, 0.45), rough=0.24)
 gold2 = G.gold_mat("champagne_line2", base=(0.93, 0.84, 0.68), rough=0.3)
 Y2 = -1.2                                   # line 2 sits 1.2 m in front of line 1 -> real parallax in the dolly
 l1 = G.text("GATSBY", weight=300, size=1.0, spacing=1.45, extrude=0.06, bevel=0.012, mat=gold, loc=(0, 0, 0.30))
@@ -44,13 +44,7 @@ D0 = D / 5.2                                   # enormous: letters sliced by the
 print("D", round(D, 2), "D0", round(D0, 2))
 
 # ------------------------------------------------------------------ atmosphere
-haze = G.volume_mat("haze", density=0.010, color=(0.92, 0.88, 0.80), aniso=0.6, noise_amt=0.7, noise_scale=0.045)
-vol = G.box_volume("haze", (0, -10, 2), (90, 110, 50), haze)
-noise = haze.node_tree.nodes[haze["noise_node"]]
-noise.inputs["W"].default_value = 0.0
-noise.inputs["W"].keyframe_insert("default_value", frame=1)
-noise.inputs["W"].default_value = 0.35
-noise.inputs["W"].keyframe_insert("default_value", frame=T["N"])
+# atmosphere (haze + light shafts) is a 2D layer in post.py: volumes cost >20 s/frame on this CPU
 
 # stars far behind
 n = 900
@@ -59,7 +53,7 @@ G.points_mesh("stars", pts, rng.uniform(0.025, 0.07, n) * (rng.random(n) ** 2 * 
               G.emit_mat("star", (0.9, 0.92, 1.0), 6.0), subdiv=1)
 
 # dust / embers between camera path and title, three drifting layers
-dust_m = G.emit_mat("dust", (1.0, 0.78, 0.45), 5.0)
+dust_m = G.emit_mat("dust", (1.0, 0.75, 0.40), 9.0)
 for i, (cnt, drift) in enumerate([(700, (0.6, 0.0, 0.5)), (600, (-0.5, 0.0, 0.35)), (500, (0.25, 0.0, -0.3))]):
     y = rng.uniform(-D * 1.15, 14, cnt)
     spread = 0.26 * (y + D * 1.2) + 1.5        # roughly fills the view cone from the far camera position
@@ -74,16 +68,10 @@ cam = G.camera(lens=85, fstop=2.0)
 key = G.area_light("key", 2600, 14, color=(1.0, 0.93, 0.82), loc=(0, 1.2, 2.0))
 key.parent = cam                                # metal faces always mirror this soft box -> readable gold
 shafts = []
-for x, e in ((-9, 9000), (-1.5, 12000), (7, 8000)):
-    s = G.spot(f"shaft{x}", e, (x, 26, 15), (x * 0.25, -25, -4), angle_deg=11, blend=0.4, color=(1.0, 0.84, 0.58))
-    shafts.append((s, e))
 rimr = G.spot("rim", 1500, (6, 6, 5), (0, 0, 0), angle_deg=25, blend=0.5, color=(1.0, 0.9, 0.75))
 rimr.visible_volume_scatter = False
 shafts.append((rimr, 1500))
 green = G.points_mesh("greenlight", np.array([[-26.0, 80.0, -4.0]]), [0.25], G.emit_mat("green", (0.25, 1.0, 0.45), 40.0), subdiv=2)
-gl = bpy.data.lights.new("greenpt", "POINT"); gl.energy = 1500; gl.color = (0.3, 1.0, 0.5); gl.shadow_soft_size = 0.3
-glo = G.link(bpy.data.objects.new("greenpt", gl)); glo.location = (-26, 78, -4)
-shafts.append((glo, 1500))
 
 
 def bg_gain(f):
