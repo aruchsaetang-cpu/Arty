@@ -2,26 +2,32 @@
  {
   "t": 18.62,
   "old": "shocks in my life.",
-  "new": "shocks in my life to me.",
-  "why": "small.en heard 'to me' (script: 'shocks of my life to me')"
+  "new": "shocks of my life to me.",
+  "why": "script 'shocks of my life to me' (small.en also heard 'to me')"
  },
  {
   "t": 21.78,
   "old": "Oh, I cannot calm",
   "new": "I cannot come",
-  "why": "script 'I cannot come down now'; 'calm'/'come' sound alike; 'Oh' was a breath"
+  "why": "script 'I cannot come down now'; 'calm'/'come' sound alike"
  },
  {
   "t": 30.9,
   "old": "You is truly made emotion.",
   "new": "Yours truly, Meyer Wolfsheim.",
-  "why": "letter sign-off in the script; ASR 'You is truly made emotion'"
+  "why": "script letter sign-off; ASR 'You is truly made emotion'"
+ },
+ {
+  "t": 33.86,
+  "old": "Oh, Klipspringer?",
+  "new": "Oh, Klipspringer!",
+  "why": "script 'Oh Klipspringer!'; ASR 'click spring up'"
  },
  {
   "t": 35.32,
   "old": "Gatsby funeral be tomorrow.",
   "new": "Gatsby's funeral will be tomorrow.",
-  "why": "script 'Gatsby's funeral is tomorrow'; audio has 'be' (small.en: 'video tomorrow')"
+  "why": "script 'His funeral will be tomorrow'; audio says 'Gatsby('s) funeral ... be tomorrow'"
  },
  {
   "t": 52.74,
@@ -30,16 +36,28 @@
   "why": "question"
  },
  {
+  "t": 55.58,
+  "old": "Gatz",
+  "new": "Gatz,",
+  "why": "punctuation"
+ },
+ {
+  "t": 56.28,
+  "old": "Gatsby's son",
+  "new": "Gatsby's son.",
+  "why": "punctuation (heard 'son'; script has no such line: REVIEW)"
+ },
+ {
   "t": 58.04,
   "old": "I thought they should come to the newspaper",
-  "new": "I saw it in the Chicago newspaper.",
-  "why": "script line; same rhythm as ASR 'I thought they should come to the newspaper'"
+  "new": "I saw the Chicago paper.",
+  "why": "script; ASR 'I thought they should come to the newspaper'"
  },
  {
   "t": 60.34,
   "old": "with all energy",
-  "new": "(not subtitled)",
-  "why": "ASR 'with all energy' is unclear (low confidence); not subtitled"
+  "new": "It was all over the newspaper.",
+  "why": "script; ASR 'with all energy'"
  },
  {
   "t": 62.86,
@@ -55,27 +73,21 @@
  },
  {
   "t": 68.1,
-  "old": "alright then",
-  "new": "Alright then.",
-  "why": "punctuation"
+  "old": "alright then coffee?",
+  "new": "Mr...? Carraway.",
+  "why": "script 'Mr....? Carraway.'; ASR 'alright then coffee?' (low confidence)"
  },
  {
-  "t": 74.76,
-  "old": "still",
-  "new": "(not subtitled)",
-  "why": "'still' unclear (small.en: 'steal'); not subtitled"
- },
- {
-  "t": 74.26,
-  "old": "to",
-  "new": "to...",
-  "why": "line trails off"
+  "t": 71.68,
+  "old": "I don't know what you want to still",
+  "new": "I didn't know what you'd want, Mr. Gatsby-",
+  "why": "script 'I didn't know what you'd want, Mr Gatsby-'; ASR 'I don't know what you want to still'"
  },
  {
   "t": 83.16,
   "old": "What good friends?",
-  "new": "We were good friends.",
-  "why": "script 'We were close friends'; small.en 'We're good friends'"
+  "new": "We're good friends.",
+  "why": "user fix; small.en 'We're good friends'"
  },
  {
   "t": 91.44,
@@ -84,21 +96,57 @@
   "why": "punctuation"
  },
  {
+  "t": 110.16,
+  "old": "Hello, is it everyone?",
+  "new": "Hello, is this everyone?",
+  "why": "script 'Is this everyone?'"
+ },
+ {
   "t": 121.96,
   "old": "Mr. Kanski.",
   "new": "Mr. Gatsby.",
-  "why": "name: ASR 'Mr. Kanski' / 'Mr. President'; script 'say goodbye to Jay Gatsby'"
+  "why": "name: ASR 'Mr. Kanski' / 'Mr. President' (user fix)"
+ },
+ {
+  "t": 122.98,
+  "old": "He was very thankful that he could work hard to achieve that.",
+  "new": "He was a man with big dreams who worked hard to achieve them.",
+  "why": "script; ASR 'He was very thankful that he could work hard to achieve that'"
+ },
+ {
+  "t": 127.16,
+  "old": "And it's not only about how much money he had, but who he is for us.",
+  "new": "And it's not only about how much money we have, but who is there for us",
+  "why": "script ('how much money we have' also heard by small.en)"
+ },
+ {
+  "t": 133.04,
+  "old": "When we meet him, he knows.",
+  "new": "when we need them most.",
+  "why": "script; small.en heard 'when we need them most'"
+ },
+ {
+  "t": 134.48,
+  "old": "And he really knows. The reason is, I'm here.",
+  "new": "May he rest in peace. Amen.",
+  "why": "script; ASR 'And he really knows. The reason is, I'm here' / 'May the President please come in'"
+ },
+ {
+  "t": 142.68,
+  "old": "Nobody can",
+  "new": "Nobody could",
+  "why": "script 'Nobody could get to the house'"
  },
  {
   "t": 148.72,
   "old": "I'm glad",
-  "new": "My God,",
-  "why": "script 'Why, my God! they used to go there by the hundreds'; small.en 'On God'"
+  "new": "On God,",
+  "why": "script 'almost almost on god people use to come here'; small.en 'On God'"
  },
  {
   "t": 152.68,
   "old": "Poor Desi.",
-  "new": "(not subtitled)",
-  "why": "ASR 'Poor Desi' / 'Or that's me'; script 'The poor son-of-a-bitch'; unclear, not subtitled"
+  "new": "Poor Gatsby.",
+  "why": "script 'poor gatsby'; ASR 'Poor Desi'"
  }
 ]

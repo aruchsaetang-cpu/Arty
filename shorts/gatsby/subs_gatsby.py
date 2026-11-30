@@ -22,39 +22,52 @@ FIX = {"Gats": "Gatz", "Gats,": "Gatz,"}
 PHRASE_FIX = [("click spring up.", "Klipspringer?")]
 # segments Whisper invented from murmur/noise (repeated token loops): not shown, listed for review
 DROP_LOOP = re.compile(r"^(\w+)(, \1){3,}$")
-KEY = {"gatsby", "gatsby's", "gatz", "jimmy", "jimmy!", "funeral", "tomorrow", "carraway", "wolfsheim", "klipspringer",
+KEY = {"gatsby.", "gatsby-", "amen.", "klipspringer!", "wolfsheim.", "carraway.", "gatsby", "gatsby's", "gatz", "jimmy", "jimmy!", "funeral", "tomorrow", "carraway", "wolfsheim", "klipspringer",
        "klipspringer?", "goodbye", "flowers", "tennis", "shoes", "amen", "amen.", "picnic", "dead", "father", "son"}
 
 HINTS = [
-    "~49-53 s \"...ask to bring you a tennis shoes\": script has Klipspringer asking for his tennis shoes; wording as heard.",
-    "~56.3 s \"I'm Henry Gatz, Gatsby's son\": Henry Gatz is Gatsby's FATHER in the script; Whisper (both runs) heard \"son\". Maybe \"Gatsby's father\" or a line slip by the actor.",
-    "~58-62 s \"I thought they should come to the newspaper with all energy\": low confidence; script line differs; may be wrong.",
-    "~76-79 s Whisper wrote \"Gats, Gats, Gats...\" (7x) over quiet murmur: dropped (not shown). If someone says a line here, it has no subtitle.",
-    "~95-105 s six \"Jimmy!\" calls: energy shows voice at each; if fewer calls are spoken, delete extras.",
-    "~117-123 s \"say goodbye to Mr. Kanski\": script says \"Jay Gatsby\"; the name is unclear in the audio. Kept as heard: please confirm (likely \"Mr. Gatsby\").",
-    "~123-137 s minister speech: many low-confidence words (\"thankful\", \"When we meet him, he knows\", \"The reason is, I'm here\").",
-    "Script \"Amen.\" / Owl Eyes \"Amen to that\": Whisper did not hear any \"Amen\" in the audio; no subtitle invented.",
-    "~152.7 s \"Poor Desi\": script has \"poor son-of-a-bitch\"; audio unclear. Kept as heard: please confirm.",
+    "0-7 s \"Hello, this is Gatsby's house. Are you able to come to Gatsby's home to help?\": script says \"Gatsby's funeral is tomorrow. Would you be able to attend?\"; both Whisper runs heard the ad-lib, kept as spoken ('home' unsure: small.en heard 'room').",
+    "12.5 s \"Dear Mr. Carraway, Mr. Wolfsheim, ...\": both runs heard 'Mr. Wolfsheim' read inside the letter; kept.",
+    "19.8 s \"I hardly can believe it.\": not in the PDF but both runs heard it (novel text); kept.",
+    "56.3 s \"Gatsby's son.\": PDF has \"I am Henry Gatz. Mister.\"; Whisper heard 'Gatsby's son'. CHECK: maybe say 'Gatsby's father' or delete.",
+    "58-62 s \"I saw the Chicago paper. It was all over the newspaper.\": script words put on Whisper's 'I thought they should come to the newspaper / with all energy' (same rhythm). CHECK.",
+    "68-70 s \"Mr...? Carraway.\": script words on Whisper's low-confidence 'alright then ... coffee?'. CHECK.",
+    "72-79 s \"I didn't know what you'd want, Mr. Gatsby- / Gatz is my name.\": script words; Whisper heard 'I don't know what you want to still' and 'Gats, Gats...'/'That's the guess'. CHECK.",
+    "95-105 s six \"Jimmy!\" calls (small.en heard the first two as 'Daddy!').",
+    "107.9 s \"Hello, where is he?\" and 114 s \"Yes, I think this is it.\": ad-libs as heard (script: 'Should we wait a little longer? Oh okay, let's begin').",
+    "123-137 s minister: script wording used (audio rhythm matches; Whisper text was garbled). CHECK.",
+    "Owl Eyes \"Amen to that\" and \"Go on\": not found in the audio by either model; no subtitle invented.",
 ]
 # line-by-line check against the script (Fitzgerald ch. 9 text the scenes follow) and both Whisper runs:
 # (time of first old word, first old word, number of old words, new text or "" = not subtitled, reason)
-EDITS = [
-    (18.6, 'shocks', 4, "shocks in my life to me.", "small.en heard 'to me' (script: 'shocks of my life to me')"),
-    (21.8, 'Oh,', 4, "I cannot come", "script 'I cannot come down now'; 'calm'/'come' sound alike; 'Oh' was a breath"),
-    (30.9, 'You', 5, "Yours truly, Meyer Wolfsheim.", "letter sign-off in the script; ASR 'You is truly made emotion'"),
-    (35.3, 'Gatsby', 4, "Gatsby's funeral will be tomorrow.", "script 'Gatsby's funeral is tomorrow'; audio has 'be' (small.en: 'video tomorrow')"),
+EDITS = [   # script = Drive "Great Gatsby Acting out.pdf" (id 1x13u7_Tqpci4WWdTnimBB7_srogtWgrr)
+    (18.6, 'shocks', 4, "shocks of my life to me.", "script 'shocks of my life to me' (small.en also heard 'to me')"),
+    (21.8, 'Oh,', 4, "I cannot come", "script 'I cannot come down now'; 'calm'/'come' sound alike"),
+    (30.9, 'You', 5, "Yours truly, Meyer Wolfsheim.", "script letter sign-off; ASR 'You is truly made emotion'"),
+    (33.9, 'Oh,', 2, "Oh, Klipspringer!", "script 'Oh Klipspringer!'; ASR 'click spring up'"),
+    (35.3, 'Gatsby', 4, "Gatsby's funeral will be tomorrow.", "script 'His funeral will be tomorrow'; audio says 'Gatsby('s) funeral ... be tomorrow'"),
     (52.7, 'shoes', 1, "shoes?", "question"),
-    (58.4, 'I', 8, "I saw it in the Chicago newspaper.", "script line; same rhythm as ASR 'I thought they should come to the newspaper'"),
-    (60.4, 'with', 3, "", "ASR 'with all energy' is unclear (low confidence); not subtitled"),
-    (62.9, 'would', 1, "Would", "capital"), (66.5, 'no', 3, "No, thank you.", "punctuation"), (68.1, 'alright', 2, "Alright then.", "punctuation"),
-    (74.8, 'still', 1, "", "'still' unclear (small.en: 'steal'); not subtitled"),
-    (74.3, 'to', 1, "to...", "line trails off"),
-    (83.2, 'What', 3, "We were good friends.", "script 'We were close friends'; small.en 'We're good friends'"),
+    (55.6, 'Gatz', 1, "Gatz,", "punctuation"), (56.4, "Gatsby's", 2, "Gatsby's son.", "punctuation (heard 'son'; script has no such line: REVIEW)"),
+    (58.4, 'I', 8, "I saw the Chicago paper.", "script; ASR 'I thought they should come to the newspaper'"),
+    (60.4, 'with', 3, "It was all over the newspaper.", "script; ASR 'with all energy'"),
+    (62.9, 'would', 1, "Would", "capital"), (66.5, 'no', 3, "No, thank you.", "punctuation"),
+    (68.1, 'alright', 3, "Mr...? Carraway.", "script 'Mr....? Carraway.'; ASR 'alright then coffee?' (low confidence)"),
+    (72.2, 'I', 8, "I didn't know what you'd want, Mr. Gatsby-", "script 'I didn't know what you'd want, Mr Gatsby-'; ASR 'I don't know what you want to still'"),
+    (83.2, 'What', 3, "We're good friends.", "user fix; small.en 'We're good friends'"),
     (91.4, 'Goodnight,', 3, "Goodnight, goodnight, baby.", "punctuation"),
-    (122.0, 'Mr.', 2, "Mr. Gatsby.", "name: ASR 'Mr. Kanski' / 'Mr. President'; script 'say goodbye to Jay Gatsby'"),
-    (148.7, "I'm", 2, "My God,", "script 'Why, my God! they used to go there by the hundreds'; small.en 'On God'"),
-    (152.7, 'Poor', 2, "", "ASR 'Poor Desi' / 'Or that's me'; script 'The poor son-of-a-bitch'; unclear, not subtitled"),
+    (110.2, 'Hello,', 4, "Hello, is this everyone?", "script 'Is this everyone?'"),
+    (122.0, 'Mr.', 2, "Mr. Gatsby.", "name: ASR 'Mr. Kanski' / 'Mr. President' (user fix)"),
+    (123.0, 'He', 12, "He was a man with big dreams who worked hard to achieve them.", "script; ASR 'He was very thankful that he could work hard to achieve that'"),
+    (127.2, 'And', 16, "And it's not only about how much money we have, but who is there for us", "script ('how much money we have' also heard by small.en)"),
+    (133.0, 'When', 6, "when we need them most.", "script; small.en heard 'when we need them most'"),
+    (134.5, 'And', 9, "May he rest in peace. Amen.", "script; ASR 'And he really knows. The reason is, I'm here' / 'May the President please come in'"),
+    (142.7, 'Nobody', 2, "Nobody could", "script 'Nobody could get to the house'"),
+    (148.7, "I'm", 2, "On God,", "script 'almost almost on god people use to come here'; small.en 'On God'"),
+    (152.7, 'Poor', 2, "Poor Gatsby.", "script 'poor gatsby'; ASR 'Poor Desi'"),
 ]
+SPLIT_BEFORE = [53.3]   # "Hi," is Henry Gatz, not Nick's phone line
+# Whisper loop segments that are really a line (script check): segment start -> text
+RESTORE = {76.08: ("Gatz is my name.", "script 'Gatz is my name'; medium wrote 'Gats, Gats, Gats...', small.en 'That's the guess'")}
 norm = lambda w: re.sub(r"[^a-z']", "", w.lower())
 
 
@@ -80,6 +93,13 @@ def build_words():
     for k, s in enumerate(med):
         txt = s["text"].strip()
         if not s["words"] or s["e"] - s["s"] < 0.05: continue
+        rk = next((r for r in RESTORE if abs(r - s["s"]) < 0.3), None)
+        if rk is not None:
+            toks = RESTORE[rk][0].split(); s0, s1 = s["s"], s["e"]; L = [len(x) + 1 for x in toks]; tt = s0
+            for x, l in zip(toks, L):
+                d_ = (s1 - s0) * l / sum(L)
+                words.append(dict(w=x, s=round(tt, 3), e=round(tt + d_, 3), p=1.0, seg=k, edited=True, fixed_from=txt)); tt += d_
+            continue
         if DROP_LOOP.match(txt.rstrip(".")):
             dropped.append(dict(s=s["s"], e=s["e"], text=txt, why="repeated-token loop (Whisper hallucination on murmur/noise)")); continue
         for w in s["words"]:
@@ -143,9 +163,9 @@ def chunks_of(words):
         if cur:
             prev = words[cur[-1]]
             txt = " ".join(words[j]["w"] for j in cur + [i])
-            scene_cut = any(prev["s"] < c <= w["s"] for c in SCENE_CUTS)
+            scene_cut = any(prev["s"] < c <= w["s"] for c in SCENE_CUTS) and not any(abs(prev["s"] - x) < 0.3 for x in SPLIT_BEFORE)
             new_seg = prev["seg"] != w["seg"] and (re.search(r"[.?!,]$", prev["w"]) or w["s"] - prev["e"] > 0.3 or len(" ".join(words[j]["w"] for j in cur)) > 14)
-            if w["s"] - prev["e"] > 0.7 or scene_cut or new_seg or (len(txt) > 2 * MAXC - 4 and not prev["w"].endswith("Mr.")):
+            if w["s"] - prev["e"] > 0.7 or any(abs(w["s"] - x) < 0.3 for x in SPLIT_BEFORE) or scene_cut or new_seg or (len(txt) > 2 * MAXC - 4 and not prev["w"].endswith("Mr.")):
                 flush()
         cur.append(i)
         if re.search(r"[.?!]$", w["w"]) and not w["w"].endswith("Mr.") and len(" ".join(words[j]["w"] for j in cur)) > 18: flush()
@@ -161,7 +181,7 @@ def chunks_of(words):
                     a, b = (c, out[nb]) if nb > k else (out[nb], c)
                     gap = words[b[0]]["s"] - words[a[-1]]["e"]
                     cut = any(words[a[-1]]["s"] < x <= words[b[0]]["s"] for x in SCENE_CUTS)
-                    if gap < 0.9 and not cut and len(txt(a + b)) <= 2 * MAXC - 2:
+                    if (gap < 1.2 and not cut or gap < 0.5) and len(txt(a + b)) <= 2 * MAXC - 2:
                         out[min(k, nb)] = a + b; del out[max(k, nb)]; k = max(0, min(k, nb) - 1); break
             else:
                 k += 1; continue

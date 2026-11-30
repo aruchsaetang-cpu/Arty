@@ -5,7 +5,7 @@ Times are film seconds (add the intro length for the final video).
 ## Corrections applied (clear name spellings)
 
 - 18.62s: ASR "shocks in my life." -> "shocks"
-- 18.89s: ASR "shocks in my life." -> "in"
+- 18.89s: ASR "shocks in my life." -> "of"
 - 19.02s: ASR "shocks in my life." -> "my"
 - 19.14s: ASR "shocks in my life." -> "life"
 - 19.34s: ASR "shocks in my life." -> "to"
@@ -17,46 +17,108 @@ Times are film seconds (add the intro length for the final video).
 - 31.32s: ASR "You is truly made emotion." -> "truly,"
 - 31.82s: ASR "You is truly made emotion." -> "Meyer"
 - 32.25s: ASR "You is truly made emotion." -> "Wolfsheim."
-- 34.29s: ASR "click spring up." -> "Klipspringer?"
+- 33.86s: ASR "Oh, Klipspringer?" -> "Oh,"
+- 34.12s: ASR "Oh, Klipspringer?" -> "Klipspringer!"
 - 35.32s: ASR "Gatsby funeral be tomorrow." -> "Gatsby's"
 - 35.75s: ASR "Gatsby funeral be tomorrow." -> "funeral"
 - 36.13s: ASR "Gatsby funeral be tomorrow." -> "will"
 - 36.37s: ASR "Gatsby funeral be tomorrow." -> "be"
 - 36.52s: ASR "Gatsby funeral be tomorrow." -> "tomorrow."
 - 52.74s: ASR "shoes" -> "shoes?"
+- 55.62s: ASR "Gatz" -> "Gatz,"
+- 56.36s: ASR "Gatsby's son" -> "Gatsby's"
+- 57.41s: ASR "Gatsby's son" -> "son."
 - 58.04s: ASR "I thought they should come to the newspaper" -> "I"
-- 58.14s: ASR "I thought they should come to the newspaper" -> "saw"
-- 58.37s: ASR "I thought they should come to the newspaper" -> "it"
-- 58.49s: ASR "I thought they should come to the newspaper" -> "in"
-- 58.64s: ASR "I thought they should come to the newspaper" -> "the"
-- 58.84s: ASR "I thought they should come to the newspaper" -> "Chicago"
-- 59.24s: ASR "I thought they should come to the newspaper" -> "newspaper."
+- 58.37s: ASR "I thought they should come to the newspaper" -> "saw"
+- 58.46s: ASR "I thought they should come to the newspaper" -> "the"
+- 58.79s: ASR "I thought they should come to the newspaper" -> "Chicago"
+- 59.30s: ASR "I thought they should come to the newspaper" -> "paper."
+- 60.37s: ASR "with all energy" -> "It"
+- 60.49s: ASR "with all energy" -> "was"
+- 60.78s: ASR "with all energy" -> "all"
+- 60.92s: ASR "with all energy" -> "over"
+- 61.18s: ASR "with all energy" -> "the"
+- 61.39s: ASR "with all energy" -> "newspaper."
 - 62.86s: ASR "would" -> "Would"
 - 66.48s: ASR "no thank you" -> "No,"
 - 66.72s: ASR "no thank you" -> "thank"
 - 67.08s: ASR "no thank you" -> "you."
-- 68.10s: ASR "alright then" -> "Alright"
-- 69.05s: ASR "alright then" -> "then."
-- 74.26s: ASR "to" -> "to..."
-- 83.16s: ASR "What good friends?" -> "We"
-- 83.24s: ASR "What good friends?" -> "were"
-- 83.39s: ASR "What good friends?" -> "good"
-- 83.54s: ASR "What good friends?" -> "friends."
+- 68.10s: ASR "alright then coffee?" -> "Mr...?"
+- 69.93s: ASR "alright then coffee?" -> "Carraway."
+- 71.68s: ASR "I don't know what you want to still" -> "I"
+- 72.20s: ASR "I don't know what you want to still" -> "didn't"
+- 72.38s: ASR "I don't know what you want to still" -> "know"
+- 72.78s: ASR "I don't know what you want to still" -> "what"
+- 73.17s: ASR "I don't know what you want to still" -> "you'd"
+- 73.64s: ASR "I don't know what you want to still" -> "want,"
+- 74.11s: ASR "I don't know what you want to still" -> "Mr."
+- 74.43s: ASR "I don't know what you want to still" -> "Gatsby-"
+- 76.18s: ASR "Gats, Gats, Gats, Gats, Gats, Gats, Gats" -> "Gatz"
+- 76.85s: ASR "Gats, Gats, Gats, Gats, Gats, Gats, Gats" -> "is"
+- 77.32s: ASR "Gats, Gats, Gats, Gats, Gats, Gats, Gats" -> "my"
+- 77.78s: ASR "Gats, Gats, Gats, Gats, Gats, Gats, Gats" -> "name."
+- 83.16s: ASR "What good friends?" -> "We're"
+- 83.35s: ASR "What good friends?" -> "good"
+- 83.51s: ASR "What good friends?" -> "friends."
 - 91.44s: ASR "Goodnight, Goodnight baby." -> "Goodnight,"
 - 91.96s: ASR "Goodnight, Goodnight baby." -> "goodnight,"
 - 92.49s: ASR "Goodnight, Goodnight baby." -> "baby."
+- 110.16s: ASR "Hello, is it everyone?" -> "Hello,"
+- 110.84s: ASR "Hello, is it everyone?" -> "is"
+- 110.93s: ASR "Hello, is it everyone?" -> "this"
+- 111.32s: ASR "Hello, is it everyone?" -> "everyone?"
 - 121.96s: ASR "Mr. Kanski." -> "Mr."
 - 122.23s: ASR "Mr. Kanski." -> "Gatsby."
-- 148.72s: ASR "I'm glad" -> "My"
+- 123.04s: ASR "He was very thankful that he could work hard to achieve that." -> "He"
+- 123.16s: ASR "He was very thankful that he could work hard to achieve that." -> "was"
+- 123.51s: ASR "He was very thankful that he could work hard to achieve that." -> "a"
+- 123.53s: ASR "He was very thankful that he could work hard to achieve that." -> "man"
+- 123.78s: ASR "He was very thankful that he could work hard to achieve that." -> "with"
+- 124.09s: ASR "He was very thankful that he could work hard to achieve that." -> "big"
+- 124.67s: ASR "He was very thankful that he could work hard to achieve that." -> "dreams"
+- 124.77s: ASR "He was very thankful that he could work hard to achieve that." -> "who"
+- 125.19s: ASR "He was very thankful that he could work hard to achieve that." -> "worked"
+- 125.45s: ASR "He was very thankful that he could work hard to achieve that." -> "hard"
+- 125.81s: ASR "He was very thankful that he could work hard to achieve that." -> "to"
+- 125.95s: ASR "He was very thankful that he could work hard to achieve that." -> "achieve"
+- 126.45s: ASR "He was very thankful that he could work hard to achieve that." -> "them."
+- 127.16s: ASR "And it's not only about how much money he had, but who he is for us." -> "And"
+- 127.73s: ASR "And it's not only about how much money he had, but who he is for us." -> "it's"
+- 127.88s: ASR "And it's not only about how much money he had, but who he is for us." -> "not"
+- 128.21s: ASR "And it's not only about how much money he had, but who he is for us." -> "only"
+- 128.69s: ASR "And it's not only about how much money he had, but who he is for us." -> "about"
+- 129.10s: ASR "And it's not only about how much money he had, but who he is for us." -> "how"
+- 129.42s: ASR "And it's not only about how much money he had, but who he is for us." -> "much"
+- 129.89s: ASR "And it's not only about how much money he had, but who he is for us." -> "money"
+- 130.31s: ASR "And it's not only about how much money he had, but who he is for us." -> "we"
+- 130.55s: ASR "And it's not only about how much money he had, but who he is for us." -> "have,"
+- 131.04s: ASR "And it's not only about how much money he had, but who he is for us." -> "but"
+- 131.36s: ASR "And it's not only about how much money he had, but who he is for us." -> "who"
+- 131.68s: ASR "And it's not only about how much money he had, but who he is for us." -> "is"
+- 131.92s: ASR "And it's not only about how much money he had, but who he is for us." -> "there"
+- 132.41s: ASR "And it's not only about how much money he had, but who he is for us." -> "for"
+- 132.87s: ASR "And it's not only about how much money he had, but who he is for us." -> "us"
+- 133.04s: ASR "When we meet him, he knows." -> "when"
+- 133.31s: ASR "When we meet him, he knows." -> "we"
+- 133.47s: ASR "When we meet him, he knows." -> "need"
+- 133.75s: ASR "When we meet him, he knows." -> "them"
+- 134.03s: ASR "When we meet him, he knows." -> "most."
+- 134.50s: ASR "And he really knows. The reason is, I'm here." -> "May"
+- 134.86s: ASR "And he really knows. The reason is, I'm here." -> "he"
+- 135.11s: ASR "And he really knows. The reason is, I'm here." -> "rest"
+- 135.56s: ASR "And he really knows. The reason is, I'm here." -> "in"
+- 135.83s: ASR "And he really knows. The reason is, I'm here." -> "peace."
+- 136.46s: ASR "And he really knows. The reason is, I'm here." -> "Amen."
+- 142.68s: ASR "Nobody can" -> "Nobody"
+- 142.98s: ASR "Nobody can" -> "could"
+- 148.72s: ASR "I'm glad" -> "On"
 - 148.84s: ASR "I'm glad" -> "God,"
+- 152.68s: ASR "Poor Desi." -> "Poor"
+- 152.91s: ASR "Poor Desi." -> "Gatsby."
 - "Gats" -> "Gatz" (Henry Gatz) wherever Whisper wrote it
 
 ## Not shown as subtitles (Whisper invented text from murmur/noise)
 
-- 76.08-78.72s: "Gats, Gats, Gats, Gats, Gats, Gats, Gats" (repeated-token loop (Whisper hallucination on murmur/noise))
-- 60.34-61.98s: "with all energy" (ASR 'with all energy' is unclear (low confidence); not subtitled)
-- 74.76-75.06s: "still" ('still' unclear (small.en: 'steal'); not subtitled)
-- 152.68-153.28s: "Poor Desi." (ASR 'Poor Desi' / 'Or that's me'; script 'The poor son-of-a-bitch'; unclear, not subtitled)
 
 ## Heard vs the script (please confirm with the user; subtitles show what Whisper heard)
 
@@ -82,21 +144,14 @@ Times are film seconds (add the intro length for the final video).
 | 15.10 | Wolfsheim, | = | 0.48 |
 | 21.36 | it. | = | 0.43 |
 | 27.76 | and | I | 0.44 |
-| 34.29 | Klipspringer? | Cliff's made a Gatsby | 0.51 |
 | 46.92 | and | = | 0.44 |
 | 48.62 | gonna | going to | 0.65 |
 | 50.34 | to | = | 0.44 |
 | 53.34 | Hi, | = | 0.26 |
-| 55.62 | Gatz | Gats. | 0.59 |
-| 56.36 | Gatsby's | Gats. | 0.53 |
-| 57.20 | son | Gats. | 0.54 |
-| 63.58 | you | Gats. | 0.98 |
-| 64.11 | like | Gats. | 1.00 |
-| 64.18 | a | Gats. | 0.94 |
-| 64.38 | coffee? | Gats. | 0.94 |
-| 69.93 | coffee? | Gats. | 0.50 |
-| 73.41 | you | you're going | 0.62 |
-| 73.64 | want | you're going | 0.56 |
+| 63.58 | you | don't | 0.98 |
+| 64.11 | like | don't | 1.00 |
+| 64.18 | a | don't | 0.94 |
+| 64.38 | coffee? | don't | 0.94 |
 | 80.18 | Were | = | 0.24 |
 | 86.42 | East. | day. It's the second day, please. | 0.56 |
 | 88.38 | No, | = | 0.48 |
@@ -118,32 +173,5 @@ Times are film seconds (add the intro length for the final video).
 | 115.86 | it. | (nothing) | 0.43 |
 | 117.13 | We | = | 0.21 |
 | 120.70 | today | to get | 0.76 |
-| 123.04 | He | President. It | 0.80 |
-| 123.52 | very | a great time to give you more time | 0.47 |
-| 123.90 | thankful | a great time to give you more time | 0.37 |
-| 124.24 | that | a great time to give you more time | 0.29 |
-| 124.67 | he | a great time to give you more time | 0.54 |
-| 124.70 | could | a great time to give you more time | 0.10 |
-| 124.80 | work | a great time to give you more time | 0.37 |
-| 125.44 | hard | a great time to give you more time | 0.96 |
-| 129.69 | he | we have, | 0.95 |
-| 130.06 | had, | we have, | 0.64 |
-| 131.36 | who | the money | 0.64 |
-| 131.54 | he | the money | 0.99 |
-| 133.04 | When | = | 0.23 |
-| 133.40 | meet | need them most. May | 0.47 |
-| 133.52 | him, | need them most. May | 0.91 |
-| 133.90 | he | need them most. May | 0.30 |
-| 134.06 | knows. | need them most. May | 0.56 |
-| 134.50 | And | need them most. May | 0.39 |
-| 134.86 | he | need them most. May | 0.87 |
-| 135.00 | really | need them most. May | 0.16 |
-| 135.00 | knows. | need them most. May | 0.12 |
-| 135.00 | The | = | 0.02 |
-| 135.00 | reason | President please come in. | 0.44 |
-| 135.30 | is, | President please come in. | 0.23 |
-| 136.32 | I'm | President please come in. | 0.29 |
-| 136.46 | here. | President please come in. | 0.11 |
-| 143.00 | can | = | 0.48 |
 | 143.63 | house | = | 0.47 |
 | 146.41 | Ah, | = | 0.46 |
