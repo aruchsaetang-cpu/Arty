@@ -1213,6 +1213,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
+   "alt_model": "Gats.",
    "fixed_from": "I thought they should come to the newspaper"
   },
   {
@@ -1223,7 +1224,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "I thought they should come to the newspaper"
   },
   {
@@ -1234,7 +1235,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "I thought they should come to the newspaper"
   },
   {
@@ -1245,7 +1246,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "I thought they should come to the newspaper"
   },
   {
@@ -1256,7 +1257,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "I thought they should come to the newspaper"
   },
   {
@@ -1267,7 +1268,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "with all energy"
   },
   {
@@ -1278,7 +1279,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "with all energy"
   },
   {
@@ -1289,7 +1290,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "with all energy"
   },
   {
@@ -1300,7 +1301,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "with all energy"
   },
   {
@@ -1311,7 +1312,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "with all energy"
   },
   {
@@ -1322,7 +1323,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "with all energy"
   },
   {
@@ -1333,7 +1334,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "would"
   },
   {
@@ -1344,7 +1345,7 @@
    "key": false,
    "uncertain": true,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't"
+   "alt_model": "Gats."
   },
   {
    "w": "like",
@@ -1354,7 +1355,7 @@
    "key": false,
    "uncertain": true,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't"
+   "alt_model": "Gats."
   },
   {
    "w": "a",
@@ -1364,7 +1365,7 @@
    "key": false,
    "uncertain": true,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't"
+   "alt_model": "Gats."
   },
   {
    "w": "coffee?",
@@ -1374,7 +1375,7 @@
    "key": false,
    "uncertain": true,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't"
+   "alt_model": "Gats."
   },
   {
    "w": "No,",
@@ -1384,7 +1385,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "no thank you"
   },
   {
@@ -1395,7 +1396,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "no thank you"
   },
   {
@@ -1406,7 +1407,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "no thank you"
   },
   {
@@ -1417,7 +1418,7 @@
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "alright then coffee?"
   },
   {
@@ -1428,35 +1429,33 @@
    "key": true,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
+   "alt_model": "Gats.",
    "fixed_from": "alright then coffee?"
   },
   {
    "w": "I",
    "start": 71.68,
-   "end": 71.837,
+   "end": 71.868,
    "prob": 1.0,
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
    "fixed_from": "I don't know what you want to still"
   },
   {
-   "w": "didn't",
+   "w": "don't",
    "start": 72.2,
    "end": 72.39,
    "prob": 1.0,
    "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "don't",
    "fixed_from": "I don't know what you want to still"
   },
   {
    "w": "know",
-   "start": 72.38,
-   "end": 72.79,
+   "start": 72.45,
+   "end": 72.91,
    "prob": 1.0,
    "key": false,
    "uncertain": false,
@@ -1465,8 +1464,8 @@
   },
   {
    "w": "what",
-   "start": 72.78,
-   "end": 73.18,
+   "start": 72.9,
+   "end": 73.23,
    "prob": 1.0,
    "key": false,
    "uncertain": false,
@@ -1474,9 +1473,9 @@
    "fixed_from": "I don't know what you want to still"
   },
   {
-   "w": "you'd",
-   "start": 73.17,
-   "end": 73.65,
+   "w": "you",
+   "start": 73.41,
+   "end": 73.74,
    "prob": 1.0,
    "key": false,
    "uncertain": false,
@@ -1486,8 +1485,8 @@
   },
   {
    "w": "want,",
-   "start": 73.64,
-   "end": 74.12,
+   "start": 73.87,
+   "end": 74.31,
    "prob": 1.0,
    "key": false,
    "uncertain": false,
@@ -1496,22 +1495,11 @@
    "fixed_from": "I don't know what you want to still"
   },
   {
-   "w": "Mr.",
-   "start": 74.11,
-   "end": 74.44,
-   "prob": 1.0,
-   "key": false,
-   "uncertain": false,
-   "speaker_guess": "HENRY GATZ / NICK",
-   "alt_model": "you're going to steal. That's the guess. That's the guess.",
-   "fixed_from": "I don't know what you want to still"
-  },
-  {
-   "w": "Gatsby-",
-   "start": 74.43,
+   "w": "Mister.",
+   "start": 74.3,
    "end": 75.06,
    "prob": 1.0,
-   "key": true,
+   "key": false,
    "uncertain": false,
    "speaker_guess": "HENRY GATZ / NICK",
    "alt_model": "you're going to steal. That's the guess. That's the guess.",

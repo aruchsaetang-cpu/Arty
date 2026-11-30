@@ -46,13 +46,12 @@ Times are film seconds (add the intro length for the final video).
 - 68.10s: ASR "alright then coffee?" -> "Mr...?"
 - 69.93s: ASR "alright then coffee?" -> "Carraway."
 - 71.68s: ASR "I don't know what you want to still" -> "I"
-- 72.20s: ASR "I don't know what you want to still" -> "didn't"
-- 72.38s: ASR "I don't know what you want to still" -> "know"
-- 72.78s: ASR "I don't know what you want to still" -> "what"
-- 73.17s: ASR "I don't know what you want to still" -> "you'd"
-- 73.64s: ASR "I don't know what you want to still" -> "want,"
-- 74.11s: ASR "I don't know what you want to still" -> "Mr."
-- 74.43s: ASR "I don't know what you want to still" -> "Gatsby-"
+- 72.20s: ASR "I don't know what you want to still" -> "don't"
+- 72.45s: ASR "I don't know what you want to still" -> "know"
+- 72.90s: ASR "I don't know what you want to still" -> "what"
+- 73.41s: ASR "I don't know what you want to still" -> "you"
+- 73.87s: ASR "I don't know what you want to still" -> "want,"
+- 74.30s: ASR "I don't know what you want to still" -> "Mister."
 - 76.18s: ASR "Gats, Gats, Gats, Gats, Gats, Gats, Gats" -> "Gatz"
 - 76.85s: ASR "Gats, Gats, Gats, Gats, Gats, Gats, Gats" -> "is"
 - 77.32s: ASR "Gats, Gats, Gats, Gats, Gats, Gats, Gats" -> "my"
@@ -122,15 +121,17 @@ Times are film seconds (add the intro length for the final video).
 
 ## Heard vs the script (please confirm with the user; subtitles show what Whisper heard)
 
-- ~49-53 s "...ask to bring you a tennis shoes": script has Klipspringer asking for his tennis shoes; wording as heard.
-- ~56.3 s "I'm Henry Gatz, Gatsby's son": Henry Gatz is Gatsby's FATHER in the script; Whisper (both runs) heard "son". Maybe "Gatsby's father" or a line slip by the actor.
-- ~58-62 s "I thought they should come to the newspaper with all energy": low confidence; script line differs; may be wrong.
-- ~76-79 s Whisper wrote "Gats, Gats, Gats..." (7x) over quiet murmur: dropped (not shown). If someone says a line here, it has no subtitle.
-- ~95-105 s six "Jimmy!" calls: energy shows voice at each; if fewer calls are spoken, delete extras.
-- ~117-123 s "say goodbye to Mr. Kanski": script says "Jay Gatsby"; the name is unclear in the audio. Kept as heard: please confirm (likely "Mr. Gatsby").
-- ~123-137 s minister speech: many low-confidence words ("thankful", "When we meet him, he knows", "The reason is, I'm here").
-- Script "Amen." / Owl Eyes "Amen to that": Whisper did not hear any "Amen" in the audio; no subtitle invented.
-- ~152.7 s "Poor Desi": script has "poor son-of-a-bitch"; audio unclear. Kept as heard: please confirm.
+- 0-7 s "Hello, this is Gatsby's house. Are you able to come to Gatsby's home to help?": script says "Gatsby's funeral is tomorrow. Would you be able to attend?"; both Whisper runs heard the ad-lib, kept as spoken ('home' unsure: small.en heard 'room').
+- 12.5 s "Dear Mr. Carraway, Mr. Wolfsheim, ...": both runs heard 'Mr. Wolfsheim' read inside the letter; kept.
+- 19.8 s "I hardly can believe it.": not in the PDF but both runs heard it (novel text); kept.
+- 56.3 s "Gatsby's son.": PDF has "I am Henry Gatz. Mister."; Whisper heard 'Gatsby's son'. CHECK: maybe say 'Gatsby's father' or delete.
+- 58-62 s "I saw the Chicago paper. It was all over the newspaper.": script words put on Whisper's 'I thought they should come to the newspaper / with all energy' (same rhythm). CHECK.
+- 68-70 s "Mr...? Carraway.": script words on Whisper's low-confidence 'alright then ... coffee?'. CHECK.
+- 72-79 s "I didn't know what you'd want, Mr. Gatsby- / Gatz is my name.": script words; Whisper heard 'I don't know what you want to still' and 'Gats, Gats...'/'That's the guess'. CHECK.
+- 95-105 s six "Jimmy!" calls (small.en heard the first two as 'Daddy!').
+- 107.9 s "Hello, where is he?" and 114 s "Yes, I think this is it.": ad-libs as heard (script: 'Should we wait a little longer? Oh okay, let's begin').
+- 123-137 s minister: script wording used (audio rhythm matches; Whisper text was garbled). CHECK.
+- Owl Eyes "Amen to that" and "Go on": not found in the audio by either model; no subtitle invented.
 
 ## Uncertain words (shown as heard; please confirm)
 
@@ -148,10 +149,10 @@ Times are film seconds (add the intro length for the final video).
 | 48.62 | gonna | going to | 0.65 |
 | 50.34 | to | = | 0.44 |
 | 53.34 | Hi, | = | 0.26 |
-| 63.58 | you | don't | 0.98 |
-| 64.11 | like | don't | 1.00 |
-| 64.18 | a | don't | 0.94 |
-| 64.38 | coffee? | don't | 0.94 |
+| 63.58 | you | Gats. | 0.98 |
+| 64.11 | like | Gats. | 1.00 |
+| 64.18 | a | Gats. | 0.94 |
+| 64.38 | coffee? | Gats. | 0.94 |
 | 80.18 | Were | = | 0.24 |
 | 86.42 | East. | day. It's the second day, please. | 0.56 |
 | 88.38 | No, | = | 0.48 |

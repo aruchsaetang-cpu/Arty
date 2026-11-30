@@ -52,7 +52,7 @@ EDITS = [   # script = Drive "Great Gatsby Acting out.pdf" (id 1x13u7_Tqpci4WWdT
     (60.4, 'with', 3, "It was all over the newspaper.", "script; ASR 'with all energy'"),
     (62.9, 'would', 1, "Would", "capital"), (66.5, 'no', 3, "No, thank you.", "punctuation"),
     (68.1, 'alright', 3, "Mr...? Carraway.", "script 'Mr....? Carraway.'; ASR 'alright then coffee?' (low confidence)"),
-    (72.2, 'I', 8, "I didn't know what you'd want, Mr. Gatsby-", "script 'I didn't know what you'd want, Mr Gatsby-'; ASR 'I don't know what you want to still'"),
+    (72.2, 'I', 8, "I don't know what you want, Mister.", "user (heard on set): 'what you want, Mister' (script 'I didn't know what you'd want, Mr Gatsby-'); ASR 'I don't know what you want to still'"),
     (83.2, 'What', 3, "We're good friends.", "user fix; small.en 'We're good friends'"),
     (91.4, 'Goodnight,', 3, "Goodnight, goodnight, baby.", "punctuation"),
     (110.2, 'Hello,', 4, "Hello, is this everyone?", "script 'Is this everyone?'"),

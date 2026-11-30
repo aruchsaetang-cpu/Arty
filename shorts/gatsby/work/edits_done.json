@@ -80,8 +80,8 @@
  {
   "t": 71.68,
   "old": "I don't know what you want to still",
-  "new": "I didn't know what you'd want, Mr. Gatsby-",
-  "why": "script 'I didn't know what you'd want, Mr Gatsby-'; ASR 'I don't know what you want to still'"
+  "new": "I don't know what you want, Mister.",
+  "why": "user (heard on set): 'what you want, Mister' (script 'I didn't know what you'd want, Mr Gatsby-'); ASR 'I don't know what you want to still'"
  },
  {
   "t": 83.16,

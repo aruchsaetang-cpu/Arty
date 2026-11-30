@@ -1,8 +1,8 @@
 # Caption changes after the script check (old -> new)
 
-Script: Drive "Great Gatsby Acting out.pdf". Rule: script words where the audio matches; ad-libs kept as spoken; nothing invented.
+Script: Drive "Great Gatsby Acting out.pdf" + the user's own fixes. Rule: script words where the audio matches; ad-libs kept as spoken; nothing invented.
 
-## Word-level edits (film time, s)
+## Word-level edits (film time in s; add 4.3 s for the final video)
 
 | time | old (Whisper) | new | why |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Script: Drive "Great Gatsby Acting out.pdf". Rule: script words where the audio 
 | 62.86 | would | Would | capital |
 | 66.48 | no thank you | No, thank you. | punctuation |
 | 68.10 | alright then coffee? | Mr...? Carraway. | script 'Mr....? Carraway.'; ASR 'alright then coffee?' (low confidence) |
-| 71.68 | I don't know what you want to still | I didn't know what you'd want, Mr. Gatsby- | script 'I didn't know what you'd want, Mr Gatsby-'; ASR 'I don't know what you want to still' |
+| 71.68 | I don't know what you want to still | I don't know what you want, Mister. | user (heard on set): 'what you want, Mister' (script 'I didn't know what you'd want, Mr Gatsby-'); ASR 'I don't know what you want to still' |
 | 83.16 | What good friends? | We're good friends. | user fix; small.en 'We're good friends' |
 | 91.44 | Goodnight, Goodnight baby. | Goodnight, goodnight, baby. | punctuation |
 | 110.16 | Hello, is it everyone? | Hello, is this everyone? | script 'Is this everyone?' |
@@ -31,11 +31,11 @@ Script: Drive "Great Gatsby Acting out.pdf". Rule: script words where the audio 
 | 142.68 | Nobody can | Nobody could | script 'Nobody could get to the house' |
 | 148.72 | I'm glad | On God, | script 'almost almost on god people use to come here'; small.en 'On God' |
 | 152.68 | Poor Desi. | Poor Gatsby. | script 'poor gatsby'; ASR 'Poor Desi' |
-| 76.08 | (not shown; Whisper: 'Gats, Gats, Gats...' / 'That's the guess') | Gatz is my name. | script line, restored |
+| 76.08 | (not shown; Whisper: 'Gats, Gats, Gats...' / small.en 'That's the guess') | Gatz is my name. | script line, restored |
 
-## Caption list: old -> new
+## Caption list: old -> new (only changed captions; film time)
 
-| old cue (time: text) | new cue (time: text) |
+| old caption(s) | new caption |
 |---|---|
 | 18.59-21.71: shocks in my life. I / hardly can believe it. | 18.59-19.71: shocks of my life to me. |
 | 18.59-21.71: shocks in my life. I / hardly can believe it. | 19.75-21.71: I hardly can believe it. |
@@ -49,7 +49,7 @@ Script: Drive "Great Gatsby Acting out.pdf". Rule: script words where the audio 
 | 60.34-61.97: with all energy | 60.34-61.97: It was all over the newspaper. |
 | 62.83-65.37: would you like a coffee? | 62.83-65.37: Would you like a coffee? |
 | 66.45-67.63: no thank you<br>68.07-70.22: alright then coffee? | 66.45-70.22: No, thank you. Mr...? Carraway. |
-| 72.17-74.69: I don't know what you want to<br>74.73-75.63: still | 71.65-75.31: I didn't know what / you'd want, Mr. Gatsby- |
+| 72.17-74.69: I don't know what you want to<br>74.73-75.63: still | 71.65-75.31: I don't know what you want, Mister. |
 | (none) | 76.15-78.92: Gatz is my name. |
 | 83.13-84.05: What good friends? | 83.13-84.05: We're good friends. |
 | 91.41-92.48: Goodnight, Goodnight baby. | 91.41-92.86: Goodnight, goodnight, baby. |
