@@ -1,8 +1,21 @@
 # Caption changes after the script check (old -> new)
 
-Script: Drive "Great Gatsby Acting out.pdf" + the user's own fixes. Rule: script words where the audio matches; ad-libs kept as spoken; nothing invented.
+Script: Drive "Great Gatsby Acting out.pdf" + the user's fixes. Rules: script words where the audio matches; ad-libs kept as spoken only when both Whisper runs agree; unsure parts get NO subtitle; nothing invented.
+Times are film seconds; add 4.3 s for the final video.
 
-## Word-level edits (film time in s; add 4.3 s for the final video)
+## Removed captions (not verifiable: the two Whisper runs disagree and the script has no such line)
+
+| time | text that was shown | why unsure |
+|---|---|---|
+| 3.28 | Are you able to come to Gatsby's home to help? | home (other run: room) |
+| 90.20 | Have a good rest. | Have (other run: I'm impressed.); a (other run: I'm impressed.); rest. (other run: night,) |
+| 95.49 | Jimmy! | Jimmy! (other run: Daddy! Daddy!) |
+| 96.96 | Jimmy! | Jimmy! (other run: Daddy! Daddy!) |
+| 98.40 | Jimmy! | Jimmy! (other run: Daddy! Daddy!) |
+| 107.94 | Hello, where is he? | where (other run: buddy, sir.); is (other run: buddy, sir.); he? (other run: buddy, sir.) |
+| 114.12 | Yes, I think this is it. | Yes, (other run: (nothing)); I (other run: (nothing)); think (other run: (nothing)); this (other run: (nothing)); is (other run: (nothing)); it. (other run: (nothing)) |
+
+## Word-level edits
 
 | time | old (Whisper) | new | why |
 |---|---|---|---|
@@ -33,7 +46,7 @@ Script: Drive "Great Gatsby Acting out.pdf" + the user's own fixes. Rule: script
 | 152.68 | Poor Desi. | Poor Gatsby. | script 'poor gatsby'; ASR 'Poor Desi' |
 | 76.08 | (not shown; Whisper: 'Gats, Gats, Gats...' / small.en 'That's the guess') | Gatz is my name. | script line, restored |
 
-## Caption list: old -> new (only changed captions; film time)
+## Caption list: old -> new (changed or new captions)
 
 | old caption(s) | new caption |
 |---|---|
@@ -62,3 +75,47 @@ Script: Drive "Great Gatsby Acting out.pdf" + the user's own fixes. Rule: script
 | 142.65-144.35: Nobody can get to the house for real. | 142.65-144.35: Nobody could get to / the house for real. |
 | 148.69-150.87: I'm glad people used to / come here by the hundreds. | 148.69-150.87: On God, people used to / come here by the hundreds. |
 | 152.65-153.55: Poor Desi. | 152.65-153.55: Poor Gatsby. |
+
+## Final caption list
+
+- 0.00-2.86: Hello, this is Gatsby's house.
+- 8.11-10.26: Okay, thank you.
+- 12.51-18.55: Dear Mr. Carraway, Mr. Wolfsheim, / this has been one of the most terrible
+- 18.59-19.71: shocks of my life to me.
+- 19.75-21.71: I hardly can believe it.
+- 21.75-27.69: I cannot come down now as I am tied / up in some very important business
+- 27.73-30.83: and cannot get mixed / up in this thing now.
+- 30.87-33.30: Yours truly, Meyer Wolfsheim.
+- 33.83-37.26: Oh, Klipspringer! Gatsby's / funeral will be tomorrow.
+- 37.41-40.09: Be sure to bring some / flowers with you.
+- 40.15-42.36: A picnic. You're going on a picnic.
+- 42.51-45.14: Forgot what? You're / supposed to be joking me.
+- 45.31-46.85: You were there the whole time
+- 46.89-50.27: and now you're not gonna / come to his funeral and ask
+- 50.31-53.27: to bring you a tennis shoes?
+- 53.31-56.12: Hi, I'm Henry Gatz,
+- 56.33-59.71: Gatsby's son. I saw the Chicago paper.
+- 60.34-61.97: It was all over the newspaper.
+- 62.83-65.37: Would you like a coffee?
+- 66.45-70.22: No, thank you. Mr...? Carraway.
+- 71.65-75.31: I don't know what you want, Mister.
+- 76.15-78.92: Gatz is my name.
+- 80.15-82.48: Were you close friends with Jimmy?
+- 83.13-84.05: We're good friends.
+- 84.94-87.27: Jimmy liked it back in the East.
+- 88.35-89.34: No, not here.
+- 91.41-92.86: Goodnight, goodnight, baby.
+- 100.29-101.19: Jimmy!
+- 102.32-103.22: Jimmy!
+- 104.47-105.37: Jimmy!
+- 110.13-112.14: Hello, is this everyone?
+- 117.10-122.94: We are here today to say / goodbye to Mr. Gatsby.
+- 123.01-127.07: He was a man with big dreams / who worked hard to achieve them.
+- 127.13-132.97: And it's not only about how much / money we have, but who is there for us
+- 133.01-134.43: when we need them most.
+- 134.47-137.25: May he rest in peace. Amen.
+- 142.65-144.35: Nobody could get to / the house for real.
+- 144.52-146.29: It's impossible to get in here.
+- 146.38-148.59: Ah, almost, almost.
+- 148.69-150.87: On God, people used to / come here by the hundreds.
+- 152.65-153.55: Poor Gatsby.

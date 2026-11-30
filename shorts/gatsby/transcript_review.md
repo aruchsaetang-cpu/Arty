@@ -138,31 +138,12 @@ Times are film seconds (add the intro length for the final video).
 | time | heard (medium) | other model | confidence |
 |---|---|---|---|
 | 6.22 | home | room | 0.17 |
-| 6.52 | to | = | 0.31 |
-| 6.90 | help? | = | 0.27 |
-| 8.14 | Okay, | = | 0.38 |
-| 14.62 | Mr. | = | 0.05 |
-| 15.10 | Wolfsheim, | = | 0.48 |
-| 21.36 | it. | = | 0.43 |
-| 27.76 | and | I | 0.44 |
-| 46.92 | and | = | 0.44 |
-| 48.62 | gonna | going to | 0.65 |
-| 50.34 | to | = | 0.44 |
-| 53.34 | Hi, | = | 0.26 |
-| 63.58 | you | Gats. | 0.98 |
-| 64.11 | like | Gats. | 1.00 |
-| 64.18 | a | Gats. | 0.94 |
-| 64.38 | coffee? | Gats. | 0.94 |
-| 80.18 | Were | = | 0.24 |
-| 86.42 | East. | day. It's the second day, please. | 0.56 |
-| 88.38 | No, | = | 0.48 |
 | 90.20 | Have | I'm impressed. | 0.86 |
 | 90.26 | a | I'm impressed. | 0.99 |
 | 90.54 | rest. | night, | 0.99 |
 | 95.49 | Jimmy! | Daddy! Daddy! | 0.69 |
 | 96.96 | Jimmy! | Daddy! Daddy! | 0.55 |
 | 98.40 | Jimmy! | Daddy! Daddy! | 0.26 |
-| 107.94 | Hello, | = | 0.30 |
 | 108.54 | where | buddy, sir. | 0.62 |
 | 108.78 | is | buddy, sir. | 0.91 |
 | 108.96 | he? | buddy, sir. | 0.19 |
@@ -172,7 +153,3 @@ Times are film seconds (add the intro length for the final video).
 | 115.16 | this | (nothing) | 0.71 |
 | 115.83 | is | (nothing) | 0.95 |
 | 115.86 | it. | (nothing) | 0.43 |
-| 117.13 | We | = | 0.21 |
-| 120.70 | today | to get | 0.76 |
-| 143.63 | house | = | 0.47 |
-| 146.41 | Ah, | = | 0.46 |

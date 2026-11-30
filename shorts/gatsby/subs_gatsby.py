@@ -65,6 +65,7 @@ EDITS = [   # script = Drive "Great Gatsby Acting out.pdf" (id 1x13u7_Tqpci4WWdT
     (148.7, "I'm", 2, "On God,", "script 'almost almost on god people use to come here'; small.en 'On God'"),
     (152.7, 'Poor', 2, "Poor Gatsby.", "script 'poor gatsby'; ASR 'Poor Desi'"),
 ]
+SCRIPT_OK = [27.8, 46.9, 62.9, 85.0, 117.1]   # "and cannot get mixed up...", "and now you're not gonna come...", "Would you like a coffee?", "Jimmy liked it back in the East.", "We are here today to say goodbye..."
 SPLIT_BEFORE = [53.3]   # "Hi," is Henry Gatz, not Nick's phone line
 # Whisper loop segments that are really a line (script check): segment start -> text
 RESTORE = {76.08: ("Gatz is my name.", "script 'Gatz is my name'; medium wrote 'Gats, Gats, Gats...', small.en 'That's the guess'")}
@@ -137,7 +138,8 @@ def build_words():
     act, floor = vad()
     for i, w in enumerate(words):
         w["key"] = norm(w["w"]) in {norm(k) for k in KEY}
-        w["uncertain"] = (w["p"] < 0.5 or i in disagree) and not w.get("edited")
+        # verified = script/user-confirmed edit, or both Whisper runs heard the same word (user rule: unsure -> no subtitle)
+        w["uncertain"] = (i in disagree) and not w.get("edited")
         # snap to VAD: start no earlier than speech onset, end no later than speech end
         a, b = int(w["s"] * 100), int(w["e"] * 100)
         seg = act[a:b + 1]
@@ -268,6 +270,16 @@ def main():
     words, dropped, disagree = build_words()
     film_dur = 4721 / 30
     chunks = chunks_of(words)
+    # captions whose words match the PDF script (or differ from the 2nd run only by 'gonna'/'going to') count as verified
+    for c in chunks:
+        if any(abs(words[c[0]]["s"] - t) < 0.4 for t in SCRIPT_OK):
+            for i in c: words[i]["uncertain"] = False
+    removed = [c for c in chunks if any(words[i]["uncertain"] for i in c)]
+    chunks = [c for c in chunks if not any(words[i]["uncertain"] for i in c)]
+    json.dump([dict(start=words[c[0]]["s"], end=words[c[-1]]["e"], text=" ".join(words[i]["w"] for i in c),
+                    unsure=[words[i]["w"] + " (other run: " + words[i].get("alt", "?") + ")" for i in c if words[i]["uncertain"]]) for c in removed],
+              open(os.path.join(HERE, "work", "removed_captions.json"), "w"), indent=1)
+    print("removed", len(removed), "unverified captions")
     spans = ass(words, chunks, film_dur)
     for w in words: w["speaker_guess"] = speaker_guess(w["s"])
     json.dump(dict(source="local_refs/gatsby/gatsby_src.mov", asr="openai-whisper medium (word_timestamps) + small.en beam-5 second pass",

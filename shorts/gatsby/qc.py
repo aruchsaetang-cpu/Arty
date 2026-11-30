@@ -103,7 +103,9 @@ say(not ovl, f"no overlapping cues ({len(ovl)})")
 say(not over, f"all cues <= 2 lines and inside the 1680 px safe width (widest line {max(max(q['line_px']) for q in cues)} px)")
 tr = json.load(open(os.path.join(HERE, "transcript.json")))
 shown = sum(len(q["words"]) for q in cues)
-say(shown == len(tr["words"]), f"every transcript word is in a cue ({shown}/{len(tr['words'])}); dropped hallucinations listed in transcript_review.md: {len(tr['dropped'])}")
+rem = json.load(open(os.path.join(WORK, "removed_captions.json")))
+nrem = sum(len(r["text"].split()) for r in rem)
+say(shown + nrem == len(tr["words"]), f"every transcript word is in a cue or in a removed (unverified) caption: {shown} shown + {nrem} removed = {len(tr['words'])}; {len(rem)} unverified captions removed (CAPTION_CHANGES.md)")
 novad = [w for w in tr["words"] if not w.get("vad_speech", True)]
 cd = subprocess.run(["nice", "ffmpeg", "-hide_banner", "-ss", str(NI / FPS + 1), "-t", str(NF / FPS - 2), "-i", FIN, "-vf", "cropdetect=24:2:0",
                      "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
