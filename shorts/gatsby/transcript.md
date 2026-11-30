@@ -1,0 +1,60 @@
+# Gatsby Funeral: transcript (what is actually spoken, Whisper medium + checks)
+
+Words in [brackets?] are uncertain (low confidence or the second model heard something else). See transcript_review.md.
+
+- `   0.00-   2.86` **NICK**: Hello, this is Gatsby's house.
+- `   3.25-   7.44` **NICK**: Are you able to come to Gatsby's [home?] [to?] [help??]
+- `   8.11-  10.26` **NICK**: [Okay,?] thank you.
+- `  12.51-  18.55` **NICK**: Dear Mr. Carraway, [Mr.?] [Wolfsheim,?] this has been one of the most terrible
+- `  18.59-  21.71` **NICK**: [shocks?] in my life. I hardly can believe [it.?]
+- `  21.75-  26.89` **NICK**: [Oh,?] [I?] cannot calm down now as I am tied up in some very important
+- `  26.93-  30.83` **NICK**: business [and?] cannot get mixed up in this thing now.
+- `  30.87-  33.30` **NICK**: You [is?] truly [made?] [emotion.?]
+- `  33.83-  35.25` **NICK**: Oh, Klipspringer?
+- `  35.29-  37.26` **NICK**: Gatsby funeral be tomorrow.
+- `  37.41-  40.09` **NICK**: Be sure to bring some flowers with you.
+- `  40.15-  42.36` **NICK**: A picnic. You're going on a picnic.
+- `  42.51-  43.43` **NICK**: Forgot what?
+- `  43.47-  45.14` **NICK**: You're supposed to be joking me.
+- `  45.31-  46.85` **NICK**: You were there the whole time
+- `  46.89-  50.27` **NICK**: [and?] now you're not gonna come to his funeral and ask
+- `  50.31-  53.27` **NICK**: [to?] bring you a tennis [shoes?]
+- `  53.31-  54.49` **HENRY GATZ / NICK**: [Hi,?]
+- `  54.53-  56.12` **HENRY GATZ / NICK**: I'm Henry Gatz
+- `  56.33-  57.53` **HENRY GATZ / NICK**: Gatsby's son
+- `  58.34-  59.71` **HENRY GATZ / NICK**: [I?] [thought?] [they?] should [come?] to the [newspaper?]
+- `  60.34-  61.97` **HENRY GATZ / NICK**: [with?] all [energy?]
+- `  62.83-  65.37` **HENRY GATZ / NICK**: [would?] you like a coffee?
+- `  66.45-  67.63` **HENRY GATZ / NICK**: [no?] thank you
+- `  68.07-  70.22` **HENRY GATZ / NICK**: [alright?] then [coffee??]
+- `  72.17-  74.69` **HENRY GATZ / NICK**: I don't know what you want [to?]
+- `  74.73-  75.63` **HENRY GATZ / NICK**: [still?]
+- `  80.15-  82.48` **HENRY GATZ / NICK**: [Were?] you close friends with Jimmy?
+- `  83.13-  84.05` **HENRY GATZ / NICK**: What good friends?
+- `  84.94-  87.27` **HENRY GATZ / NICK**: Jimmy liked it back in the East.
+- `  88.35-  89.34` **HENRY GATZ / NICK**: [No,?] not here.
+- `  90.17-  91.19` **HENRY GATZ / NICK**: Have a good rest.
+- `  91.41-  92.48` **HENRY GATZ / NICK**: Goodnight, [Goodnight?] baby.
+- `  95.46-  96.36` **HENRY GATZ / NICK**: Jimmy!
+- `  96.93-  98.00` **HENRY GATZ / NICK**: Jimmy!
+- `  98.37-  99.27` **HENRY GATZ / NICK**: [Jimmy!?]
+- ` 100.29- 101.19` **HENRY GATZ / NICK**: Jimmy!
+- ` 102.32- 103.22` **HENRY GATZ / NICK**: Jimmy!
+- ` 104.47- 105.37` **HENRY GATZ / NICK**: Jimmy!
+- ` 107.91- 109.31` **MINISTER**: [Hello,?] where is [he??]
+- ` 110.13- 112.14` **MINISTER**: Hello, is it everyone?
+- ` 114.09- 117.06` **MINISTER**: Yes, I think this is [it.?]
+- ` 117.10- 122.94` **MINISTER**: [We?] are here today to say goodbye to Mr. [Kanski.?]
+- ` 123.01- 127.07` **MINISTER**: He was [very?] [thankful?] [that?] he [could?] [work?] hard to achieve that.
+- ` 127.13- 130.88` **MINISTER**: And it's not only about how much money he had,
+- ` 131.10- 132.97` **MINISTER**: but who he is for us.
+- ` 133.01- 134.43` **MINISTER**: [When?] we [meet?] him, [he?] knows.
+- ` 134.47- 134.93` **MINISTER**: [And?] he [really?] [knows.?]
+- ` 134.97- 135.87` **MINISTER**: [The?] [reason?] [is,?]
+- ` 136.29- 137.25` **MINISTER**: [I'm?] [here.?]
+- ` 142.65- 144.35` **OWL EYES / NICK**: Nobody [can?] get to the [house?] for real.
+- ` 144.52- 146.29` **OWL EYES / NICK**: It's impossible to get in here.
+- ` 146.38- 147.73` **OWL EYES / NICK**: [Ah,?] almost,
+- ` 148.31- 148.65` **OWL EYES / NICK**: almost.
+- ` 148.69- 150.87` **OWL EYES / NICK**: [I'm?] [glad?] people used to come here by the hundreds.
+- ` 152.65- 153.55` **OWL EYES / NICK**: Poor [Desi.?]

@@ -1,0 +1,792 @@
+[
+ {
+  "start": 0.0,
+  "end": 2.86,
+  "text": "Hello, this is Gatsby's house.",
+  "first_word": 0.0,
+  "last_word_end": 2.61,
+  "words": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "start": 3.25,
+  "end": 7.44,
+  "text": "Are you able to come to / Gatsby's home to help?",
+  "first_word": 3.28,
+  "last_word_end": 7.19,
+  "words": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ {
+  "start": 8.11,
+  "end": 10.26,
+  "text": "Okay, thank you.",
+  "first_word": 8.14,
+  "last_word_end": 10.01,
+  "words": [
+   15,
+   16,
+   17
+  ]
+ },
+ {
+  "start": 12.51,
+  "end": 18.55,
+  "text": "Dear Mr. Carraway, Mr. Wolfsheim, / this has been one of the most terrible",
+  "first_word": 12.54,
+  "last_word_end": 18.63,
+  "words": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ]
+ },
+ {
+  "start": 18.59,
+  "end": 21.71,
+  "text": "shocks in my life. I / hardly can believe it.",
+  "first_word": 18.62,
+  "last_word_end": 21.79,
+  "words": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ]
+ },
+ {
+  "start": 21.75,
+  "end": 26.89,
+  "text": "Oh, I cannot calm down now as I / am tied up in some very important",
+  "first_word": 21.78,
+  "last_word_end": 26.97,
+  "words": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54
+  ]
+ },
+ {
+  "start": 26.93,
+  "end": 30.83,
+  "text": "business and cannot get / mixed up in this thing now.",
+  "first_word": 26.96,
+  "last_word_end": 30.63,
+  "words": [
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64
+  ]
+ },
+ {
+  "start": 30.87,
+  "end": 33.3,
+  "text": "You is truly made emotion.",
+  "first_word": 30.9,
+  "last_word_end": 33.05,
+  "words": [
+   65,
+   66,
+   67,
+   68,
+   69
+  ]
+ },
+ {
+  "start": 33.83,
+  "end": 35.25,
+  "text": "Oh, Klipspringer?",
+  "first_word": 33.86,
+  "last_word_end": 35.07,
+  "words": [
+   70,
+   71
+  ]
+ },
+ {
+  "start": 35.29,
+  "end": 37.26,
+  "text": "Gatsby funeral be tomorrow.",
+  "first_word": 35.32,
+  "last_word_end": 37.01,
+  "words": [
+   72,
+   73,
+   74,
+   75
+  ]
+ },
+ {
+  "start": 37.41,
+  "end": 40.09,
+  "text": "Be sure to bring some / flowers with you.",
+  "first_word": 37.44,
+  "last_word_end": 39.84,
+  "words": [
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83
+  ]
+ },
+ {
+  "start": 40.15,
+  "end": 42.357,
+  "text": "A picnic. You're going on a picnic.",
+  "first_word": 40.18,
+  "last_word_end": 42.35,
+  "words": [
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90
+  ]
+ },
+ {
+  "start": 42.51,
+  "end": 43.43,
+  "text": "Forgot what?",
+  "first_word": 42.54,
+  "last_word_end": 43.25,
+  "words": [
+   91,
+   92
+  ]
+ },
+ {
+  "start": 43.47,
+  "end": 45.14,
+  "text": "You're supposed to be joking me.",
+  "first_word": 43.5,
+  "last_word_end": 44.89,
+  "words": [
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ {
+  "start": 45.31,
+  "end": 46.85,
+  "text": "You were there the whole time",
+  "first_word": 45.34,
+  "last_word_end": 46.93,
+  "words": [
+   99,
+   100,
+   101,
+   102,
+   103,
+   104
+  ]
+ },
+ {
+  "start": 46.89,
+  "end": 50.27,
+  "text": "and now you're not gonna / come to his funeral and ask",
+  "first_word": 46.92,
+  "last_word_end": 50.35,
+  "words": [
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ]
+ },
+ {
+  "start": 50.31,
+  "end": 53.27,
+  "text": "to bring you a tennis shoes",
+  "first_word": 50.34,
+  "last_word_end": 53.14,
+  "words": [
+   116,
+   117,
+   118,
+   119,
+   120,
+   121
+  ]
+ },
+ {
+  "start": 53.31,
+  "end": 54.49,
+  "text": "Hi,",
+  "first_word": 53.34,
+  "last_word_end": 54.45,
+  "words": [
+   122
+  ]
+ },
+ {
+  "start": 54.53,
+  "end": 56.12,
+  "text": "I'm Henry Gatz",
+  "first_word": 54.56,
+  "last_word_end": 55.87,
+  "words": [
+   123,
+   124,
+   125
+  ]
+ },
+ {
+  "start": 56.33,
+  "end": 57.53,
+  "text": "Gatsby's son",
+  "first_word": 56.36,
+  "last_word_end": 57.28,
+  "words": [
+   126,
+   127
+  ]
+ },
+ {
+  "start": 58.34,
+  "end": 59.71,
+  "text": "I thought they should / come to the newspaper",
+  "first_word": 58.37,
+  "last_word_end": 59.46,
+  "words": [
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135
+  ]
+ },
+ {
+  "start": 60.34,
+  "end": 61.97,
+  "text": "with all energy",
+  "first_word": 60.37,
+  "last_word_end": 61.72,
+  "words": [
+   136,
+   137,
+   138
+  ]
+ },
+ {
+  "start": 62.83,
+  "end": 65.37,
+  "text": "would you like a coffee?",
+  "first_word": 62.86,
+  "last_word_end": 65.12,
+  "words": [
+   139,
+   140,
+   141,
+   142,
+   143
+  ]
+ },
+ {
+  "start": 66.45,
+  "end": 67.63,
+  "text": "no thank you",
+  "first_word": 66.48,
+  "last_word_end": 67.38,
+  "words": [
+   144,
+   145,
+   146
+  ]
+ },
+ {
+  "start": 68.07,
+  "end": 70.223,
+  "text": "alright then coffee?",
+  "first_word": 68.1,
+  "last_word_end": 70.13,
+  "words": [
+   147,
+   148,
+   149
+  ]
+ },
+ {
+  "start": 72.17,
+  "end": 74.69,
+  "text": "I don't know what you want to",
+  "first_word": 72.2,
+  "last_word_end": 74.77,
+  "words": [
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156
+  ]
+ },
+ {
+  "start": 74.73,
+  "end": 75.63,
+  "text": "still",
+  "first_word": 74.76,
+  "last_word_end": 75.06,
+  "words": [
+   157
+  ]
+ },
+ {
+  "start": 80.15,
+  "end": 82.48,
+  "text": "Were you close friends with Jimmy?",
+  "first_word": 80.18,
+  "last_word_end": 82.23,
+  "words": [
+   158,
+   159,
+   160,
+   161,
+   162,
+   163
+  ]
+ },
+ {
+  "start": 83.13,
+  "end": 84.05,
+  "text": "What good friends?",
+  "first_word": 83.16,
+  "last_word_end": 83.8,
+  "words": [
+   164,
+   165,
+   166
+  ]
+ },
+ {
+  "start": 84.94,
+  "end": 87.27,
+  "text": "Jimmy liked it back in the East.",
+  "first_word": 84.97,
+  "last_word_end": 87.02,
+  "words": [
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173
+  ]
+ },
+ {
+  "start": 88.35,
+  "end": 89.34,
+  "text": "No, not here.",
+  "first_word": 88.38,
+  "last_word_end": 89.09,
+  "words": [
+   174,
+   175,
+   176
+  ]
+ },
+ {
+  "start": 90.17,
+  "end": 91.19,
+  "text": "Have a good rest.",
+  "first_word": 90.2,
+  "last_word_end": 90.94,
+  "words": [
+   177,
+   178,
+   179,
+   180
+  ]
+ },
+ {
+  "start": 91.41,
+  "end": 92.48,
+  "text": "Goodnight, Goodnight baby.",
+  "first_word": 91.44,
+  "last_word_end": 92.23,
+  "words": [
+   181,
+   182,
+   183
+  ]
+ },
+ {
+  "start": 95.46,
+  "end": 96.36,
+  "text": "Jimmy!",
+  "first_word": 95.49,
+  "last_word_end": 95.87,
+  "words": [
+   184
+  ]
+ },
+ {
+  "start": 96.93,
+  "end": 98.0,
+  "text": "Jimmy!",
+  "first_word": 96.96,
+  "last_word_end": 97.75,
+  "words": [
+   185
+  ]
+ },
+ {
+  "start": 98.37,
+  "end": 99.27,
+  "text": "Jimmy!",
+  "first_word": 98.4,
+  "last_word_end": 98.83,
+  "words": [
+   186
+  ]
+ },
+ {
+  "start": 100.29,
+  "end": 101.19,
+  "text": "Jimmy!",
+  "first_word": 100.32,
+  "last_word_end": 100.72,
+  "words": [
+   187
+  ]
+ },
+ {
+  "start": 102.32,
+  "end": 103.22,
+  "text": "Jimmy!",
+  "first_word": 102.35,
+  "last_word_end": 102.83,
+  "words": [
+   188
+  ]
+ },
+ {
+  "start": 104.47,
+  "end": 105.37,
+  "text": "Jimmy!",
+  "first_word": 104.5,
+  "last_word_end": 105.03,
+  "words": [
+   189
+  ]
+ },
+ {
+  "start": 107.91,
+  "end": 109.31,
+  "text": "Hello, where is he?",
+  "first_word": 107.94,
+  "last_word_end": 109.06,
+  "words": [
+   190,
+   191,
+   192,
+   193
+  ]
+ },
+ {
+  "start": 110.13,
+  "end": 112.14,
+  "text": "Hello, is it everyone?",
+  "first_word": 110.16,
+  "last_word_end": 111.89,
+  "words": [
+   194,
+   195,
+   196,
+   197
+  ]
+ },
+ {
+  "start": 114.09,
+  "end": 117.06,
+  "text": "Yes, I think this is it.",
+  "first_word": 114.12,
+  "last_word_end": 116.81,
+  "words": [
+   198,
+   199,
+   200,
+   201,
+   202,
+   203
+  ]
+ },
+ {
+  "start": 117.1,
+  "end": 122.94,
+  "text": "We are here today to say / goodbye to Mr. Kanski.",
+  "first_word": 117.13,
+  "last_word_end": 122.69,
+  "words": [
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213
+  ]
+ },
+ {
+  "start": 123.01,
+  "end": 127.07,
+  "text": "He was very thankful that he / could work hard to achieve that.",
+  "first_word": 123.04,
+  "last_word_end": 126.82,
+  "words": [
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225
+  ]
+ },
+ {
+  "start": 127.13,
+  "end": 130.88,
+  "text": "And it's not only about / how much money he had,",
+  "first_word": 127.16,
+  "last_word_end": 130.63,
+  "words": [
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235
+  ]
+ },
+ {
+  "start": 131.1,
+  "end": 132.97,
+  "text": "but who he is for us.",
+  "first_word": 131.13,
+  "last_word_end": 132.98,
+  "words": [
+   236,
+   237,
+   238,
+   239,
+   240,
+   241
+  ]
+ },
+ {
+  "start": 133.01,
+  "end": 134.43,
+  "text": "When we meet him, he knows.",
+  "first_word": 133.04,
+  "last_word_end": 134.36,
+  "words": [
+   242,
+   243,
+   244,
+   245,
+   246,
+   247
+  ]
+ },
+ {
+  "start": 134.47,
+  "end": 134.93,
+  "text": "And he really knows.",
+  "first_word": 134.5,
+  "last_word_end": 135.08,
+  "words": [
+   248,
+   249,
+   250,
+   251
+  ]
+ },
+ {
+  "start": 134.97,
+  "end": 135.87,
+  "text": "The reason is,",
+  "first_word": 135.0,
+  "last_word_end": 135.38,
+  "words": [
+   252,
+   253,
+   254
+  ]
+ },
+ {
+  "start": 136.29,
+  "end": 137.25,
+  "text": "I'm here.",
+  "first_word": 136.32,
+  "last_word_end": 137.0,
+  "words": [
+   255,
+   256
+  ]
+ },
+ {
+  "start": 142.65,
+  "end": 144.35,
+  "text": "Nobody can get to the house for real.",
+  "first_word": 142.68,
+  "last_word_end": 144.1,
+  "words": [
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264
+  ]
+ },
+ {
+  "start": 144.52,
+  "end": 146.29,
+  "text": "It's impossible to get in here.",
+  "first_word": 144.55,
+  "last_word_end": 146.04,
+  "words": [
+   265,
+   266,
+   267,
+   268,
+   269,
+   270
+  ]
+ },
+ {
+  "start": 146.38,
+  "end": 147.73,
+  "text": "Ah, almost,",
+  "first_word": 146.41,
+  "last_word_end": 147.48,
+  "words": [
+   271,
+   272
+  ]
+ },
+ {
+  "start": 148.31,
+  "end": 148.65,
+  "text": "almost.",
+  "first_word": 148.34,
+  "last_word_end": 148.34,
+  "words": [
+   273
+  ]
+ },
+ {
+  "start": 148.69,
+  "end": 150.87,
+  "text": "I'm glad people used to / come here by the hundreds.",
+  "first_word": 148.72,
+  "last_word_end": 150.62,
+  "words": [
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283
+  ]
+ },
+ {
+  "start": 152.65,
+  "end": 153.55,
+  "text": "Poor Desi.",
+  "first_word": 152.68,
+  "last_word_end": 153.01,
+  "words": [
+   284,
+   285
+  ]
+ }
+]
