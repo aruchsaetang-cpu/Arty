@@ -1,0 +1,38 @@
+# Final captions (timeline seconds, intro 4.2 s included)
+
+- `  4.19-  6.36` Why can't you do anything right?
+- `  6.72-  7.97` Because I was trying to help.
+- `  8.81-  9.81` Nobody asked you.
+- `  9.93- 13.30` Can one person's ego destroy / an entire friendship?
+- ` 13.34- 15.39` Hey Arty, I have an idea.
+- ` 16.46- 18.37` No, my idea was better.
+- ` 20.28- 22.69` Stop talking. Just listen to me.
+- ` 23.52- 26.85` Arty's ego makes him believe / that he's always right.
+- ` 27.36- 29.48` He uses aggressive communication
+- ` 29.52- 33.58` while Poom responds passively / by hiding his feelings.
+- ` 33.79- 37.35` Arty, do you even know / why Poom wanted to change?
+- ` 37.53- 38.91` No, and I don't care.
+- ` 39.54- 40.67` That's the problem.
+- ` 40.74- 43.95` You're so focused on being right, / but you forgot to listen.
+- ` 44.09- 46.34` What if his idea is actually better?
+- ` 46.40- 49.57` Poom, explain your idea. / We're listening.
+- ` 49.72- 52.69` I think we should make / the presentation shorter
+- ` 52.93- 54.37` so everyone could understand.
+- ` 56.06- 57.74` It would be easier to understand, / right?
+- ` 57.78- 58.58` Exactly!
+- ` 58.84- 60.98` Wait, that idea is actually good.
+- ` 61.14- 62.77` See, that's active listening.
+- ` 63.18- 66.16` You pay attention, don't interrupt, / and check that you understand.
+- ` 66.20- 67.52` I'm sorry, Poom.
+- ` 67.56- 68.91` I didn't consider...
+- ` 70.39- 72.35` I feel disrespected / when you shout at me.
+- ` 72.98- 73.87` Please listen to me.
+- ` 74.63- 77.02` You're right. Let's use your idea.
+- ` 77.53- 80.86` Ego makes us care more about / winning than understanding.
+- ` 80.90- 84.91` Empathy means trying to / understand how someone feels.
+- ` 85.02- 86.44` Assertive communication means
+- ` 86.48- 89.06` you are expressing your feelings / normally and respectfully.
+- ` 89.10- 93.58` And active listening is / giving other chances to speak.
+- ` 94.40- 96.67` Healthy relationships / aren't about being right,
+- ` 96.79- 99.39` they're about respect, / understanding, and empathy.
+- `100.09-102.22` Choose empathy over ego!

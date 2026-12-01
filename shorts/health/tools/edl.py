@@ -12,7 +12,7 @@ S=[
 (3,"8380",2.30,5.72,"Zen","Arty, do you even know why Poom wanted to change?","exact script words; wide shot shows Zen standing over the seated pair","8383 (CU, says 'wants to change')"),
 (3,"8388",0.86,2.08,"Arty","No, and I don't care.","clean CU of Arty; the '3' count-in before it is cut","8380 (same line inside wide take, 6.2-8.2s)"),
 (3,"8386",0.64,4.80,"Zen","That's the problem. You're so focused on being right, but you forgot to listen.","cleanest delivery of this line; 8380 garbles it ('percussive')","8381 (clean but wide)"),
-(3,"8380",14.44,16.02,"Zen","What if the idea is actually better?","script-exact wording ('is'); 8387 CU drops 'is'","8387, 8381"),
+(3,"8387",0.0,2.32,"Zen","What if his idea('s) actually better?","CU of Zen, heard identically by 2 runs; the wide take 8380 (14.4-16.0) reads 'the idea is' in one run only (unverifiable); script has 'his idea is'","8380 wide, 8381"),
 (4,"8391",0.0,14.72,"Zen/Poom/Zen/Poom/Arty","Poom, explain your idea. We're listening. / I think we should make the presentation shorter so everyone can understand. / So you want ... easier to understand, right? / Exactly! / Wait... that idea is actually good.","only take of scene 4; gaps between speakers are 0.3-0.6 s so it runs as one natural block (reactions kept)","none"),
 (4,"8391",15.40,20.54,"Zen","See? That's active listening. You pay attention, don't interrupt, and check that you understand.","same take","none"),
 (4,"8391",22.46,25.28,"Arty","I'm sorry, Poom. I didn't consider ...","same take; pause before it (20.5-22.4s) shortened, kept as Arty's reaction beat","none"),
