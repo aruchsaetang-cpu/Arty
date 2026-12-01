@@ -1,5 +1,10 @@
 # Health video — status
 
+## Now (agent 2)
+- EDL READY: EDL.json + EDIT_DECISIONS.md (body 97.5 s; + intro ~4 s + THE END ~4 s ~= 106 s). All script lines have a take.
+- Proxies: tools/proxies.sh -> local_refs/health/proxy/*.mov (1080p30 SDR). Next: intro, graphics, audio, subs, render, QC.
+- Timeline: deadline 04:00 UTC.
+
 Updated by the Health agent. Newest on top.
 
 ## Now
