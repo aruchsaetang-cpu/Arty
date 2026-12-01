@@ -1,0 +1,247 @@
+{
+ "transient_offset_s": 0.08747916666666666,
+ "click_len_s": 0.43004166666666666,
+ "db_below_speech": 16.0,
+ "clicks": [
+  {
+   "frame": 239,
+   "time": 7.9667,
+   "sample": 382400,
+   "gain_db": -25.38,
+   "local_speech_db": -28.44,
+   "click_rms_db": -44.44
+  },
+  {
+   "frame": 300,
+   "time": 10.0,
+   "sample": 480000,
+   "gain_db": -26.55,
+   "local_speech_db": -29.61,
+   "click_rms_db": -45.61
+  },
+  {
+   "frame": 328,
+   "time": 10.9333,
+   "sample": 524800,
+   "gain_db": -23.61,
+   "local_speech_db": -26.67,
+   "click_rms_db": -42.67
+  },
+  {
+   "frame": 360,
+   "time": 12.0,
+   "sample": 576000,
+   "gain_db": -22.73,
+   "local_speech_db": -25.78,
+   "click_rms_db": -41.78
+  },
+  {
+   "frame": 438,
+   "time": 14.6,
+   "sample": 700800,
+   "gain_db": -21.56,
+   "local_speech_db": -24.62,
+   "click_rms_db": -40.62
+  },
+  {
+   "frame": 643,
+   "time": 21.4333,
+   "sample": 1028800,
+   "gain_db": -20.37,
+   "local_speech_db": -23.43,
+   "click_rms_db": -39.43
+  },
+  {
+   "frame": 911,
+   "time": 30.3667,
+   "sample": 1457600,
+   "gain_db": -21.8,
+   "local_speech_db": -24.86,
+   "click_rms_db": -40.86
+  },
+  {
+   "frame": 1011,
+   "time": 33.7,
+   "sample": 1617600,
+   "gain_db": -20.71,
+   "local_speech_db": -23.76,
+   "click_rms_db": -39.76
+  },
+  {
+   "frame": 1053,
+   "time": 35.1,
+   "sample": 1684800,
+   "gain_db": -19.16,
+   "local_speech_db": -22.22,
+   "click_rms_db": -38.22
+  },
+  {
+   "frame": 1123,
+   "time": 37.4333,
+   "sample": 1796800,
+   "gain_db": -18.71,
+   "local_speech_db": -21.76,
+   "click_rms_db": -37.76
+  },
+  {
+   "frame": 1195,
+   "time": 39.8333,
+   "sample": 1912000,
+   "gain_db": -16.74,
+   "local_speech_db": -19.8,
+   "click_rms_db": -35.8
+  },
+  {
+   "frame": 1232,
+   "time": 41.0667,
+   "sample": 1971200,
+   "gain_db": -16.73,
+   "local_speech_db": -19.79,
+   "click_rms_db": -35.79
+  },
+  {
+   "frame": 1271,
+   "time": 42.3667,
+   "sample": 2033600,
+   "gain_db": -14.99,
+   "local_speech_db": -18.05,
+   "click_rms_db": -34.05
+  },
+  {
+   "frame": 1305,
+   "time": 43.5,
+   "sample": 2088000,
+   "gain_db": -15.14,
+   "local_speech_db": -18.19,
+   "click_rms_db": -34.19
+  },
+  {
+   "frame": 1623,
+   "time": 54.1,
+   "sample": 2596800,
+   "gain_db": -21.75,
+   "local_speech_db": -24.81,
+   "click_rms_db": -40.81
+  },
+  {
+   "frame": 1752,
+   "time": 58.4,
+   "sample": 2803200,
+   "gain_db": -29.1,
+   "local_speech_db": -32.15,
+   "click_rms_db": -48.15
+  },
+  {
+   "frame": 2107,
+   "time": 70.2333,
+   "sample": 3371200,
+   "gain_db": -29.1,
+   "local_speech_db": -32.15,
+   "click_rms_db": -48.15
+  },
+  {
+   "frame": 2165,
+   "time": 72.1667,
+   "sample": 3464000,
+   "gain_db": -28.48,
+   "local_speech_db": -31.54,
+   "click_rms_db": -47.54
+  },
+  {
+   "frame": 2693,
+   "time": 89.7667,
+   "sample": 4308800,
+   "gain_db": -27.97,
+   "local_speech_db": -31.02,
+   "click_rms_db": -47.02
+  },
+  {
+   "frame": 2786,
+   "time": 92.8667,
+   "sample": 4457600,
+   "gain_db": -25.2,
+   "local_speech_db": -28.26,
+   "click_rms_db": -44.26
+  },
+  {
+   "frame": 3220,
+   "time": 107.3333,
+   "sample": 5152000,
+   "gain_db": -19.64,
+   "local_speech_db": -22.69,
+   "click_rms_db": -38.69
+  },
+  {
+   "frame": 3282,
+   "time": 109.4,
+   "sample": 5251200,
+   "gain_db": -19.64,
+   "local_speech_db": -22.7,
+   "click_rms_db": -38.7
+  },
+  {
+   "frame": 3605,
+   "time": 120.1667,
+   "sample": 5768000,
+   "gain_db": -29.1,
+   "local_speech_db": -32.15,
+   "click_rms_db": -48.15
+  },
+  {
+   "frame": 3689,
+   "time": 122.9667,
+   "sample": 5902400,
+   "gain_db": -29.1,
+   "local_speech_db": -32.15,
+   "click_rms_db": -48.15
+  },
+  {
+   "frame": 3809,
+   "time": 126.9667,
+   "sample": 6094400,
+   "gain_db": -29.1,
+   "local_speech_db": -32.15,
+   "click_rms_db": -48.15
+  },
+  {
+   "frame": 4035,
+   "time": 134.5,
+   "sample": 6456000,
+   "gain_db": -29.1,
+   "local_speech_db": -32.15,
+   "click_rms_db": -48.15
+  },
+  {
+   "frame": 4138,
+   "time": 137.9333,
+   "sample": 6620800,
+   "gain_db": -29.1,
+   "local_speech_db": -32.15,
+   "click_rms_db": -48.15
+  },
+  {
+   "frame": 4252,
+   "time": 141.7333,
+   "sample": 6803200,
+   "gain_db": -28.23,
+   "local_speech_db": -31.28,
+   "click_rms_db": -47.28
+  },
+  {
+   "frame": 4384,
+   "time": 146.1333,
+   "sample": 7014400,
+   "gain_db": -25.94,
+   "local_speech_db": -29.0,
+   "click_rms_db": -45.0
+  },
+  {
+   "frame": 4664,
+   "time": 155.4667,
+   "sample": 7462400,
+   "gain_db": -26.68,
+   "local_speech_db": -29.73,
+   "click_rms_db": -45.73
+  }
+ ]
+}

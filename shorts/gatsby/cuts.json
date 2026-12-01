@@ -1,0 +1,322 @@
+{
+ "source": "local_refs/gatsby/gatsby_src.mov",
+ "fps": 30,
+ "frames": 4721,
+ "note": "time = start of the first frame of the new shot (frame / 30). Verified by eye on contact sheets. 'medium' = small single-frame jump in an otherwise static set-up (trimmed take); still a hard splice.",
+ "cuts": [
+  {
+   "frame": 239,
+   "time": 7.9667,
+   "tc": "00:07.967",
+   "kind": "jump cut (same set-up)",
+   "residual": 4.12,
+   "ratio": 5.03,
+   "scdet": 1.7,
+   "confidence": "medium"
+  },
+  {
+   "frame": 300,
+   "time": 10.0,
+   "tc": "00:10.000",
+   "kind": "angle/scene change",
+   "residual": 16.55,
+   "ratio": 6.88,
+   "scdet": 4.47,
+   "confidence": "high"
+  },
+  {
+   "frame": 328,
+   "time": 10.9333,
+   "tc": "00:10.933",
+   "kind": "angle/scene change",
+   "residual": 36.23,
+   "ratio": 10.42,
+   "scdet": 16.09,
+   "confidence": "high"
+  },
+  {
+   "frame": 360,
+   "time": 12.0,
+   "tc": "00:12.000",
+   "kind": "angle/scene change",
+   "residual": 54.35,
+   "ratio": 12.85,
+   "scdet": 16.06,
+   "confidence": "high"
+  },
+  {
+   "frame": 438,
+   "time": 14.6,
+   "tc": "00:14.600",
+   "kind": "jump cut (same set-up)",
+   "residual": 4.57,
+   "ratio": 3.75,
+   "scdet": 5.54,
+   "confidence": "medium"
+  },
+  {
+   "frame": 643,
+   "time": 21.4333,
+   "tc": "00:21.433",
+   "kind": "angle/scene change",
+   "residual": 30.75,
+   "ratio": 26.37,
+   "scdet": 10.95,
+   "confidence": "high"
+  },
+  {
+   "frame": 911,
+   "time": 30.3667,
+   "tc": "00:30.367",
+   "kind": "jump cut (same set-up)",
+   "residual": 3.43,
+   "ratio": 3.28,
+   "scdet": 4.3,
+   "confidence": "medium"
+  },
+  {
+   "frame": 1011,
+   "time": 33.7,
+   "tc": "00:33.700",
+   "kind": "angle/scene change",
+   "residual": 36.44,
+   "ratio": 22.34,
+   "scdet": 13.94,
+   "confidence": "high"
+  },
+  {
+   "frame": 1053,
+   "time": 35.1,
+   "tc": "00:35.100",
+   "kind": "jump cut (same set-up)",
+   "residual": 6.11,
+   "ratio": 3.24,
+   "scdet": 7.21,
+   "confidence": "high"
+  },
+  {
+   "frame": 1123,
+   "time": 37.4333,
+   "tc": "00:37.433",
+   "kind": "jump cut (same set-up)",
+   "residual": 5.27,
+   "ratio": 5.18,
+   "scdet": 1.57,
+   "confidence": "medium"
+  },
+  {
+   "frame": 1195,
+   "time": 39.8333,
+   "tc": "00:39.833",
+   "kind": "jump cut (same set-up)",
+   "residual": 9.7,
+   "ratio": 8.82,
+   "scdet": 4.1,
+   "confidence": "high"
+  },
+  {
+   "frame": 1232,
+   "time": 41.0667,
+   "tc": "00:41.067",
+   "kind": "jump cut (same set-up)",
+   "residual": 7.15,
+   "ratio": 6.0,
+   "scdet": 2.27,
+   "confidence": "high"
+  },
+  {
+   "frame": 1271,
+   "time": 42.3667,
+   "tc": "00:42.367",
+   "kind": "angle/scene change",
+   "residual": 19.37,
+   "ratio": 9.82,
+   "scdet": 12.32,
+   "confidence": "high"
+  },
+  {
+   "frame": 1305,
+   "time": 43.5,
+   "tc": "00:43.500",
+   "kind": "angle/scene change",
+   "residual": 49.09,
+   "ratio": 26.73,
+   "scdet": 12.52,
+   "confidence": "high"
+  },
+  {
+   "frame": 1623,
+   "time": 54.1,
+   "tc": "00:54.100",
+   "kind": "angle/scene change",
+   "residual": 56.18,
+   "ratio": 10.65,
+   "scdet": 21.0,
+   "confidence": "high"
+  },
+  {
+   "frame": 1752,
+   "time": 58.4,
+   "tc": "00:58.400",
+   "kind": "jump cut (same set-up)",
+   "residual": 5.19,
+   "ratio": 5.39,
+   "scdet": 1.85,
+   "confidence": "medium"
+  },
+  {
+   "frame": 2107,
+   "time": 70.2333,
+   "tc": "01:10.233",
+   "kind": "angle/scene change",
+   "residual": 52.86,
+   "ratio": 8.33,
+   "scdet": 15.09,
+   "confidence": "high"
+  },
+  {
+   "frame": 2165,
+   "time": 72.1667,
+   "tc": "01:12.167",
+   "kind": "angle/scene change",
+   "residual": 66.91,
+   "ratio": 38.0,
+   "scdet": 21.62,
+   "confidence": "high"
+  },
+  {
+   "frame": 2693,
+   "time": 89.7667,
+   "tc": "01:29.767",
+   "kind": "jump cut (same set-up)",
+   "residual": 12.51,
+   "ratio": 7.38,
+   "scdet": 4.65,
+   "confidence": "high"
+  },
+  {
+   "frame": 2786,
+   "time": 92.8667,
+   "tc": "01:32.867",
+   "kind": "angle/scene change",
+   "residual": 63.35,
+   "ratio": 22.15,
+   "scdet": 21.92,
+   "confidence": "high"
+  },
+  {
+   "frame": 3220,
+   "time": 107.3333,
+   "tc": "01:47.333",
+   "kind": "angle/scene change",
+   "residual": 26.77,
+   "ratio": 9.57,
+   "scdet": 9.33,
+   "confidence": "high"
+  },
+  {
+   "frame": 3282,
+   "time": 109.4,
+   "tc": "01:49.400",
+   "kind": "angle/scene change",
+   "residual": 20.79,
+   "ratio": 5.2,
+   "scdet": 11.72,
+   "confidence": "high"
+  },
+  {
+   "frame": 3605,
+   "time": 120.1667,
+   "tc": "02:00.167",
+   "kind": "jump cut (same set-up)",
+   "residual": 10.8,
+   "ratio": 9.05,
+   "scdet": 4.83,
+   "confidence": "high"
+  },
+  {
+   "frame": 3689,
+   "time": 122.9667,
+   "tc": "02:02.967",
+   "kind": "jump cut (same set-up)",
+   "residual": 11.96,
+   "ratio": 10.1,
+   "scdet": 2.58,
+   "confidence": "high"
+  },
+  {
+   "frame": 3809,
+   "time": 126.9667,
+   "tc": "02:06.967",
+   "kind": "jump cut (same set-up)",
+   "residual": 3.31,
+   "ratio": 3.15,
+   "scdet": 1.21,
+   "confidence": "medium"
+  },
+  {
+   "frame": 4035,
+   "time": 134.5,
+   "tc": "02:14.500",
+   "kind": "jump cut (same set-up)",
+   "residual": 11.73,
+   "ratio": 10.54,
+   "scdet": 5.03,
+   "confidence": "high"
+  },
+  {
+   "frame": 4138,
+   "time": 137.9333,
+   "tc": "02:17.933",
+   "kind": "angle/scene change",
+   "residual": 54.09,
+   "ratio": 54.67,
+   "scdet": 19.47,
+   "confidence": "high"
+  },
+  {
+   "frame": 4252,
+   "time": 141.7333,
+   "tc": "02:21.733",
+   "kind": "angle/scene change",
+   "residual": 33.54,
+   "ratio": 8.45,
+   "scdet": 10.31,
+   "confidence": "high"
+  },
+  {
+   "frame": 4384,
+   "time": 146.1333,
+   "tc": "02:26.133",
+   "kind": "jump cut (same set-up)",
+   "residual": 7.28,
+   "ratio": 6.98,
+   "scdet": 3.06,
+   "confidence": "high"
+  },
+  {
+   "frame": 4664,
+   "time": 155.4667,
+   "tc": "02:35.467",
+   "kind": "angle/scene change",
+   "residual": 45.55,
+   "ratio": 8.69,
+   "scdet": 15.81,
+   "confidence": "high"
+  }
+ ],
+ "near_misses_checked": [
+  {
+   "frame": 49,
+   "ratio": 2.54
+  },
+  {
+   "frame": 29,
+   "ratio": 2.36
+  },
+  {
+   "frame": 2408,
+   "ratio": 2.25
+  }
+ ]
+}

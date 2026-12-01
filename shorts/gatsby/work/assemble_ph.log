@@ -1,0 +1,26 @@
++ ffmpeg -v error -y -f lavfi -i color=black:s=1920x1080:r=30:d=4.5 -f lavfi -i anullsrc=r=48000:cl=stereo -t 4.5 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /home/user/Arty/shorts/gatsby/work/ph_intro.mp4
++ ffmpeg -v error -y -f lavfi -i color=black:s=1920x1080:r=30:d=5.5 -f lavfi -i anullsrc=r=48000:cl=stereo -t 5.5 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /home/user/Arty/shorts/gatsby/work/ph_outro.mp4
++ ffmpeg -v error -stats_period 10 -y -i /home/user/Arty/local_refs/gatsby/gatsby_src.mov -an -vf scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int,unsharp=5:5:0.25:5:5:0.0,setsar=1,ass=/home/user/Arty/shorts/gatsby/subs.ass:fontsdir=/home/user/Arty/shorts/gatsby/fonts,format=yuv420p -c:v lib
++ ffmpeg -v error -y -i /home/user/Arty/shorts/gatsby/work/ph_intro.mp4 -an -vf fps=30,scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fade=t=out:st=4.100:d=0.4,format=yuv420p -c:v libx264 -profile:v high -preset medium -crf 17 -pix_fmt yuv
++ ffmpeg -v error -y -i /home/user/Arty/shorts/gatsby/work/ph_outro.mp4 -an -vf fps=30,scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fade=t=in:st=0:d=0.4,format=yuv420p -c:v libx264 -profile:v high -preset medium -crf 17 -pix_fmt yuv420p 
+WARNING: peak 0.8896820545196533
++ ffmpeg -v error -y -f concat -safe 0 -i /home/user/Arty/shorts/gatsby/work/concat.txt -i /home/user/Arty/shorts/gatsby/work/final_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest /home/user/Arty/shorts/gatsby/out/Gatsby_Funeral_Final_PLACEHOLDER.mp4
+{
+ "final": "/home/user/Arty/shorts/gatsby/out/Gatsby_Funeral_Final_PLACEHOLDER.mp4",
+ "intro_src": "/home/user/Arty/shorts/gatsby/work/ph_intro.mp4",
+ "outro_src": "/home/user/Arty/shorts/gatsby/work/ph_outro.mp4",
+ "intro_frames": 135,
+ "film_frames": 4721,
+ "outro_frames": 165,
+ "film_start_s": 4.5,
+ "film_end_s": 161.86666666666667,
+ "total_s": 167.36666666666667,
+ "film_lufs": -26.2,
+ "gain_db": {
+  "intro": 0.0,
+  "outro": 0.0
+ },
+ "preset": "medium",
+ "peak": 0.8896820545196533,
+ "placeholder": true
+}

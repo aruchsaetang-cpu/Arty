@@ -1,0 +1,1 @@
++ ffmpeg -v error -stats_period 10 -y -i /home/user/Arty/local_refs/gatsby/gatsby_src.mov -an -vf scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int,unsharp=5:5:0.25:5:5:0.0,setsar=1,ass=/home/user/Arty/shorts/gatsby/subs.ass:fontsdir=/home/user/Arty/shorts/gatsby/fonts,format=yuv420p -c:v lib

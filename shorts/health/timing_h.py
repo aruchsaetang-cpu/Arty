@@ -1,0 +1,4 @@
+FPS=30
+INTRO=dict(N=126,BG_IN=8,BG_FULL=26,HIT=30,ZOOM0=38,LAND=47,SETTLE=54,FADE0=104,FADE1=123)   # 4.2 s
+OUTRO=dict(N=126,REVEAL0=8,HIT=22,FOCUS1=44,FADE0=92,FADE1=122)                              # 4.2 s
+def t(f): return (f-1)/FPS
