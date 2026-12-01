@@ -57,7 +57,7 @@ mm*=g[:,None]
 mus=buf+mm
 def finish(x,name):
     sf.write(O+f"/_{name}.wav",x.astype(np.float32),SR,subtype="FLOAT")
-    subprocess.run(["ffmpeg","-y","-v","error","-i",O+f"/_{name}.wav","-af","alimiter=limit=0.84:attack=3:release=60:level=disabled","-c:a","pcm_s24le",O+f"/{name}.wav"],check=True)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",O+f"/_{name}.wav","-af","alimiter=limit=0.80:attack=3:release=60:level=disabled","-c:a","pcm_s24le",O+f"/{name}.wav"],check=True)
 finish(mus,"mix_music"); finish(nm,"mix_nomusic")
 for nme in("mix_music","mix_nomusic"):
     r=subprocess.run(["ffmpeg","-nostats","-i",O+f"/{nme}.wav","-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr
