@@ -14,7 +14,7 @@ def put(x,t,g=1.0):
 def rd(p): x,_=sf.read(p,dtype="float64"); return x if x.ndim==2 else np.stack([x,x],1)
 t_body=INTRO_F/FPS; t_close=t_body+body_f/FPS; t_outro=t_close+CLOSE_F/FPS
 dial=rd(O+"/dialog_body.wav"); put(dial,t_body)
-put(rd(O+"/intro.wav"),0.0,0.5); put(rd(O+"/outro.wav"),t_outro,0.5)
+put(rd(O+"/intro_user.wav"),0.0,0.8); put(rd(O+"/outro.wav"),t_outro,0.5)
 # extras (subtle): soft whoosh when the ACTIVE LISTENING card flies in, soft shimmer on the closing text
 man={m["id"]:m for m in json.load(open(O+"/gfx_manifest.json"))}
 extras=[]
@@ -29,7 +29,7 @@ cuts=[INTRO_F]+[INTRO_F+round(s["tl_in"]*FPS) for s in segs[1:]]+[INTRO_F+body_f
 clicks=[]
 for fr in cuts:
     t=fr/FPS; k=int(max(0,(t-t_body))/0.05); win=pw[max(0,k-20):k+40]; sp=10*np.log10(np.sort(win)[-max(1,len(win)//4):].mean()) if len(win) else glob
-    sp=max(sp,glob-6); g_db=sp-16-click_rms; g=10**(g_db/20); i0=int(round(t*SR))-on
+    sp=max(sp,glob-6); g_db=sp-22-click_rms; g=10**(g_db/20); i0=int(round(t*SR))-on
     st=max(i0,0); a=max(0,-i0); L=min(len(u)-a,len(buf)-st); buf[st:st+L]+=(u[a:a+L]*g)[:,None]
     clicks.append(dict(frame=fr,time=round(t,4),sample=int(round(t*SR)),gain_db=round(g_db,1)))
 json.dump(dict(transient_offset_s=on/SR,clicks=clicks,extras=[dict(sfx=a,where=b,time=round(c,2)) for a,b,c in extras]),open(HERE+"/clicks.json","w"),indent=1)
@@ -45,7 +45,7 @@ def lufs(x):
 n=int(T*SR); t0=2.8; mm=np.zeros((n,2)); seg=m[:n-int(t0*SR)]; mm[int(t0*SR):int(t0*SR)+len(seg)]=seg
 tt=np.arange(n)/SR
 fade=np.clip((tt-t0)/3.0,0,1)**1.5*np.clip((T-0.4-tt)/5.0,0,1)**1.5
-mm*=fade[:,None]; ml=lufs(mm[int(t0*SR+4*SR):int((T-8)*SR)]); mm*=10**((-20-ml)/20)
+mm*=fade[:,None]; ml=lufs(mm[int(t0*SR+4*SR):int((T-8)*SR)]); mm*=10**((-26-ml)/20)
 env=uniform_filter1d(np.sqrt(np.mean(buf[:,:]**2,1)),int(0.05*SR)); envdb=20*np.log10(env+1e-9)
 spk=envdb>(glob/2-17)          # dialogue-active (glob is power dB of speech)
 spk=uniform_filter1d(spk.astype(float),int(0.25*SR))>0.2
@@ -57,7 +57,7 @@ mm*=g[:,None]
 mus=buf+mm
 def finish(x,name):
     sf.write(O+f"/_{name}.wav",x.astype(np.float32),SR,subtype="FLOAT")
-    subprocess.run(["ffmpeg","-y","-v","error","-i",O+f"/_{name}.wav","-af","alimiter=limit=0.80:attack=3:release=60:level=disabled","-c:a","pcm_s24le",O+f"/{name}.wav"],check=True)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",O+f"/_{name}.wav","-af","volume=-4dB,alimiter=limit=0.80:attack=3:release=60:level=disabled","-c:a","pcm_s24le",O+f"/{name}.wav"],check=True)
 finish(mus,"mix_music"); finish(nm,"mix_nomusic")
 for nme in("mix_music","mix_nomusic"):
     r=subprocess.run(["ffmpeg","-nostats","-i",O+f"/{nme}.wav","-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr

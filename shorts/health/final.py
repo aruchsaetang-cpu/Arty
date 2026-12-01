@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); O=HERE+"/out"
 man=json.load(open(O+"/gfx_manifest.json"))
 mode=sys.argv[1] if len(sys.argv)>1 else "all"
 if mode in("all","video"):
-    ins=["-i",O+"/intro.mp4","-i",O+"/body_video.mp4","-i",O+"/close.mp4","-i",O+"/outro.mp4"]
+    ins=["-i",O+"/intro_user.mp4","-i",O+"/body_video.mp4","-i",O+"/close.mp4","-i",O+"/outro.mp4"]
     fc=["[0:v]fps=30,format=yuv420p,setsar=1[a0]","[1:v]fps=30,format=yuv420p,setsar=1[a1]","[2:v]fps=30,format=yuv420p,setsar=1[a2]","[3:v]fps=30,format=yuv420p,setsar=1[a3]","[a0][a1][a2][a3]concat=n=4:v=1:a=0[base]"]
     last="base"
     for k,m in enumerate(man):
