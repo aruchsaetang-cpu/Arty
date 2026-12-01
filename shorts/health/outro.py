@@ -24,9 +24,9 @@ def main():
         if g<=0 and not stills: enc.stdin.write(np.zeros((T2.H,T2.W,3),np.uint8).tobytes()); continue
         k=(f-1)/(T["N"]-1)
         x=T2.grade_black(bg[f-1],1.04+0.08*k,level=0.42,desat=0.55)
-        dof=float(T2.sm((f-T["HIT"])/(T["FOCUS1"]-T["HIT"])))*0.8
+        dof=float(T2.sm((f-T["HIT"])/(T["FOCUS1"]-T["HIT"])))*1.0
         if dof>0:
-            sm=Image.fromarray((np.clip(x,0,1)*255).astype(np.uint8)).resize((T2.W//6,T2.H//6),Image.BILINEAR)
+            sm=Image.fromarray((np.clip(x,0,1)*255).astype(np.uint8)).resize((T2.W//16,T2.H//16),Image.BILINEAR)
             bl=np.asarray(sm.resize((T2.W,T2.H),Image.BICUBIC)).astype(np.float32)/255
             x=(x*(1-dof)+bl*dof)*(1-0.25*dof)
         flash=math.exp(-(f-T["HIT"])/9.0) if f>=T["HIT"] else 0.0
@@ -41,7 +41,7 @@ def main():
             a=a*float(T2.sm((f-T["REVEAL0"])/(T["HIT"]+12-T["REVEAL0"])))
             sheen=None
             if T["FOCUS1"]<=f<=T["FOCUS1"]+45:
-                pos=-500+(T2.W+1000)*(f-T["FOCUS1"])/45; sheen=np.exp(-((T2._xx+T2._yy*0.45-pos)/80)**2)*0.8
+                pos=-500+(T2.W+1000)*(f-T["FOCUS1"])/45; sheen=np.exp(-((T2._xx+T2._yy*0.45-pos)/80)**2)*1.0
             col=T2.gold(a,T2.H/2,92*s,sheen)
             x=x*(1-a[...,None])+col*a[...,None]
             x=x+T2.glow(a,0.3+1.0*flash+0.5*pre*(f<T["HIT"]))
