@@ -44,8 +44,8 @@
  {
   "t": 56.28,
   "old": "Gatsby's son",
-  "new": "Gatsby's son.",
-  "why": "punctuation (heard 'son'; script has no such line: REVIEW)"
+  "new": "Gatsby's father.",
+  "why": "user: 'Gatsby father not son' (Henry Gatz is Gatsby's father); ASR heard 'son'"
  },
  {
   "t": 58.04,

@@ -1186,7 +1186,7 @@
   {
    "w": "Gatsby's",
    "start": 56.36,
-   "end": 57.26,
+   "end": 57.22,
    "prob": 1.0,
    "key": true,
    "uncertain": false,
@@ -1195,9 +1195,9 @@
    "fixed_from": "Gatsby's son"
   },
   {
-   "w": "son.",
-   "start": 57.411,
-   "end": 58.04,
+   "w": "father.",
+   "start": 57.21,
+   "end": 57.29,
    "prob": 1.0,
    "key": true,
    "uncertain": false,

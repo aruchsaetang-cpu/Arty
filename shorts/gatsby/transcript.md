@@ -18,7 +18,7 @@ Words in [brackets?] are uncertain (low confidence or the second model heard som
 - `  46.89-  50.27` **NICK**: and now you're not gonna come to his funeral and ask
 - `  50.31-  53.27` **NICK**: to bring you a tennis shoes?
 - `  53.31-  56.12` **HENRY GATZ / NICK**: Hi, I'm Henry Gatz,
-- `  56.33-  59.71` **HENRY GATZ / NICK**: Gatsby's son. I saw the Chicago paper.
+- `  56.33-  59.71` **HENRY GATZ / NICK**: Gatsby's father. I saw the Chicago paper.
 - `  60.34-  61.97` **HENRY GATZ / NICK**: It was all over the newspaper.
 - `  62.83-  65.37` **HENRY GATZ / NICK**: Would you like a coffee?
 - `  66.45-  70.22` **HENRY GATZ / NICK**: No, thank you. Mr...? Carraway.

@@ -29,7 +29,7 @@ HINTS = [
     "0-7 s \"Hello, this is Gatsby's house. Are you able to come to Gatsby's home to help?\": script says \"Gatsby's funeral is tomorrow. Would you be able to attend?\"; both Whisper runs heard the ad-lib, kept as spoken ('home' unsure: small.en heard 'room').",
     "12.5 s \"Dear Mr. Carraway, Mr. Wolfsheim, ...\": both runs heard 'Mr. Wolfsheim' read inside the letter; kept.",
     "19.8 s \"I hardly can believe it.\": not in the PDF but both runs heard it (novel text); kept.",
-    "56.3 s \"Gatsby's son.\": PDF has \"I am Henry Gatz. Mister.\"; Whisper heard 'Gatsby's son'. CHECK: maybe say 'Gatsby's father' or delete.",
+    "56.3 s \"Gatsby's father.\": fixed by the user (Whisper heard 'son').",
     "58-62 s \"I saw the Chicago paper. It was all over the newspaper.\": script words put on Whisper's 'I thought they should come to the newspaper / with all energy' (same rhythm). CHECK.",
     "68-70 s \"Mr...? Carraway.\": script words on Whisper's low-confidence 'alright then ... coffee?'. CHECK.",
     "72-79 s \"I didn't know what you'd want, Mr. Gatsby- / Gatz is my name.\": script words; Whisper heard 'I don't know what you want to still' and 'Gats, Gats...'/'That's the guess'. CHECK.",
@@ -47,7 +47,7 @@ EDITS = [   # script = Drive "Great Gatsby Acting out.pdf" (id 1x13u7_Tqpci4WWdT
     (33.9, 'Oh,', 2, "Oh, Klipspringer!", "script 'Oh Klipspringer!'; ASR 'click spring up'"),
     (35.3, 'Gatsby', 4, "Gatsby's funeral will be tomorrow.", "script 'His funeral will be tomorrow'; audio says 'Gatsby('s) funeral ... be tomorrow'"),
     (52.7, 'shoes', 1, "shoes?", "question"),
-    (55.6, 'Gatz', 1, "Gatz,", "punctuation"), (56.4, "Gatsby's", 2, "Gatsby's son.", "punctuation (heard 'son'; script has no such line: REVIEW)"),
+    (55.6, 'Gatz', 1, "Gatz,", "punctuation"), (56.4, "Gatsby's", 2, "Gatsby's father.", "user: 'Gatsby father not son' (Henry Gatz is Gatsby's father); ASR heard 'son'"),
     (58.4, 'I', 8, "I saw the Chicago paper.", "script; ASR 'I thought they should come to the newspaper'"),
     (60.4, 'with', 3, "It was all over the newspaper.", "script; ASR 'with all energy'"),
     (62.9, 'would', 1, "Would", "capital"), (66.5, 'no', 3, "No, thank you.", "punctuation"),
@@ -195,7 +195,9 @@ def chunks_of(words):
 def wrap(ws):
     txt = " ".join(ws)
     if len(txt) <= MAXC: return [ws]
-    best = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
+    fits = [k for k in range(1, len(ws)) if len(" ".join(ws[:k])) <= MAXC and len(" ".join(ws[k:])) <= MAXC]
+    punct = [k for k in fits if re.search(r"[.?!,]$", ws[k - 1])]
+    best = min(punct or fits or range(1, len(ws)), key=lambda k: (0 if re.search(r"[.?!]$", ws[k - 1]) else 1, abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:])))))
     return [ws[:best], ws[best:]]
 
 

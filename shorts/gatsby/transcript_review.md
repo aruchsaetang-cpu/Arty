@@ -27,7 +27,7 @@ Times are film seconds (add the intro length for the final video).
 - 52.74s: ASR "shoes" -> "shoes?"
 - 55.62s: ASR "Gatz" -> "Gatz,"
 - 56.36s: ASR "Gatsby's son" -> "Gatsby's"
-- 57.41s: ASR "Gatsby's son" -> "son."
+- 57.21s: ASR "Gatsby's son" -> "father."
 - 58.04s: ASR "I thought they should come to the newspaper" -> "I"
 - 58.37s: ASR "I thought they should come to the newspaper" -> "saw"
 - 58.46s: ASR "I thought they should come to the newspaper" -> "the"
@@ -124,7 +124,7 @@ Times are film seconds (add the intro length for the final video).
 - 0-7 s "Hello, this is Gatsby's house. Are you able to come to Gatsby's home to help?": script says "Gatsby's funeral is tomorrow. Would you be able to attend?"; both Whisper runs heard the ad-lib, kept as spoken ('home' unsure: small.en heard 'room').
 - 12.5 s "Dear Mr. Carraway, Mr. Wolfsheim, ...": both runs heard 'Mr. Wolfsheim' read inside the letter; kept.
 - 19.8 s "I hardly can believe it.": not in the PDF but both runs heard it (novel text); kept.
-- 56.3 s "Gatsby's son.": PDF has "I am Henry Gatz. Mister."; Whisper heard 'Gatsby's son'. CHECK: maybe say 'Gatsby's father' or delete.
+- 56.3 s "Gatsby's father.": fixed by the user (Whisper heard 'son').
 - 58-62 s "I saw the Chicago paper. It was all over the newspaper.": script words put on Whisper's 'I thought they should come to the newspaper / with all energy' (same rhythm). CHECK.
 - 68-70 s "Mr...? Carraway.": script words on Whisper's low-confidence 'alright then ... coffee?'. CHECK.
 - 72-79 s "I didn't know what you'd want, Mr. Gatsby- / Gatz is my name.": script words; Whisper heard 'I don't know what you want to still' and 'Gats, Gats...'/'That's the guess'. CHECK.

@@ -169,11 +169,11 @@
  {
   "start": 33.83,
   "end": 37.26,
-  "text": "Oh, Klipspringer! Gatsby's / funeral will be tomorrow.",
+  "text": "Oh, Klipspringer! / Gatsby's funeral will be tomorrow.",
   "first_word": 33.86,
   "line_px": [
-   1068,
-   998
+   684,
+   1383
   ],
   "max_px": 1680,
   "last_word_end": 37.01,
@@ -232,11 +232,11 @@
  {
   "start": 42.51,
   "end": 45.14,
-  "text": "Forgot what? You're / supposed to be joking me.",
+  "text": "Forgot what? / You're supposed to be joking me.",
   "first_word": 42.54,
   "line_px": [
-   719,
-   912
+   482,
+   1149
   ],
   "max_px": 1680,
   "last_word_end": 44.89,
@@ -334,10 +334,11 @@
  {
   "start": 56.33,
   "end": 59.71,
-  "text": "Gatsby's son. I saw the Chicago paper.",
+  "text": "Gatsby's father. / I saw the Chicago paper.",
   "first_word": 56.36,
   "line_px": [
-   1429
+   672,
+   855
   ],
   "max_px": 1680,
   "last_word_end": 59.46,

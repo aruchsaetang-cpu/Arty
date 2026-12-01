@@ -26,7 +26,7 @@ Times are film seconds; add 4.3 s for the final video.
 | 35.32 | Gatsby funeral be tomorrow. | Gatsby's funeral will be tomorrow. | script 'His funeral will be tomorrow'; audio says 'Gatsby('s) funeral ... be tomorrow' |
 | 52.74 | shoes | shoes? | question |
 | 55.58 | Gatz | Gatz, | punctuation |
-| 56.28 | Gatsby's son | Gatsby's son. | punctuation (heard 'son'; script has no such line: REVIEW) |
+| 56.28 | Gatsby's son | Gatsby's father. | user: 'Gatsby father not son' (Henry Gatz is Gatsby's father); ASR heard 'son' |
 | 58.04 | I thought they should come to the newspaper | I saw the Chicago paper. | script; ASR 'I thought they should come to the newspaper' |
 | 60.34 | with all energy | It was all over the newspaper. | script; ASR 'with all energy' |
 | 62.86 | would | Would | capital |
@@ -55,10 +55,10 @@ Times are film seconds; add 4.3 s for the final video.
 | 21.75-26.89: Oh, I cannot calm down now as I / am tied up in some very important<br>26.93-30.83: business and cannot get / mixed up in this thing now. | 21.75-27.69: I cannot come down now as I am tied / up in some very important business |
 | 26.93-30.83: business and cannot get / mixed up in this thing now. | 27.73-30.83: and cannot get mixed / up in this thing now. |
 | 30.87-33.30: You is truly made emotion. | 30.87-33.30: Yours truly, Meyer Wolfsheim. |
-| 33.83-35.25: Oh, Klipspringer?<br>35.29-37.26: Gatsby funeral be tomorrow. | 33.83-37.26: Oh, Klipspringer! Gatsby's / funeral will be tomorrow. |
+| 33.83-35.25: Oh, Klipspringer?<br>35.29-37.26: Gatsby funeral be tomorrow. | 33.83-37.26: Oh, Klipspringer! / Gatsby's funeral will be tomorrow. |
 | 50.31-53.27: to bring you a tennis shoes | 50.31-53.27: to bring you a tennis shoes? |
 | 53.31-54.49: Hi,<br>54.53-56.12: I'm Henry Gatz | 53.31-56.12: Hi, I'm Henry Gatz, |
-| 56.33-57.53: Gatsby's son<br>58.34-59.71: I thought they should / come to the newspaper | 56.33-59.71: Gatsby's son. I saw the Chicago paper. |
+| 56.33-57.53: Gatsby's son<br>58.34-59.71: I thought they should / come to the newspaper | 56.33-59.71: Gatsby's father. / I saw the Chicago paper. |
 | 60.34-61.97: with all energy | 60.34-61.97: It was all over the newspaper. |
 | 62.83-65.37: would you like a coffee? | 62.83-65.37: Would you like a coffee? |
 | 66.45-67.63: no thank you<br>68.07-70.22: alright then coffee? | 66.45-70.22: No, thank you. Mr...? Carraway. |
@@ -86,15 +86,15 @@ Times are film seconds; add 4.3 s for the final video.
 - 21.75-27.69: I cannot come down now as I am tied / up in some very important business
 - 27.73-30.83: and cannot get mixed / up in this thing now.
 - 30.87-33.30: Yours truly, Meyer Wolfsheim.
-- 33.83-37.26: Oh, Klipspringer! Gatsby's / funeral will be tomorrow.
+- 33.83-37.26: Oh, Klipspringer! / Gatsby's funeral will be tomorrow.
 - 37.41-40.09: Be sure to bring some / flowers with you.
 - 40.15-42.36: A picnic. You're going on a picnic.
-- 42.51-45.14: Forgot what? You're / supposed to be joking me.
+- 42.51-45.14: Forgot what? / You're supposed to be joking me.
 - 45.31-46.85: You were there the whole time
 - 46.89-50.27: and now you're not gonna / come to his funeral and ask
 - 50.31-53.27: to bring you a tennis shoes?
 - 53.31-56.12: Hi, I'm Henry Gatz,
-- 56.33-59.71: Gatsby's son. I saw the Chicago paper.
+- 56.33-59.71: Gatsby's father. / I saw the Chicago paper.
 - 60.34-61.97: It was all over the newspaper.
 - 62.83-65.37: Would you like a coffee?
 - 66.45-70.22: No, thank you. Mr...? Carraway.
