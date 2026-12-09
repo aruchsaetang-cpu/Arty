@@ -3,7 +3,7 @@ from PIL import Image, ImageFilter
 im=Image.open('orig.jpg').convert('RGB'); W,H=im.size
 a=np.asarray(im).astype(np.float32)/255
 # exposure + gamma lift (bright, airy)
-a=np.clip(a*1.28,0,1)**0.82
+a=np.clip(a*1.12,0,1)**0.90
 # neutral/cool-clean white balance (remove yellow cast)
 a*=np.array([0.98,1.0,1.06],np.float32)
 # soft top-light, very light vignette
@@ -19,4 +19,4 @@ hi=np.clip((a.mean(2)-0.7)/0.3,0,1)
 b=np.asarray(Image.fromarray((hi*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(30))).astype(np.float32)/255
 a=1-(1-a)*(1-0.18*b[...,None])
 out=Image.fromarray((np.clip(a,0,1)*255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=2,percent=45,threshold=2))
-out.save('pokemon_fresh.jpg',quality=95)
+out.save('pokemon_fresh2.jpg',quality=95)
