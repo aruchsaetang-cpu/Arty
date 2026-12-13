@@ -101,7 +101,7 @@ for i,c in enumerate(ORDER):
     for a,b in K[:-1]:
         o+=b-a
         prev=[w for w,e in ws if e<=b+0.15]
-        done=bool(prev) and prev[-1][-1] in '.?!'
+        done=(bool(prev) and prev[-1][-1] in '.?!') or (c==3447 and abs(b-3.04)<0.3)  # 3447: group line starts = new speakers
         print('cut',c,round(b,2),prev[-1] if prev else '-', 'CLICK' if done else 'no click')
         if done: cuts.append(t+o)
     t+=sum(b-a for a,b in K)
