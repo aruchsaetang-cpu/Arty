@@ -35,13 +35,32 @@ ORDER=[3432,3434,3435,3437,3438,3439,3440,3442,3443,3444,3445,3446,3447]
 TITLE=0
 TAIL={}; MAN={3440:[(0.5,3.5)]}
 def keeps(c):
+    """Energy VAD: keep speech + 0.12 s pad, drop silent gaps > 0.35 s. Bounded by Whisper span +-0.5 s."""
+    import numpy as np
     if c in MAN: return MAN[c]
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',G%c,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
+    hop=320; n=len(x)//hop; e=np.sqrt((x[:n*hop].reshape(n,hop)**2).mean(1))
+    floor=np.percentile(e,10); thr=max(floor*1.8, np.percentile(e,95)*0.035)
+    act=e>thr
+    pad=7  # 0.14 s in 20 ms frames
+    d=np.convolve(act.astype(int),np.ones(2*pad+1,int),'same')>0
     ws=[(w['start'],w['end']) for sg in json.load(open(f'{R}/tr/IMG_{c}.json'))['segments'] for w in sg['words']]
-    d=dur(c); K=[]; a=max(0,ws[0][0]-0.08)
-    for (s0,e0),(s1,e1) in zip(ws,ws[1:]):
-        if s1-e0>0.35: K.append((a,e0+0.12)); a=s1-0.12
-    end=d if (c in TAIL) else min(d,ws[-1][1]+0.18)
-    K.append((a,end)); return K
+    lo=max(0,ws[0][0]-0.5); hi=min(n*0.02,ws[-1][1]+0.5)
+    t=np.arange(n)*0.02; d&=(t>=lo)&(t<=hi)
+    # fill short gaps (<0.35 s)
+    K=[];i=0
+    while i<n:
+        if d[i]:
+            j=i
+            while j<n and d[j]: j+=1
+            K.append([i*0.02,j*0.02]); i=j
+        else: i+=1
+    M2=[]
+    for k in K:
+        if M2 and k[0]-M2[-1][1]<0.35: M2[-1][1]=k[1]
+        else: M2.append(k)
+    M2=[(a,b) for a,b in M2 if b-a>0.15]
+    return [(a,min(b,dur(c))) for a,b in M2]
 def mk(K):
     def f(t):
         o=0
