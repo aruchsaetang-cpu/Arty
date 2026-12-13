@@ -48,6 +48,8 @@ def mk(K):
 def ts(t): h=int(t//3600);m=int(t%3600//60);s=t%60;return f"{h}:{m:02d}:{s:05.2f}"
 def sts(t): h=int(t//3600);m=int(t%3600//60);s=t%60;return f"{h:02d}:{m:02d}:{int(s):02d},{int(round((s%1)*1000)):03d}"
 hdr=open('build_prev.py').read().split('hdr="""')[1].split('"""')[0]
+NAME={3432:"HIM",3434:"HIM",3435:"KYU (NICK)",3437:"YUAN",3438:"KYU (NICK)",3439:"ARTY",3440:"KYU (NICK)",3442:"HIM",3443:"KYU (NICK)",3444:"YUAN",3445:"ARTY",3446:"KYU (NICK)",3447:"HIM"}
+hdr=hdr.replace("[Events]","Style: Name,Inter Display Black,56,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,0,0,0,0,100,100,4,0,1,5,2,7,90,0,80,1\n[Events]")
 ev=[];srt=[];parts=[];t=TITLE;cuts=[]
 stamp=None
 def enc(c,i,K):
@@ -65,6 +67,7 @@ def add(c,caps,off,mp):
         ev.append(f"Dialogue: 0,{ts(off+a)},{ts(off+b+0.1)},Cap,,0,0,0,,{{\\fad(60,60)}}{o}")
         srt.append((off+a,off+b+0.1,tx.replace("^","")))
 for i,c in enumerate(ORDER):
+    ev.append(f"Dialogue: 0,{ts(t+0.1)},{ts(t+2.2)},Name,,0,0,0,,{{\\fad(150,200)}}{NAME[c]}")
     K=keeps(c); mp=mk(K); parts.append(enc(c,i,K)); caps=M.get(c) or auto(c); add(c,caps,t,mp)
     if c==3447: stamp=t+mp(5.5)
     cuts.append(t)
