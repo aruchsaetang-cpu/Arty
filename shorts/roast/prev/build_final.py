@@ -97,7 +97,13 @@ for i,c in enumerate(ORDER):
     cuts.append(t)
     for a,b in K[:-1]: pass
     o=0
-    for a,b in K[:-1]: o+=b-a; cuts.append(t+o)
+    ws=[(w['word'].strip(),w['end']) for sg in json.load(open(f'{R}/tr/IMG_{c}.json'))['segments'] for w in sg['words']]
+    for a,b in K[:-1]:
+        o+=b-a
+        prev=[w for w,e in ws if e<=b+0.15]
+        done=bool(prev) and prev[-1][-1] in '.?!'
+        print('cut',c,round(b,2),prev[-1] if prev else '-', 'CLICK' if done else 'no click')
+        if done: cuts.append(t+o)
     t+=sum(b-a for a,b in K)
 total=t
 open(f"{OUT}/cap.ass","w").write(hdr_full:="[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n[V4+ Styles]\n"+hdr.split("[V4+ Styles]\n")[1]+"\n".join(ev)+"\n")
@@ -114,7 +120,7 @@ from scipy.signal import resample_poly
 ck,sr=sf.read('/home/user/Arty/shorts/aura/audio/sfx/click_user.wav',dtype='float32')
 if ck.ndim>1: ck=ck.mean(1)
 if sr!=48000: ck=resample_poly(ck,48000,sr)
-ck=ck/np.abs(ck).max()*0.30   # normal 1x click
+ck=ck/np.abs(ck).max()*0.12   # normal 1x click, quieter
 n=int(total*48000)+48000; trk=np.zeros(n,np.float32)
 for ct in [c for c in cuts if c>0.01]:
     i=int(ct*48000); trk[i:i+len(ck)]+=ck[:max(0,n-i)][:len(ck)]
