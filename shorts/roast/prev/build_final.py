@@ -33,14 +33,14 @@ M={3432:[("Nick, you keep saying",0,2.3),("you don't ^JUDGE^ people,",2.3,3.5),(
 3447:[("Congratulations, Nick.",0,1.9),("That's a very ^LOW STANDARD.^",1.9,3.4),("And that's exactly",3.7,4.6),("^YOUR PROBLEM,^",4.6,5.4),("^NICK!^",5.5,6.0)]}
 ORDER=[3432,3434,3435,3437,3438,3439,3440,3442,3443,3444,3445,3446,3447]
 TITLE=0
-TAIL={3447:None}; MAN={3440:[(0.5,3.5)]}
+TAIL={}; MAN={3440:[(0.5,3.5)]}
 def keeps(c):
     if c in MAN: return MAN[c]
     ws=[(w['start'],w['end']) for sg in json.load(open(f'{R}/tr/IMG_{c}.json'))['segments'] for w in sg['words']]
-    d=dur(c); K=[]; a=max(0,ws[0][0]-0.2)
+    d=dur(c); K=[]; a=max(0,ws[0][0]-0.08)
     for (s0,e0),(s1,e1) in zip(ws,ws[1:]):
-        if s1-e0>0.8: K.append((a,e0+0.3)); a=s1-0.3
-    end=d if (c in TAIL) else min(d,ws[-1][1]+0.35)
+        if s1-e0>0.35: K.append((a,e0+0.12)); a=s1-0.12
+    end=d if (c in TAIL) else min(d,ws[-1][1]+0.18)
     K.append((a,end)); return K
 def mk(K):
     def f(t):
