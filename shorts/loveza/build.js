@@ -1,4 +1,4 @@
-// Builds script.md + storyboard.pdf from one scene list:  node shorts/loveza/build.js
+// Builds script.md + storyboard.pdf + editable .docx from one scene list:  node shorts/loveza/build.js
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -12,27 +12,34 @@ const SCENES = [
 
 “ฝันที่ไปไม่รอด”
 
-คนพูดไม่ใช่เด็กจบใหม่ ไม่ใช่คนที่เอาเงินเก็บก้อนสุดท้ายมาลองเปิดร้าน
+คนที่พูดคำนี้ ไม่ใช่คนที่เอาเงินเก็บก้อนสุดท้ายมาลองเปิดร้าน
 
-เขาคือคนที่มีคนตามหลายล้าน ข้าง ๆ เขา คือคนที่ขายของเก่งจนสร้างแบรนด์รายได้หลักร้อยล้านมาแล้ว
+เขาคือคนที่มีคนตามหลายล้าน ข้าง ๆ เขา คือคนที่ปั้นแบรนด์จนมีรายได้หลักร้อยล้านมาแล้ว
 
 วันเปิดตัว ทุกอย่างดูเหมือนแพ้ไม่ได้ คนรู้จัก ของวางขายแล้ว ราคาใคร ๆ ก็ซื้อไหว
 
 แต่ผ่านไปไม่ถึงสี่เดือน... ทุกอย่างหยุด
 
+แล้วสองคนนี้คือใคร
+
+(0:30 เปิดตัว)
+
+ซุง ศตาวิน และ ซ้อก้าด
+
+กับน้ำที่เราขอเรียกว่า... “น้ำรักซ้อก้าด”
+
 เงินหายไปหลักสิบล้านบาท
 
-และสิ่งที่ล้มสองคนนี้ ไม่ใช่คู่แข่ง ไม่ใช่ข่าวฉาว
+และสิ่งที่ล้มพวกเขา ไม่ใช่คู่แข่ง ไม่ใช่ข่าวฉาว
 
-มันคือบางอย่างที่ซ่อนอยู่ตั้งแต่ก่อนของขวดแรกจะออกจากโรงงาน บางอย่างเล็กมาก จนแทบไม่มีใครคิดว่าจะล้มธุรกิจได้
-
-นี่คือเรื่องของ ซุง ศตาวิน ซ้อก้าด และ... “น้ำรักซ้อก้าด”`, s: [
-  ['quote', '“ฝันที่ไปไม่รอด”', 'Silence, black screen, words appear one by one, one low hit', 'G1'],
-  ['person', 'หลายล้านคน', 'Two silhouettes, follower counter races up, no names yet', 'G2'],
-  ['object', 'หยุด.', 'One plain bottle in a spotlight, light snaps off on “หยุด”', 'F1'],
-  ['number', '− หลักสิบล้าน', 'Red number slams in, then total silence', 'G5'],
-  ['quote', 'อะไร ?', 'Extreme close-up of darkness and water drops, do not show the cause', 'F2'],
-  ['object', 'น้ำรักซ้อก้าด', 'Light comes back on the bottle, title card', 'F17'] ] },
+มันคือบางอย่างที่ซ่อนอยู่ตั้งแต่ก่อนของขวดแรกจะออกจากโรงงาน บางอย่างเล็กมาก จนแทบไม่มีใครคิดว่าจะล้มธุรกิจได้`, s: [
+  ['quote', '“ฝันที่ไปไม่รอด”', '0:00 Silence, black screen, words appear one by one, one low hit', 'G1'],
+  ['person', 'หลายล้านคน', '0:08 Two dark silhouettes, follower counter races up, no names', 'G2'],
+  ['object', 'หยุด.', '0:20 One plain bottle in a spotlight, light snaps off on “หยุด”', 'F1'],
+  ['quote', 'ใคร ?', '0:27 Black screen, heartbeat sound', 'G1'],
+  ['person', 'ซุง · ซ้อก้าด', '0:30 REVEAL: flash, both name cards slam in', 'G2'],
+  ['number', '− หลักสิบล้าน', '0:40 Red number slams in, then total silence', 'G5'],
+  ['quote', 'อะไร ?', '0:48 Darkness and water drops, do not show the cause', 'F2'] ] },
 
 { h: '2. คนสองคนที่ “ขายอะไรก็ได้”', t: '1:00–2:30', n: `
 ซุง ศตาวิน เป็นครีเอเตอร์ที่คนรุ่นใหม่รู้จักดี จุดแข็งของเขาคือเล่าเรื่องให้คนอยากดูต่อ
@@ -336,6 +343,16 @@ ${SCENES.map(s => `<h2>${esc(s.h)} · ${s.t}</h2><div class="g">${s.s.map(([ty, 
   await p.setContent(html);
   await p.pdf({ path: path.join(__dirname, 'storyboard.pdf'), format: 'A4', printBackground: true,
     margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' } });
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'sb-'));
+  let k = 0;
+  const q = await b.newPage({ viewport: { width: 480, height: 270 } });
+  for (const s of SCENES) for (const [ty, big] of s.s) {
+    await q.setContent(`<style>body{margin:0;font-family:Loma}svg{width:480px;display:block}</style>${frame(ty, big)}`);
+    await q.screenshot({ path: path.join(tmp, `${++k}.png`) });
+  }
+  fs.writeFileSync(path.join(tmp, 'data.json'), JSON.stringify({ title: TITLE, scenes: SCENES, footage: FOOTAGE, graphics: GRAPHICS, check: CHECK, sources: SOURCES }));
+  require('child_process').execFileSync('python3', [path.join(__dirname, 'make_docx.py'), tmp, path.join(__dirname, 'loveza_script_storyboard.docx')]);
+  fs.rmSync(tmp, { recursive: true });
   await b.close();
   const chars = SCENES.reduce((a, s) => a + s.n.replace(/\s/g, '').length, 0);
   console.log('frames', n, 'narration chars', chars);
