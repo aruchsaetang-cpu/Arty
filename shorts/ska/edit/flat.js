@@ -98,3 +98,5 @@ const over={cost(k,e,I,p){tag();const C=[['วัตถุดิบ',228],['พ�
 export const flat=(c,n,k,e,I,p)=>{setx(c);x=c;c.setLineDash([]);S[n](k,e,I,p)};
 export const drawOver=(c,n,k,e,I,p)=>{setx(c);x=c;c.setLineDash([]);c.clearRect(0,0,1920,1080);over[n](k,e,I,p)};
 export const OV=Object.keys(over);
+// shared with ../../bigc/edit/flat.js
+export const use=c=>{setx(c);x=c;c.setLineDash([])};export{on,pop,T,card,ln,tag,ok,no,title as ttl,note2,arrow,man,dot,shop,car,red,pic,RED,GRN,GRY,PAP,N,YEL,PEO};

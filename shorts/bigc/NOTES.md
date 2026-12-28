@@ -29,3 +29,6 @@ Store costs 300,000 baht a day, keeps 15 of every 100 baht. Cart 2,000 baht: 300
 ## Real pictures found (YouTube covers, credit on screen, files not in this repo)
 2mvt7N-MnIY (paper sign, Chumphon, last day 30/09/2569), svQpgJSNMTE (Dao Khanong, last day 15/12/2569, 24 years), gayTKOlHZh4 (Dao Khanong hall), gLb5ZrlazIY (Srinakarin, closed 31/08/2568), iMPaNgWjFN0 and Tu5bjGRFXx0 (Carrefour), l6fN7gdxxxA (Carrefour turned Big C Extra, Hat Yai), vFHXULZc5l8 (2559 sale news), 9jR8QVTpmNw (owner family), e3kjjQau5DY (2569 tenant meeting), WXVZS6gRRUM (Mini Big C), stSDEztalkI, LYP9p5f5RGk, v11Hblluu70 (fresh food).
 Nava Nakorn: 15 years, closed 5/10/2569: https://hilight.kapook.com/view/255254 . Korat 1 opened 2539: https://www.siamnews.com/news/economy/47876 . Dao Khanong date and age come from video titles only.
+
+## Stock footage in the edit (Pexels, files are not in this repo)
+fresh 10901926, market 2882101, couple 4121748, parking 4196207, hand 4318379, cart 5137847; closed, empty, from the SKA set. Fetched but not used: 1322056, 8421356, 5043440, 992605.
