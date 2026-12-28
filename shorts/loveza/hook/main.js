@@ -12,7 +12,7 @@ const paint=async t=>{const c=cuts.find(c=>t>=c[2]&&t<c[3]),n=c[0],k=t-c[2],p=k/
  $('fl').style.display=fl?'':'none';if(fl)flat($('fl').getContext('2d'),fl,k,IM);
  if(!d3&&!re&&!tr&&!fl){const w=n[0]==='W',f=1+Math.floor((w?c[1]+k:k)*24+.01),u=`/wolf/${w?n.slice(1):n}/${String(f).padStart(3,'0')}.jpg`;im.style.objectPosition=w?'50% 28%':'50% 50%';
   if(im.getAttribute('src')!==u){im.src=u;await im.decode()}
-  im.style.filter=w?(n.startsWith('W10')?`grayscale(${P(k,.1,.5)}) contrast(1.05)`:''):'contrast(1.04)';im.style.transform=/W0[24569]/.test(n)?`scale(${1.2+p*.05}) translateX(-155px)`:''}
+  im.style.filter=w?(n.startsWith('W10')&&c[1]>5?`grayscale(${P(k,.1,.5)}) contrast(1.05)`:''):'contrast(1.04)';im.style.transform=/W0[24569]/.test(n)||(n.startsWith('W10')&&c[1]<5)?`scale(${1.2+p*.05}) translateX(-155px)`:''}
  if(re){const[f,a,b]=REAL[re],e=io(p),x=lerp(a[0],b[0],e)+Math.sin(t*1.9)*.6,y=lerp(a[1],b[1],e)+Math.sin(t*2.6+1)*.5,w=lerp(a[2],b[2],e),s=1920/w,i=$('ri'),W0=W[f]||720;
   if(i.getAttribute('src')!==IM[f].getAttribute('src')){i.src=IM[f].src;i.setAttribute('src',IM[f].getAttribute('src'));await i.decode()}
   i.style.width=W0+'px';const mx=Math.max(0,Math.min(W0-w,x)),my=Math.max(0,y);i.style.transform=`scale(${s}) translate(${-mx}px,${-my}px)`;
@@ -23,7 +23,7 @@ const paint=async t=>{const c=cuts.find(c=>t>=c[2]&&t<c[3]),n=c[0],k=t-c[2],p=k/
   const v=new THREE.Vector3(0,3.83,0).project(cam),x=(v.x+1)*960,y=(1-v.y)*540;$('ci').setAttribute('d',`M${x-150} ${y-150} C${x+130} ${y-235} ${x+300} ${y-60} ${x+235} ${y+75} C${x+150} ${y+225} ${x-190} ${y+205} ${x-255} ${y+45} C${x-300} ${y-75} ${x-150} ${y-210} ${x+70} ${y-185}`);ring=P(k,1.05,.38)}
  draw('ci',ring);
  // "stop": colour drains, then the picture goes black
- const b=n==='Rkhao'?[2.95,3.1]:n==='W09_open_palm'?[.75,1.05]:0;$('re').style.filter=b?`grayscale(${P(k,b[0],.3)})`:'';if(b&&n[0]==='W')$('im').style.filter=`grayscale(${P(k,b[0],.3)})`;$('blk').style.opacity=b?io(P(k,b[1],.3)):0;
+ const b=n==='Rkhao'?[2.95,3.1]:n==='W09_open_palm'&&c[1]>6?[.75,1.05]:0;$('re').style.filter=b?`grayscale(${P(k,b[0],.3)})`:'';if(b&&n[0]==='W')$('im').style.filter=`grayscale(${P(k,b[0],.3)})`;$('blk').style.opacity=b?io(P(k,b[1],.3)):0;
  const xs=n==='Rfridge'?45.64:99;draw('x1',P(t,xs,.14));draw('x2',P(t,xs+.19,.14));
  $('scr').style.opacity=Math.max(0,...T.filter(x=>'lq'.includes(x[2])&&t>=x[0]&&t<x[1]).map(x=>P(t,x[0],.3)));const box=document.createElement('div');box.className='bx';$('txt').replaceChildren(box);for(const x of T.filter(x=>t>=x[0]&&t<x[1])){const d=document.createElement('div'),q=out(P(t,x[0],.3));d.className='tx '+x[2];d.innerHTML=(x[3]?`<small>${x[3]}</small>`:'')+(x[4]?`<b>${x[4]}</b>`:'')+(x[2]==='l'&&x[4]?`<hr style="width:${340*io(P(t,x[0]+.15,.35))}px">`:'');d.style.opacity=q;d.style.translate=`0 ${(1-q)*36}px`;(x[2]==='b'?box:$('txt')).append(d)}
  for(const g of box.querySelectorAll('img'))await g.decode();

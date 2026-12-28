@@ -25,3 +25,4 @@ Editing notes
 - 4:3 source: for 16:9, crop top and bottom or place on a blurred background.
 - Sunglasses shape changes between clips. Avoid cutting straight from one host clip to another; put a graphic between them.
 - There is no "four" count.
+- Storytelling: the user finds 04_fist and 06_arms_wide too cheerful. Use 02, 05, 09, 10 (and 03 for a secret) for serious stories.
