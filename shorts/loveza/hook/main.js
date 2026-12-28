@@ -18,7 +18,7 @@ const paint=async t=>{const c=cuts.find(c=>t>=c[2]&&t<c[3]),n=c[0],k=t-c[2],p=k/
   i.style.width=W0+'px';const mx=Math.max(0,Math.min(W0-w,x)),my=Math.max(0,y);i.style.transform=`scale(${s}) translate(${-mx}px,${-my}px)`;
   if(re==='price'){oval((165-mx)*s,(710-my)*s,150,62);ring=P(k,.35,.35)}
   if(re==='post'){oval((160-mx)*s,(247-my)*s,86*s,17*s);ring=P(k,.5,.4)}}
- if(tr)$('tri').replaceChildren(...TRI[tr].map(([f,l],i)=>{const d=document.createElement('div'),g=IM[f],q=out(P(k,i*.18,.3));d.style.left=i*644+'px';d.style.transform=`translateY(${(1-q)*1090*(i%2?-1:1)}px)`;g.style.transform=`translateY(${-p*30-10}px)`;d.append(g);if(l){const b=document.createElement('b');b.textContent=l;d.append(b)}return d}));
+ if(tr)$('tri').replaceChildren(...TRI[tr].map(([f,l],i)=>{const d=document.createElement('div'),g=IM[f],q=tr==='views'?1:out(P(k,i*.18,.3));d.style.left=i*644+'px';d.style.transform=`translateY(${(1-q)*1090*(i%2?-1:1)}px)`;g.style.transform=`translateY(${-p*30-10}px)`;d.append(g);if(l){const b=document.createElement('b');b.textContent=l;d.append(b)}return d}));
  if(n==='3DCAP'){const q=io(P(k,0,.95));shoot({cam:[lerp(.5,.1,q),lerp(4.6,5.35,q),lerp(6.4,1.55,q)],look:[0,lerp(2.6,3.72,q),0],fov:28,s:3});
   const v=new THREE.Vector3(0,3.83,0).project(cam),x=(v.x+1)*960,y=(1-v.y)*540;$('ci').setAttribute('d',`M${x-150} ${y-150} C${x+130} ${y-235} ${x+300} ${y-60} ${x+235} ${y+75} C${x+150} ${y+225} ${x-190} ${y+205} ${x-255} ${y+45} C${x-300} ${y-75} ${x-150} ${y-210} ${x+70} ${y-185}`);ring=P(k,1.05,.38)}
  draw('ci',ring);
