@@ -12,3 +12,9 @@ The channel owner reports that กายหงิด said it "loses money no mat
 
 ## Not found
 Any other source with the shop's sales, losses or a closing date.
+
+## Script
+`script_voice.txt`, first draft. Title: ทำไมเกลือ TCG ยังไงก็ขาดทุน. One box of cards goes through five gates: buy, shelf, open, table, camera.
+Assumed numbers (tag on screen: ตัวเลขสมมติ): box 1,700 in / 2,000 out, 6,000 a day to run (20 boxes), leftover box 1,500, opened box worth 900 (minus 800), 4 friends x 15 baht, one clip 20,000 (about 67 boxes).
+Opinion, not fact: the shop as a studio, the wall, the three fixes.
+Must be checked before the voice is recorded: the opening quote (clip and full sentence); that the first episode says the shop comes from the card shop computer game (now read from its title only); EP.4 and EP.5 content (titles and covers only).
