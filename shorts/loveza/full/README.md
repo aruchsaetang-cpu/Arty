@@ -19,6 +19,10 @@ Files: `flat2.js` 2D scenes, `d3.js` 3D scenes, `lip.js` the real Love Potion Bu
 ## Picture sources added here (YouTube covers)
 buddy 3l72OjPyKbA (Miramarvelfamily), cancel abZ_UfWiELU + cans wQwABHGznGU (Lovepotion), so YFxcWJK1vRw (4 MILLION), hold2 G_CnXEP4rN0 (Lovepotion), lipbox vz4pvVPoyTg (waenannikar), gloss ydb7EHa9Rxc (Lovepotion; the source is mirrored, flip it so the label reads). The rest are listed in `../hook/README.md`. Media stays out of git.
 
+## Screen share
+Reference โก๊ะตี๋ clip (first 70 s only, from a vidIQ viewing report): host 49, real pictures 40, 2D 6, title 6 %. The rest of that clip and the two newer reference channels are not measured.
+This edit: host 48, real pictures 21, 2D 21, 3D 11 %. Host carries opinion, warnings and reasons; graphics only where a number or a process must be seen; host returns at least every 20 s or so.
+
 ## References
 ควายหนีนา: talking host, few pictures. สาขาสุดท้าย (business post-mortems): numbered reasons, a card per part, clear label on every assumed or self-calculated number, chapters and sources in the description.
 
