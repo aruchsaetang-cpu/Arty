@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const TITLE = 'ทำไม Lovely Drink by Love Potion ถึงเจ๊ง | คนตามหลายล้าน ก็ช่วยไม่ได้';
+const TITLE = 'ทำไม “น้ำรักซ้อก้าด” ถึงเจ๊ง | คนตามหลายล้าน ก็ช่วยไม่ได้';
 
 // n = narration, s = storyboard shots [frame type, big text, what we see, footage id]
 const SCENES = [
@@ -26,13 +26,13 @@ const SCENES = [
 
 มันคือบางอย่างที่ซ่อนอยู่ตั้งแต่ก่อนของขวดแรกจะออกจากโรงงาน บางอย่างเล็กมาก จนแทบไม่มีใครคิดว่าจะล้มธุรกิจได้
 
-นี่คือเรื่องของ ซุง ศตาวิน ซ้อก้าด และน้ำที่ชื่อว่า... Lovely Drink`, s: [
+นี่คือเรื่องของ ซุง ศตาวิน ซ้อก้าด และ... “น้ำรักซ้อก้าด”`, s: [
   ['quote', '“ฝันที่ไปไม่รอด”', 'Silence, black screen, words appear one by one, one low hit', 'G1'],
   ['person', 'หลายล้านคน', 'Two silhouettes, follower counter races up, no names yet', 'G2'],
   ['object', 'หยุด.', 'One plain bottle in a spotlight, light snaps off on “หยุด”', 'F1'],
   ['number', '− หลักสิบล้าน', 'Red number slams in, then total silence', 'G5'],
   ['quote', 'อะไร ?', 'Extreme close-up of darkness and water drops, do not show the cause', 'F2'],
-  ['object', 'Lovely Drink', 'Light comes back on the bottle, title card', 'F17'] ] },
+  ['object', 'น้ำรักซ้อก้าด', 'Light comes back on the bottle, title card', 'F17'] ] },
 
 { h: '2. คนสองคนที่ “ขายอะไรก็ได้”', t: '1:00–2:30', n: `
 ซุง ศตาวิน เป็นครีเอเตอร์ที่คนรุ่นใหม่รู้จักดี จุดแข็งของเขาคือเล่าเรื่องให้คนอยากดูต่อ
@@ -61,7 +61,7 @@ const SCENES = [
   ['list', 'รู้ · ซื้อซ้ำ · เหลือเงิน', 'Three questions appear one by one', 'G7'] ] },
 
 { h: '3. เปิดตัว', t: '2:30–3:45', n: `
-ปีสองห้าหกแปด เลิฟโพชั่นเปิดตัว Lovely Drink เครื่องดื่มแต่งกลิ่นผลไม้ วางขายในซีเจและร้านค้าทั่วไป ราคาประมาณขวดละสิบห้าบาท
+ปีสองห้าหกแปด เลิฟโพชั่นเปิดตัวน้ำที่เราเรียกว่า น้ำรักซ้อก้าด ชื่อจริงคือ Lovely Drink เครื่องดื่มแต่งกลิ่นผลไม้ วางขายในซีเจและร้านค้าทั่วไป ราคาประมาณขวดละสิบห้าบาท
 
 ดูบนกระดาษ ทุกอย่างถูกหมด ราคาเด็กนักเรียนซื้อได้ มีหน้าร้านรองรับ มีคนโปรโมตที่เสียงดังมากคู่หนึ่ง
 
