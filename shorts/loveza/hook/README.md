@@ -1,12 +1,13 @@
-# Lovely Drink hook (0-70.5 s)
+# Lovely Drink hook (0-58.9 s)
 
-Layout follows the reference channel's top clip: one real scene with date and page name, quote, who they are, easy guess, twist, one question, title card. The wolf host talks for about half of it, with grey text boxes on the right; real pictures only where the viewer must see the real thing. Order like the reference: real pictures only for 0-29 s, then the host, broken only by the loss news, rivals, scandal news and the cap. Hard cuts, a label on real pictures (small line, big line with one red word, red underline). Text font: Noto Sans Thai 800, narrowed to 90%. Ideas with no real picture are flat 2D (`flat.js`); 3D once, for the cap. Pick the host clip whose gesture fits the line. On "stop" the picture goes grey, then black. `PUSH` in `main.js` lists the cuts that slide.
+Layout follows the reference channel's top clip: one real scene with date and page name, quote, who they are, easy guess, twist, one question, title card. The wolf host talks for about half of it, with grey text boxes on the right; real pictures only where the viewer must see the real thing. Order like the reference: real pictures only for 0-18 s, then the host, broken only by the loss news, rivals, scandal news and the cap. Hard cuts, a label on real pictures (small line, big line with one red word, red underline). Text font: Noto Sans Thai 800, narrowed to 90%. Ideas with no real picture are flat 2D (`flat.js`); 3D once, for the cap. Pick the host clip whose gesture fits the line. On "stop" the picture goes grey, then black. `PUSH` in `main.js` lists the cuts that slide.
 
 - `cuts.json` - edit list: [clip, in-point, start, end, speed]. Negative speed = reversed.
 - `real.js` - real-event stills: crop, slow move, on-screen credit. Rows starting `R` in `cuts.json`.
 - `extract.py <footage dir> <frames dir>` - cuts 24 fps frames for stock clips (none used now).
 - `render.js video out.mp4 mix.wav` - renders (env `NM`, `WOLF` = frames dir, `OUT`). `ONLY=0-4,18-20` re-renders just those seconds. `stills 1,2,3` for a check.
 - `mix.py voice.wav sfx_dir out.wav` - voice + sound effects.
+- `tighten.py voice.wav` - cuts silence longer than 0.28 s down to 0.16 s and moves cuts, text and sounds with it. Already run; run again only after a new edit with gaps.
 - `edl.json` - which parts of the full voice file play, in order: [voice in, voice out, new start]. Order: date + scene, quote, reveal, easy guess (taste), twist, one question. Three lines (8:03, 8:55 and 10:22 in the voice) are borrowed from later, so the full edit must not repeat them.
 - `bottle.js` - 3D bottle, 5 flavours, measured from photos of the real one. `lineup.html` = test page.
   Fonts are close matches, back-side art and cap sticker are simplified, small side text is a stand-in.
