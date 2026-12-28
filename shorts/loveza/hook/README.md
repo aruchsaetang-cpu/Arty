@@ -1,6 +1,6 @@
-# Lovely Drink hook (0-67 s)
+# Lovely Drink hook (0-70.5 s)
 
-Opens on Sung with a date. Mostly pictures of the real event (Lovely Drink / Love Potion). Ideas with no real picture are flat 2D (`flat.js`). The wolf host appears only where his gesture matches the line. 3D once, for the cap. On "stop" the picture drains to grey and goes black. `PUSH` in `main.js` lists the cuts that slide.
+Layout follows the reference channel's top clip: one real scene with date and page name, quote, who they are, easy guess, twist, one question, title card. The wolf host talks for about half of it, with grey text boxes on the right; real pictures only where the viewer must see the real thing. Hard cuts, a label on real pictures (small line, big line with one red word, red underline). Text font: Noto Sans Thai 800, narrowed to 90%. Ideas with no real picture are flat 2D (`flat.js`); 3D once, for the cap. Pick the host clip whose gesture fits the line. On "stop" the picture goes grey, then black. `PUSH` in `main.js` lists the cuts that slide.
 
 - `cuts.json` - edit list: [clip, in-point, start, end, speed]. Negative speed = reversed.
 - `real.js` - real-event stills: crop, slow move, on-screen credit. Rows starting `R` in `cuts.json`.
@@ -22,3 +22,4 @@ stop oO5k7bL6_4A, ware TfklV8munxU, pack vHblwEM-ZnQ, guard YSBWvydyx4w, v1 dQXt
 stand CW-dzbE9n9o (LoveLove); basket q1Ahh4H3-88 (CreamLike); four Yd7hveUmdEI (Miramarvelfamily); shelf o_7J9bOp4Xc (Tonaor Family); melon 9Vw1kb2zH2U (GooGid);
 claw LX9v8DrUvQE (OZoneland); five Ap9js0C-jPE; rev SlyN3vU2oMY; post wrOJzgOWG84 (Bright Ent, shows Sung's own post about the 15 million loss); fridge bNaBnEAAAFQ (Bootsayarat Sensan)
 News scene (Thairath TV): stamp NEHOo1yE3H4, kan CJllnlPHqQ4. Unrelated to this story; picked because both people admitted it themselves. Do not use covers of people who deny it or have open cases.
+khao ktjrulr9fWE (Khaosod, clip of the stop announcement). In the first line the words "Love Potion" and "Lovely Drink" are cut in from 2:52 of the voice, replacing "the page".

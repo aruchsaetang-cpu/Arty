@@ -30,6 +30,11 @@ const F={
  // real news covers pinned up like clippings; the strike is on the words, not on people
  news(k,I){bg(1080);[['stamp',610,400,-.05,0],['kan',1310,440,.045,.32]].forEach(([n,X,Y,r,a])=>{const q=P(k,a,.24);if(q>0)at(X,Y+(1-out(q))*-700,r,1,()=>{rr(-462,-262,936,536,4,'#2a222433');rr(-470,-275,940,540,4,'#fff');x.drawImage(I[n],-455,-260,910,510);rr(-60,-300,120,46,2,'#e8cf8fdd')})});tx('ข่าวฉาว',960,930,170);
   const s=P(k,.72,.2);if(s>0){x.strokeStyle='#e02b2b';x.lineWidth=22;x.lineCap='round';x.beginPath();x.moveTo(610,890);x.lineTo(lerp(610,1310,s),lerp(890,862,s));x.stroke()}},
+ // months tear off: May to August, the last one is red
+ months(k){bg(880);const M=['พ.ค.','มิ.ย.','ก.ค.','ส.ค.'];M.forEach((n,i)=>{const X=375+i*390,q=P(k,.1+i*.45,.26);if(q<=0)return;const e=out(q),z=i===3;at(X,520,(1-e)*-.12,1,()=>{x.globalAlpha=e;rr(-150,-190+(1-e)*-90,320,400,22,'#2a222422');rr(-160,-200+(1-e)*-90,320,400,22,'#fff');rr(-160,-200+(1-e)*-90,320,96,22,z?'#e61717':'#4a4246');x.globalAlpha=1});if(e>.6)tx(n,X,575,z?112:100)});
+  const s=P(k,1.75,.25);tx('ไม่ถึง 4 เดือน',960,190,130);if(s>0){x.strokeStyle='#e61717';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(660,232);x.lineTo(lerp(660,1260,s),lerp(232,226,s));x.stroke()}},
+ // title card with the one question
+ card(k){x.fillStyle='#8f0f12';x.fillRect(0,0,1920,1080);const g=x.createRadialGradient(960,520,200,960,540,1150);g.addColorStop(0,'#b5161a');g.addColorStop(1,'#6d090c');x.fillStyle=g;x.fillRect(0,0,1920,1080);const z=1+.03*(1-out(P(k,0,.3)))+k*.006;x.save();x.translate(960,540);x.scale(z,z);x.translate(-960,-540);x.fillStyle='#fff';x.textAlign='center';x.font='800 150px K';x.fillText('อะไรกันแน่',960,480);x.font='800 185px K';x.fillText('ที่ล้ม Lovely Drink?',960,700);x.restore()},
  // conveyor out of the factory
  line(k){bg(900);rr(-20,250,640,650,0,'#b9c4c9');for(let i=0;i<4;i++){x.beginPath();x.moveTo(-20+i*160,250);x.lineTo(-20+i*160,150);x.lineTo(140+i*160,250);x.closePath();x.fillStyle='#93a2a9';x.fill()}rr(60,330,130,100,6,'#e8f0f2');rr(230,330,130,100,6,'#e8f0f2');rr(400,330,130,100,6,'#e8f0f2');rr(300,500,340,300,0,'#3c4a50');
   const mv=k*250;for(let i=0;i<9;i++){const X=560+mv-i*235+440;if(X<420||X>2050)continue;x.save();x.beginPath();x.rect(620,0,1400,1080);x.clip();at(X,790,Math.sin(k*9+i)*.012,1.15,()=>bottle((i+5)%5));x.restore()}
