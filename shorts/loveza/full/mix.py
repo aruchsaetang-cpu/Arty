@@ -9,5 +9,5 @@ for f,t,db,mx in json.load(open('sfx.json')):
     a=C[f];p=abs(a);k=int(np.argmax(p>p.max()*.05));a=a[k:k+int(mx*SR)].copy();a*=10**(db/20)/max(abs(a).max(),1e-6);n=min(len(a),int(.15*SR));a[-n:]*=np.linspace(1,0,n);i=max(0,int(t*SR));m[i:i+len(a)]+=a
 x=rd(v);b=np.zeros(len(m),'f4');h=int(.012*SR)
 for a,e,t in json.load(open('edl.json')):s=x[int(a*SR):int(e*SR)].copy();s[:h]*=np.linspace(0,1,h);s[-h:]*=np.linspace(1,0,h);i=int(t*SR);b[i:i+len(s)]+=s
-m+=b*(10**(-1/20)/abs(b).max());m=m[:int(D*SR)];m[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR));m=np.clip(m,-.89,.89)
+m+=b*(10**(-1/20)/max(abs(b).max(),1e-6));m=m[:int(D*SR)];m[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR));m=np.clip(m,-.89,.89)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-ac','2',o],input=m.astype('<f4').tobytes(),check=True);print(o,D,'peak',20*np.log10(abs(m).max()))

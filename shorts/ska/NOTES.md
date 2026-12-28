@@ -29,3 +29,8 @@ Cost split of the 569 set (228 / 114 / 85 / 46 / 40, 56 left), 300 g of pork at 
 
 ## Look
 Same as the Lovely Drink edit: wolf about half the time, SKA news pictures and clips for events, 3D plate and grill for the explanation, 2D for sums. The plate is the recurring picture: mountain in the fan's head, buffet table, bill, franchise box.
+
+## Pictures and footage used in the edit (files are not in this repo)
+YouTube covers, credited on screen: oGR7sF7BeH4 (branch 2), uZIS6x1zSXQ (review: sign, owner, real plate, grill), urFTPIICdHo (opening day), 0X6RwtRRKbw (คมชัดลึก), gB6_7ZTa-m8, QI8cRK0yhTk (DRAMA NEWs), iYTiEDJsUtw (surprise opening), FKXV-MOArbE (noodle buffet), 7kqHs6Ruc7k (สุกี้ตี๋น้อย 219), Wqa8lTcJ53w (first flight from China).
+Pexels: grillA, potA, nightA, nightB (Pete Miller Portraits); empty1, table (Pavel Danilyuk); empty2 (Glenn Langhorst); street (Sururi Ballıdağ); closed, crowd, phone clips from the Lovely Drink set.
+Also seen: the 79-baht noodle buffet is confirmed by reviews such as https://food.trueid.net/detail/29VrKBjBRYr9 ; branch 2 sign reads "SKA หมูกะทะ by EPIC TIME".
