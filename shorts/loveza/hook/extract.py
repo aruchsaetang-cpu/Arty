@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 src,out=sys.argv[1:]
 def go(c):
     n,i,a,b,sp=c
-    if n[0]=='W' or n[0].isdigit() or n.startswith('PHOTO'):return
+    if n[0] in 'WR3':return
     d=(b-a+.1)*abs(sp);i=i-d if sp<0 else i;o=f'{out}/{n}';os.makedirs(o,exist_ok=True)
     vf=f"setpts=(PTS-STARTPTS)/{abs(sp)},{'reverse,setpts=PTS-STARTPTS,' if sp<0 else ''}fps=24,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080"
     f='line2' if n=='line2b' else n
