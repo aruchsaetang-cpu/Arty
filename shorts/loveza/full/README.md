@@ -17,7 +17,7 @@ Files: `flat2.js` 2D scenes, `d3.js` 3D scenes, `lip.js` the real Love Potion Bu
 - Invented numbers carry the "ตัวเลขสมมติ" tag. Loss figures: 15 M from the owner's post, 35 M from Brand Inside.
 
 ## Picture sources added here (YouTube covers)
-buddy 3l72OjPyKbA (Miramarvelfamily), cancel abZ_UfWiELU + cans wQwABHGznGU (Lovepotion), so YFxcWJK1vRw (4 MILLION), hold2 G_CnXEP4rN0 (Lovepotion), lipbox vz4pvVPoyTg (waenannikar), gloss ydb7EHa9Rxc (Lovepotion). The rest are listed in `../hook/README.md`. Media stays out of git.
+buddy 3l72OjPyKbA (Miramarvelfamily), cancel abZ_UfWiELU + cans wQwABHGznGU (Lovepotion), so YFxcWJK1vRw (4 MILLION), hold2 G_CnXEP4rN0 (Lovepotion), lipbox vz4pvVPoyTg (waenannikar), gloss ydb7EHa9Rxc (Lovepotion; the source is mirrored, flip it so the label reads). The rest are listed in `../hook/README.md`. Media stays out of git.
 
 ## References
 ควายหนีนา: talking host, few pictures. สาขาสุดท้าย (business post-mortems): numbered reasons, a card per part, clear label on every assumed or self-calculated number, chapters and sources in the description.
