@@ -1,16 +1,38 @@
-# shots.py + script -> data.json (cuts, texts), sfx.json.  build.py
-# No voice yet: every line gets a length from its letter count, at the speed of the Lovely Drink voice. With a voice, only tm() changes (align as in ../../loveza/full/build.py).
-import json,re
+# shots.py + script + aligned voice -> edl.json, data.json (cuts, texts), sfx.json, cut voice at 16 kHz.  build.py <scratch with al0-2.txt and asr/v16.wav>
+import json,re,sys,wave,hashlib,numpy as np
+from rapidfuzz.distance import Levenshtein
 from shots import SH,SECT
-FPS=24;L=[l.strip() for l in open('../script_voice.txt') if l.strip()]
+S=sys.argv[1]+'/';FPS=24;SR=16000;L=[l.strip() for l in open('../script_voice.txt') if l.strip()];seg=sorted(json.loads(x) for k in range(3) for x in open(S+f'al{k}.txt'))
 n=lambda s:re.sub(r'[^\wก-๙]|ๆ','',s.lower())
-A=[];t=.15
+a='';ai=[];b='';bt=[]
 for i,l in enumerate(L):
-    if i in SECT:t+=.55
-    d=.18+len(n(l))*.0705+.3*l.count('...');A.append((t,d));t+=d+.3
-D=round((t+1)*FPS)/FPS;fr=lambda v:round(v*FPS)/FPS
-def tm(an):
-    l,_,p=an.partition(':');l=int(l);s,d=A[l];q=n(L[l]).find(n(p)) if p else 0;assert q>=0,(an,L[l]);return s+d*q/max(len(n(L[l])),1)
+    for p,c in enumerate(n(l)):a+=c;ai.append((i,p))
+for j,s,e,t in seg:
+    t=n(t)
+    for q,c in enumerate(t):b+=c;bt.append(s+(e-s)*q/max(len(t),1))
+X=[];Y=[];idx={v:i for i,v in enumerate(ai)}
+for o in Levenshtein.opcodes(a,b):
+    if o.tag=='equal':
+        for x in range(o.src_end-o.src_start):X.append(o.src_start+x);Y.append(bt[o.dest_start+x])
+on=np.array([s for _,s,_,_ in seg])
+def src(an): # voice time of "line" or "line:phrase", moved to the nearest speech start
+    l,_,p=an.partition(':');l=int(l);q=n(L[l]).find(n(p)) if p else 0;assert q>=0,(an,L[l]);t=float(np.interp(idx[(l,q)],X,Y));d=on-t;c=d[np.abs(d).argmin()];return t+c if abs(c)<(.22 if p else .45) else t
+w=wave.open(S+'asr/v16.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f4')/32768;h=SR//100
+db=20*np.log10(np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1))+1e-7);sp=np.convolve(db>-46,np.ones(9),'same')>0
+T0=max(0,src('0')-.1);T1=min(len(x)/SR,np.flatnonzero(sp)[-1]/100+.15);sect=[src(str(i)) for i in SECT];line=[src(str(i)) for i in range(len(L))];gaps=[];s=None
+for i in range(int(T0*100),len(sp)):
+    if not sp[i] and s is None:s=i
+    if sp[i] and s is not None:
+        if i-s>=26:gaps.append((s/100,i/100))
+        s=None
+edl=[];cur=T0;out=.1;M=[(T0,out)]
+for g0,g1 in gaps: # short pauses stay, long ones are cut
+    near=lambda A:min(abs(g1-v) for v in A)<.25
+    keep=min(g1-g0,.55 if near(sect) else .27 if near(line) else .17);c0=g0+keep*.4;c1=g1-keep*.6
+    if c0-cur>.05:edl.append([cur,c0,out]);out+=c0-cur;M+=[(c0,out),(c1,out)];cur=c1
+edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+1.3)*FPS)/FPS
+mx,my=zip(*M);f=lambda t:float(np.interp(t,mx,my));tm=lambda an:f(src(an));fr=lambda t:round(t*FPS)/FPS
+json.dump([[round(i,3) for i in e] for e in edl],open('edl.json','w'))
 WC={'a':('09_open_palm',.5,5.2),'b':('09_open_palm',5.2,9.3),'c':('02_hands_together',3.45,6.9),'d':('10_push_in_closeup',.9,6.2),'p':('08_point_at_you',.5,7.6),'n':('07_count_123',.5,9.3),'w':('01_wave',.5,8.8)}
 st=[fr(tm(a)-.04) for a,_,_ in SH]+[D];st[0]=0;cuts=[];T=[];E=[];push=[]
 for i,(an,k,o) in enumerate(SH):
@@ -30,8 +52,12 @@ for i,(an,k,o) in enumerate(SH):
 for i,c in enumerate(cuts[1:],1):
     if c['s'] in push:E.append(('whoosh-short',c['s']-.05,-24,.6))
     elif c['s']-cuts[i-1]['s']>1:E.append(('click_user',c['s'],-20,.3))
-json.dump(dict(cuts=cuts,T=T,push=push,D=D,guide=[[round(s,2),round(s+d+.25,2),l] for (s,d),l in zip(A,L)]),open('data.json','w'),ensure_ascii=False,separators=(',',':'));json.dump([[q[0],round(q[1],3),*q[2:]] for q in E],open('sfx.json','w'))
-json.dump([],open('edl.json','w'))  # voice pieces: none yet
+y=np.zeros(int(D*SR)+SR,'f4')
+for p,q,o in edl:v=x[int(p*SR):int(q*SR)];i=int(o*SR);y[i:i+len(v)]+=v
+w=wave.open(S+'voice_cut16.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(y[:int(D*SR)],-1,1)*32767).astype('<i2').tobytes());w.close()
+for c in cuts:
+    if c['n']=='W':c['d']=c['clip'][:2]+'_'+hashlib.md5(y[int(c['s']*SR):int(c['e']*SR)].tobytes()+json.dumps([c['lo'],c['hi'],c['s']]).encode()).hexdigest()[:10]
+json.dump(dict(cuts=cuts,T=T,push=push,D=D,guide=[]),open('data.json','w'),ensure_ascii=False,separators=(',',':'));json.dump([[q[0],round(q[1],3),*q[2:]] for q in E],open('sfx.json','w'))
 W=sum(c['e']-c['s'] for c in cuts if c['n']=='W');k={}
 for c in cuts:q=c['n'];q='W' if q=='W' else q[:2] if q[0]=='3' else q[0];k[q]=k.get(q,0)+c['e']-c['s']
 print('D',D,'= %d:%02d'%(D//60,D%60),'cuts',len(cuts),{a:'%.0f%%'%(b/D*100) for a,b in k.items()},'\nlongest',sorted([(round(c['e']-c['s'],1),c['n'],c['a']) for c in cuts])[-8:],'\nshort',[(c['n'],c['a'],round(c['e']-c['s'],2)) for c in cuts if c['e']-c['s']<1.2])

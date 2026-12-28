@@ -25,3 +25,7 @@ One shopping cart is the recurring picture. Big buildings were made for full car
 
 ## Invented numbers (tag: ตัวเลขสมมติ)
 Store costs 300,000 baht a day, keeps 15 of every 100 baht. Cart 2,000 baht: 300 kept, 1,000 carts. Basket 400 baht: 60 kept, 5,000 baskets. At 10 of 100: 40 kept, 7,500 baskets.
+
+## Real pictures found (YouTube covers, credit on screen, files not in this repo)
+2mvt7N-MnIY (paper sign, Chumphon, last day 30/09/2569), svQpgJSNMTE (Dao Khanong, last day 15/12/2569, 24 years), gayTKOlHZh4 (Dao Khanong hall), gLb5ZrlazIY (Srinakarin, closed 31/08/2568), iMPaNgWjFN0 and Tu5bjGRFXx0 (Carrefour), l6fN7gdxxxA (Carrefour turned Big C Extra, Hat Yai), vFHXULZc5l8 (2559 sale news), 9jR8QVTpmNw (owner family), e3kjjQau5DY (2569 tenant meeting), WXVZS6gRRUM (Mini Big C), stSDEztalkI, LYP9p5f5RGk, v11Hblluu70 (fresh food).
+Nava Nakorn: 15 years, closed 5/10/2569: https://hilight.kapook.com/view/255254 . Korat 1 opened 2539: https://www.siamnews.com/news/economy/47876 . Dao Khanong date and age come from video titles only.
