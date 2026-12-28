@@ -95,3 +95,4 @@ print('D',D,'cuts',len(cuts),'wolf %.0f%%'%(W/D*100),'longest wolf',sorted(round
 k={}
 for c in cuts:t='W' if c['n']=='W' else 'F' if c['n'][0]=='F' else c['n'][:2] if c['n'][0]=='3' else 'R';k[t]=k.get(t,0)+c['e']-c['s']
 print({a:round(b) for a,b in k.items()})
+import os,subprocess;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'wide.py'),'data.json',S+'voice_cut16.wav'],check=True) # wolf footage: forward only, wide shots only

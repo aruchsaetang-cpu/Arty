@@ -14,7 +14,7 @@ const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n
  $('cr').textContent=re?'ภาพ: '+(REAL[re][3].includes('/')?'':'YouTube ')+REAL[re][3]:tr?TRIC[tr]:fl==='news'?'ภาพ: YouTube ไทยรัฐทีวี':'';
  if(fl){const x=$('fl').getContext('2d');x.setTransform(1,0,0,1,0,0);['months','news','card','shop'].includes(fl)?flat(x,fl,k,IM):flat2(x,fl,k,c.ev||[],IM,c.p)}
  if(w){const f=1+Math.floor(k*24+.01),u=`/wolf/LS/${c.d}/${String(f).padStart(4,'0')}.jpg`;if(im.getAttribute('src')!==u){im.src=u;await im.decode()}
-  im.style.filter=c.gray?`grayscale(${P(k,.1,.5)})`:c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';im.style.transform=c.box?`scale(${1.2+p*.04}) translateX(-155px)`:`scale(${c.z+p*.04}) translateY(${(c.z-1)*140}px)`}
+  im.style.filter=c.gray?`grayscale(${P(k,.1,.5)})`:c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';im.style.transform=`scale(${1+p*.03})`}
  if(re){const[f,a,b]=REAL[re],e=io(p),x=lerp(a[0],b[0],e)+Math.sin(t*1.9)*.6,y=lerp(a[1],b[1],e)+Math.sin(t*2.6+1)*.5,ww=lerp(a[2],b[2],e),s=1920/ww,i=$('ri'),W0=W[f]||720,H0=W0*IM[f].naturalHeight/IM[f].naturalWidth;
   if(i.getAttribute('src')!==IM[f].getAttribute('src')){i.setAttribute('src',IM[f].getAttribute('src'));await i.decode()}
   i.style.width=W0+'px';const mx=Math.max(0,Math.min(W0-ww,x)),my=Math.max(0,Math.min(H0-ww*9/16,y));i.style.transform=`scale(${s}) translate(${-mx}px,${-my}px)`;i.style.filter=c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';

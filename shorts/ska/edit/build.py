@@ -65,3 +65,4 @@ r=0;R=[]
 for c in cuts:
     r=r+c['e']-c['s'] if c['n']=='W' else 0;R.append((round(r,1),c['a']))
 print('longest wolf run',max(R))
+import os,subprocess;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../loveza/full/wide.py'),'data.json',S+'voice_cut16.wav'],check=True) # wolf footage: forward only, wide shots only
