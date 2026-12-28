@@ -41,3 +41,6 @@ const F={
   rr(300,790,1700,46,23,INK);for(let i=0;i<16;i++)at(345+i*108,813,k*7,1,()=>{el(0,0,16,16,'#8d8580');rr(-2,-14,4,28,1,INK)});rr(420,836,30,130,0,'#6f6763');rr(1100,836,30,130,0,'#6f6763');rr(1750,836,30,130,0,'#6f6763');rr(300,470,340,330,0,'#3c4a50');rr(280,450,380,36,6,'#93a2a9');tx('โรงงาน',310,640-55,0)},
 };
 export const flat=(c,n,k,I)=>{x=c;x.setTransform(1,0,0,1,0,0);x.lineJoin='round';F[n](k,I)};
+
+// shared with ../full/flat2.js
+export const setx=c=>{x=c;x.setTransform(1,0,0,1,0,0);x.lineJoin='round'};export{P,io,out,back,lerp,INK,rr,el,at,shadow,tx,coin,note,bottle,cross,bg};
