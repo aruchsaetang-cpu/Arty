@@ -1,0 +1,12 @@
+// node render.js stills "1,5.2"  |  node render.js video out.mp4 voice.wav   (env NM = node_modules, WOLF = frames dir)
+const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');const{chromium}=require('playwright');
+const T={'.js':'text/javascript','.html':'text/html','.jpg':'image/jpeg','.woff2':'font/woff2','.css':'text/css'};
+const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);const f=u.startsWith('/nm/')?path.join(process.env.NM,u.slice(4)):u.startsWith('/wolf/')?path.join(process.env.WOLF,u.slice(6)):path.join(__dirname,u);
+ fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':T[path.extname(f)]||'text/plain'});r.end(d)})});
+(async()=>{await new Promise(r=>srv.listen(0,r));const url=`http://localhost:${srv.address().port}/${process.env.PAGE||'index.html'}`;const FPS=24,DUR=55;const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const page=async()=>{const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(m.text()));await p.goto(url);await p.waitForFunction('window.ready',null,{timeout:60000});return p};
+ const[,,mode,a,voice]=process.argv;const D=process.env.OUT||'/tmp/hook';fs.mkdirSync(D,{recursive:true});
+ if(mode==='stills'){const p=await page();for(const t of a.split(',')){const n=Date.now();await p.evaluate(t=>renderAt(t),+t);await p.screenshot({path:`${D}/s_${t}.jpg`,quality:88,type:'jpeg'});console.log(t,Date.now()-n,'ms')}}
+ else{const only=process.env.ONLY&&process.env.ONLY.split(',').map(x=>x.split('-').map(Number));const N=FPS*DUR;let i=0;const W=3;await Promise.all([...Array(W)].map(async()=>{const p=await page();while(i<N){const k=i++;if(only&&!only.some(([p,q])=>k/FPS>=p-.05&&k/FPS<q+.05))continue;const f=`${D}/f_${String(k).padStart(5,'0')}.jpg`;await p.evaluate(t=>renderAt(t),k/FPS);await p.screenshot({path:f,quality:95,type:'jpeg'});if(k%200===0)console.log(k)}}));
+  await new Promise(r=>spawn('ffmpeg',['-v','error','-y','-framerate',FPS,'-i',`${D}/f_%05d.jpg`,'-t',DUR,'-i',voice,'-vf','format=yuv420p','-c:v','libx264','-crf','22','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-shortest','-movflags','+faststart',a],{stdio:'inherit'}).on('close',r))}
+ await b.close();srv.close()})();

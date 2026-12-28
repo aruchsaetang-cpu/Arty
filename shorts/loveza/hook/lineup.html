@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>body{margin:0;background:radial-gradient(1400px 900px at 50% 42%,#f7f3f0,#dcd5d0)}canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style><canvas id="gl"></canvas>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+<script type="module">import{sc,shoot}from'./studio.js';import{init,bottle}from'./bottle.js';import{fonts}from'./fonts.js';await fonts();init();
+const b=['straw','grape','honey','fruit','melon'].map((k,i)=>{const g=bottle(k);g.position.x=(i-2)*1.32;sc.add(g);return g});
+window.renderAt=t=>{b.forEach((g,i)=>{g.visible=t<2||t>=3?true:i===4;g.rotation.y=t===1?Math.PI:t===2?0:t===3?-.9:0;g.position.x=t===2?0:(i-2)*1.32});shoot(t===2?{cam:[0,2.2,6.2],look:[0,1.9,0],fov:38}:{cam:[0,3.4,11],look:[0,1.85,0],fov:26})};window.ready=1</script>
