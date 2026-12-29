@@ -51,3 +51,6 @@ cv2.imwrite(S+'wolf/kluea/liz.jpg',fan(O,t,[('mewtwo',470,520,640,13),('gengar',
 p=rd('cards/px/7708407.jpg');cv2.imwrite(O+'back.png',corners(flat(p,[[x*k,y*k] for x,y in((632,159),(839,284),(696,546),(461,326))],420,586)))
 cv2.imwrite(S+'wolf/kluea/pkback.jpg',cv2.resize(p,(1600,1104),interpolation=cv2.INTER_AREA))
 p=rd('cards/px/7708411.jpg');cv2.imwrite(O+'energy.png',corners(flat(p,[[1168,1530],[1552,2025],[820,2763],[432,1935]],420,586)))
+# the real room, from the owner's episode 15 (user's screenshot): video picture only
+i=cv2.imread('/root/.claude/uploads/850f0f2e-d712-5a7f-92a0-77d71a44d544/ece94357-image.jpg')
+if i is not None:cv2.imwrite(S+'wolf/kluea/inside.jpg',i[64:1116,:1876])

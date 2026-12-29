@@ -31,4 +31,4 @@ Voice check: draft 2 recording (12:05) contains every line in order; 13 lines sc
 
 ## Real boxes and cards (asked for by the owner)
 `edit/cards.py` cuts them out: the Pokémon 30th box from the cover of episode 4, One Piece boxes and cards from en.onepiece-cardgame.com (their SAMPLE mark is kept), Pokémon cards from Pexels photos. The pictures stay outside git. The box price in the clip is assumed, not that box's real price, so the tag stays on screen.
-Pokémon cards are now the 30th set (M6a, each has the 30 mark) from www.pokemon-card.com; One Piece uses OP-13. The 3D shop follows the covers of episodes 1, 2, 4 and 6 (front, shelves, counter, tables, neon logo); the plan and sizes are our guess.
+Pokémon cards are now the 30th set (M6a, each has the 30 mark) from www.pokemon-card.com; One Piece uses OP-13. The 3D shop: front from the cover of episode 1, room from five screenshots of episode 15 (cabinets and screens left, counter and box shelves back left, tiled wall with six windows back right, oak and black tables); sizes are our guess. Seats: 32 at opening (episode 1), 64 now (title of episode 15). The voice says 32, the caption adds 64.

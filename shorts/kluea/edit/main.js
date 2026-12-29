@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d))
 // real pictures: YouTube covers and Pexels photos: [file, from [x,y,w], to [x,y,w], credit]
 const Y=n=>'YouTube “ร้านเกลือ TCG ในชีวิตจริง” EP.'+n;
 const REAL={front:['front',[0,0,1280],[50,12,1180],Y(1)],sign:['front',[270,0,760],[300,0,700],Y(1)],gai:['front',[180,200,860],[210,215,810],Y(1)],gai2:['ep2',[60,0,1160],[110,0,1060],Y(2)],shelf:['ep2',[0,0,1280],[40,0,1200],Y(2)],ep4:['ep4',[0,0,1280],[40,10,1200],Y(4)],ep4b:['ep4',[60,40,760],[80,50,700],Y(4)],ep5:['ep5',[0,0,1280],[50,14,1180],Y(5)],ep5b:['ep5',[380,20,900],[430,30,820],Y(5)],
- visit:['visit',[0,0,1280],[40,0,1200],'YouTube “ร้านการ์ดกายหงิด”'],play:['play',[0,60,1600],[60,90,1480],'Pexels (ภาพประกอบ)'],fan:['pkback',[0,100,1600],[60,140,1480],'Pexels (ภาพประกอบ)'],hand:['liz',[0,40,1600],[60,70,1480],'pokemon-card.com (ภาพประกอบ)']};
+ visit:['visit',[0,0,1280],[40,0,1200],'YouTube “ร้านการ์ดกายหงิด”'],play:['inside',[60,45,1790],[110,75,1700],'YouTube “กาย หงิด” ตอนที่ 15'],fan:['pkback',[0,100,1600],[60,140,1480],'Pexels (ภาพประกอบ)'],hand:['liz',[0,40,1600],[60,70,1480],'pokemon-card.com (ภาพประกอบ)']};
 const VN={vlog:216,table:216};
 const{cuts,T,push,D,guide}=await(await fetch('data.json')).json();await fonts();window.DUR=D;
 const IM={};for(const k of new Set([...Object.values(REAL).map(r=>r[0])])){const i=new Image();i.src=`/wolf/kluea/${k}.jpg`;await i.decode();IM[k]=i}
