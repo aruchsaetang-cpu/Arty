@@ -105,7 +105,7 @@ for c in cuts:
         if not q:continue
         k,snd=q.split();P={'e':[c['s']+u for u in c.get('ev',[])],'t':tx,'c':[c['s']+u for u in c.get('cut',[])]}.get(k[0],[]);t=c['s'] if k=='s' else c['s']+float(k[1:]) if k[0]=='@' else P[int(k[1:])] if int(k[1:])<len(P) else None
         if t is None:print('no such moment',c['a'],c['n'],q,{a:len(b) for a,b in dict(t=tx,e=c.get('ev',[]),c=c.get('cut',[])).items()});continue
-        Q.append((snd,t,-3.5,min(KEEP.get(snd,1.5),c['e']-t+.12)))
+        Q.append((snd,t,.5 if snd=='kaching' else -3.5,min(KEEP.get(snd,1.5),c['e']-t+.12)))
     if c['n']=='Ftitle':Q.append(('impact-bass-1',c['s'],-7,1.2))
 E=sorted(Q,key=lambda q:q[1])
 for t,w in [(v[0],v[4]) for v in T]+[(c['s']+u,c['a']+c['n']+' sign') for c in cuts for u in c.get('ev',[])]: # every text and sign that appears must be heard

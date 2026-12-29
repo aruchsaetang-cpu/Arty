@@ -63,3 +63,4 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Owner reveal: the black figure stands in the real shop picture, the same one the reveal starts on, never on a drawn background.
 - The five gates are double doors: they open when the box comes, each with a door sound; the last "?" door stays shut.
 - The user checks the first 3 minutes before the next part is made.
+- Every amount of money (price, cost, sales, income) gets the cash register sound `kaching` when it appears, a little louder than the rest. Losses said as a verdict keep the sad sound.
