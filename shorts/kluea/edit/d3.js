@@ -2,14 +2,14 @@
 import*as THREE from'three';import{sc,shoot}from'../../loveza/hook/studio.js';import{TC}from'./tcg.js';
 const P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,lerp=(a,b,x)=>a+(b-a)*x,PI=Math.PI;
 const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
-const G={};const grp=(n,f)=>{if(!G[n]){const g=new THREE.Group();f(g);sc.add(g);G[n]=g}for(const i in G)G[i].visible=i===n;return G[n]};
-const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o}),B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(a,b,h,n=24)=>new THREE.CylinderGeometry(a,b,h,n);
-const mesh=(g,m,o={})=>{const h=new THREE.Mesh(g,m);h.castShadow=h.receiveShadow=true;h.position.set(o.x||0,o.y||0,o.z||0);h.rotation.set(o.rx||0,o.ry||0,o.rz||0);return h};
-const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const G={};export const grp=(n,f)=>{if(!G[n]){const g=new THREE.Group();f(g);sc.add(g);G[n]=g}for(const i in G)G[i].visible=i===n;return G[n]};
+export const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o}),B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(a,b,h,n=24)=>new THREE.CylinderGeometry(a,b,h,n);
+export const mesh=(g,m,o={})=>{const h=new THREE.Mesh(g,m);h.castShadow=h.receiveShadow=true;h.position.set(o.x||0,o.y||0,o.z||0);h.rotation.set(o.rx||0,o.ry||0,o.rz||0);return h};
+export const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
 const star=(x,X,Y,r,c)=>{x.beginPath();for(let i=0;i<10;i++){const a=i*PI/5-PI/2,q=i%2?r*.45:r;x.lineTo(X+Math.cos(a)*q,Y+Math.sin(a)*q)}x.closePath();x.fillStyle=c;x.fill()};
 const COL=['#d9a441','#c23a33','#3f8a5b','#7a4bb0'],WOOD=M('#c98f5e'),WD2=M('#8f6242'),INK=M('#2a2224'),STEEL=M('#c9ced2',{metalness:.8,roughness:.3});
 // real prints: Pokemon 30th box, One Piece decks, real cards
-const pic=n=>{const t=new THREE.Texture(TC[n]);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;return t};
+export const pic=n=>{const t=new THREE.Texture(TC[n]);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;return t};
 const PRN=['pk_front','op13p','st37','st38'],BW=[.47,.42,.42,.42],BH=[.42,.7,.7,.7];
 const bigbox=g=>{const f=M('#fff',{map:pic('pk_front'),roughness:.35}),s=M('#fff',{map:pic('pk_side'),roughness:.35}),pl=M('#3a57b8'),b=new THREE.Group();
  b.add(mesh(B(2.9,.06,1.3),pl,{y:.03}),mesh(B(2.9,2.6,.05),f,{y:1.3,z:.63}),mesh(B(2.9,2.6,.05),f,{y:1.3,z:-.63}),mesh(B(.05,2.6,1.22),s,{x:-1.43,y:1.3}),mesh(B(.05,2.6,1.22),s,{x:1.43,y:1.3}));
@@ -23,8 +23,8 @@ const N=300,Q=new THREE.Object3D(),shelfAt=i=>{const r=Math.floor(i/60),c=i%20,d
 const shelfG=g=>{for(let r=0;r<6;r++)g.add(mesh(B(10.5,.07,1.25),WOOD,{y:.05+r*.92}));for(const X of[-5.28,-1.75,1.75,5.28])g.add(mesh(B(.07,4.7,1.25),WD2,{x:X,y:2.36}));g.add(mesh(B(10.6,4.7,.05),M('#efe4d8'),{y:2.36,z:-.66}));
  const t=PRN.map(n=>M('#fff',{map:pic(n),roughness:.4})),I=t.map((f,j)=>{const s=M(COL[j]),m=new THREE.InstancedMesh(B(BW[j],BH[j],.3),[s,s,s,s,f,s],N/4);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m});g.userData.I=I};
 const JER=tex(512,512,(x,w,h)=>{x.fillStyle='#f7f3e8';x.fillRect(0,0,w,h);x.fillStyle='#8d8f9c';for(let i=0;i<32;i++)x.fillRect(i*16,0,2,h);x.fillStyle='#1f3f9a';for(const u of[.25,.75]){x.fillRect(w*u-3,0,6,h);x.font='800 50px K';x.textAlign='center';x.fillText('เกลือ',w*u,250);x.font='800 24px K';x.fillText('TCG',w*u,284)}});
-const staff=h=>{const g=man('#1d46b0',h);g.children[0].material=M('#fff',{map:JER,roughness:.7});g.add(mesh(C(.15,.17,.62),M('#2a2c36'),{y:.3}));return g};
-const man=(c,h)=>{const g=new THREE.Group();g.add(mesh(new THREE.CapsuleGeometry(.2,.42,6,16),M(c),{y:.78}),mesh(new THREE.SphereGeometry(.17,20,16),M('#e8bb95'),{y:1.32}),mesh(new THREE.SphereGeometry(.18,20,12,0,7,0,1.5),M(h),{y:1.35}));for(const s of[-1,1])g.add(mesh(new THREE.CapsuleGeometry(.055,.3,4,8),M(c),{x:s*.2,y:.86,z:.2,rx:-1.1}));return g};
+export const staff=h=>{const g=man('#1d46b0',h);g.children[0].material=M('#fff',{map:JER,roughness:.7});g.add(mesh(C(.15,.17,.62),M('#2a2c36'),{y:.3}));return g};
+export const man=(c,h)=>{const g=new THREE.Group();g.add(mesh(new THREE.CapsuleGeometry(.2,.42,6,16),M(c),{y:.78}),mesh(new THREE.SphereGeometry(.17,20,16),M('#e8bb95'),{y:1.32}),mesh(new THREE.SphereGeometry(.18,20,12,0,7,0,1.5),M(h),{y:1.35}));for(const s of[-1,1])g.add(mesh(new THREE.CapsuleGeometry(.055,.3,4,8),M(c),{x:s*.2,y:.86,z:.2,rx:-1.1}));return g};
 // the real shop: front from the cover of episode 1; room from episode 15: card cabinets and screens on the left wall, counter and box shelves back left, tiled wall with display windows back right, oak tables, white chairs, black tables
 const lines=(w,h,c,d,n)=>tex(w,h,(x)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle=d;for(let i=0;i<n;i++)x.fillRect(i*w/n,0,w/n*.22,h)});
 const glow=(c,i=1.4)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i});

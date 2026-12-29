@@ -29,19 +29,19 @@ if V:
     def src(an): # voice time of "line" or "line:phrase", moved to the nearest speech start
         l,_,p=an.partition(':');l=int(l);q=n(L[l]).find(n(p)) if p else 0;assert q>=0,(an,L[l]);t=float(np.interp(idx[(l,q)],X,Y));d=on-t;c=d[np.abs(d).argmin()];return t+c if abs(c)<(.22 if p else .45) else t
     w=wave.open(S+'asr/v16.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f4')/32768;h=SR//100
-    db=20*np.log10(np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1))+1e-7);sp=np.convolve(db>-46,np.ones(9),'same')>0
+    db=20*np.log10(np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1))+1e-7);sp=np.convolve(db>-40,np.ones(7),'same')>0
     T0=max(0,np.flatnonzero(sp)[0]/100-.06);T1=min(len(x)/SR,np.flatnonzero(sp)[-1]/100+.15);sect=[src(str(i)) for i in SECT];line=[src(str(i)) for i in range(len(L))];gaps=[];s=None
     for i in range(int(T0*100),len(sp)):
         if not sp[i] and s is None:s=i
         if sp[i] and s is not None:
-            if i-s>=26:gaps.append((s/100,i/100))
+            if i-s>=9:gaps.append((s/100,i/100))
             s=None
     edl=[];cur=T0;out=.1;M=[(T0,out)]
     for g0,g1 in gaps: # short pauses stay, long ones are cut
         near=lambda A:min(abs(g1-v) for v in A)<.25
-        keep=min(g1-g0,.55 if near(sect) else .27 if near(line) else .17);c0=g0+keep*.4;c1=g1-keep*.6
+        keep=min(g1-g0,.16 if near(sect) else .07 if near(line) else .05);c0=g0+keep*.4;c1=g1-keep*.6
         if c0-cur>.05:edl.append([cur,c0,out]);out+=c0-cur;M+=[(c0,out),(c1,out)];cur=c1
-    edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+1.3)*FPS)/FPS
+    edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+.5)*FPS)/FPS
     mx,my=zip(*M);f=lambda t:float(np.interp(t,mx,my));tm=lambda an:f(src(an));
     json.dump([[round(i,3) for i in e] for e in edl],open('edl.json','w'))
     guide=[]
@@ -53,19 +53,30 @@ for i,(an,k,o) in enumerate(SH):
     c=dict(n='W' if k[0]=='W' else k,s=s,e=e,a=an)
     if k[0]=='W':c['clip'],c['lo'],c['hi']=WC[k[1]];c['box']=int(any(v[1]=='b' for v in o.get('t',[])));c['z']=[1,1.07,1.16][i%3]
     if 'p' in o:c['p']=o['p']
+    if 'v' in o:c['v']=o['v']
     if 'i' in o:c['i']=o['i'].split()
     if 'ev' in o:c['ev']=[round(tm(v)-s,3) for v in o['ev']]
     if 'black' in o:c['black']=round(tm(o['black'])-s,3)
     t=o.get('t',[]);z=[max(s+.08,tm(v[0])-.03) for v in t]
     if k=='K':c['t']=[round(v-s,3) for v in z]
     for j,v in enumerate(t):
-        en=e if j+1==len(t) else z[j+1];assert z[j]<e,(an,v);T.append([round(z[j],3),round(en,3),'k' if k=='K' else 'l' if k[0]=='R' and v[1]=='b' else v[1],*v[2:]])
+        en=e if j+1==len(t) else z[j+1];assert z[j]<e,(an,v);T.append([round(z[j],3),round(en,3),'k' if k=='K' else 'l' if k[0] in 'RV' and v[1]=='b' else v[1],*v[2:]])
     E+=[(v[1],tm(v[0]),v[2],1.4) for v in o.get('s',[])];cuts.append(c)
     if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2 and (not push or s-push[-1]>12):push.append(s)
 # Fast cutting: no picture stays longer than about 3 s. Long drawn, 3D and real shots get inner cuts (c['cut'], seconds from the shot start) and main.js reframes at each one.
 MAX=3.2;ln=[tm(str(i)) for i in range(len(L))]
+def video(c): # real clips: the pieces one after the other, a closer view when one piece runs long, slowed a little when short
+    n=c['e']-c['s'];av=sum(b-a for _,a,b in c['v'])/24;c['sp']=round(min(1,(av-.05)/n),3);assert c['sp']>.7,(c['a'],n,av)
+    use=[(b-a)/24/c['sp'] for _,a,b in c['v']];r=n/sum(use);t=0;g=[];z=0
+    for (f,a,b),u in zip(c['v'],use):
+        u*=r;m=max(1,int(np.ceil(u/3.0)))
+        for j in range(m):g.append([round(round(t*24)/24,4),f,a+round(j*u/m*24*c['sp']),(z+j)%2]);t+=u/m
+        z+=m
+    c['seg']=g;c['cut']=[q[0] for q in g[1:]];del c['v']
 for c in cuts:
     if c['n']=='W' or c['n']=='Ftitle':continue
+    if c['n'].startswith('3Dx'):c['cut']=[];continue
+    if 'v' in c:video(c);continue
     X0=c['e']-c['s'];K=sorted({round(v,2) for v in c.get('ev',[])}|{round(v[0]-c['s'],2) for v in T}|{round(v-c['s'],2) for v in ln});p=0;c['cut']=[]
     if c['n']=='K':c['cut']=[round(v*24)/24 for v in c['t'][1:]];p=(c['cut'] or [0])[-1]
     if c['n']=='K' and c['cut'] and c['cut'][0]>MAX+.6:c['cut'].insert(0,round(c['cut'][0]*12)/24)

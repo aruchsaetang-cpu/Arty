@@ -7,6 +7,7 @@ canvas,#im,svg{position:absolute;inset:0;width:1920px;height:1080px}#im{object-f
 .tx small,.tx b{display:block;width:max-content;margin:0 auto;font-weight:700}.tx small{font-size:62px;line-height:1.3;-webkit-text-stroke-width:15px;margin-bottom:30px}.tx b{font-size:132px;line-height:1.38}.tx i{font-style:normal;color:#ffe033}
 #scr{position:absolute;inset:auto 0 0;height:420px;background:linear-gradient(#0000,#0008)}
 .l{bottom:44px}.d{top:24px}.d b{font-size:108px}
+.tx u{position:absolute;left:0;bottom:-2px;height:16px;border-radius:9px;background:#ef2b2b;transform-origin:0 50%;transform:rotate(-1deg)}.tx i{position:relative}
 .k{left:auto;right:70px;width:1090px;top:50%;translate:0 -50%}.k.r{right:auto;left:70px}.k small{font-size:70px}.k b{font-size:158px;line-height:1.32}
 path{fill:none;stroke:#e02b2b;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
 /* line being spoken: only while the real voice is missing */
