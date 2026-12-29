@@ -105,9 +105,12 @@ for c in cuts:
         if not q:continue
         k,snd=q.split();P={'e':[c['s']+u for u in c.get('ev',[])],'t':tx,'c':[c['s']+u for u in c.get('cut',[])]}.get(k[0]);t=c['s'] if k=='s' else P[int(k[1:])] if int(k[1:])<len(P) else None
         if t is None:print('no such moment',c['a'],c['n'],q,{a:len(b) for a,b in dict(t=tx,e=c.get('ev',[]),c=c.get('cut',[])).items()});continue
-        Q.append((snd,t,-12,min(KEEP.get(snd,1.5),c['e']-t+.12)))
-    if c['n']=='Ftitle':Q.append(('impact-bass-1',c['s'],-14,1.2))
-E=sorted(Q,key=lambda q:q[1]);assert not {q[0] for q in E}&{'pop','st_boxdrop','thud','st_clink'}
+        Q.append((snd,t,-3.5,min(KEEP.get(snd,1.5),c['e']-t+.12)))
+    if c['n']=='Ftitle':Q.append(('impact-bass-1',c['s'],-7,1.2))
+E=sorted(Q,key=lambda q:q[1])
+for t,w in [(v[0],v[4]) for v in T]+[(c['s']+u,c['a']+c['n']+' sign') for c in cuts for u in c.get('ev',[])]: # every text and sign that appears must be heard
+    if min(abs(q[1]-t) for q in E)>.2:print('no sound for',round(t,2),w)
+assert not {q[0] for q in E}&{'pop','st_boxdrop','thud','st_clink'}
 if V:
   y=np.zeros(int(D*SR)+SR,'f4')
   for p,q,o in edl:v=x[int(p*SR):int(q*SR)];i=int(o*SR);y[i:i+len(v)]+=v

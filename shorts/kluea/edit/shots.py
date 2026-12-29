@@ -5,8 +5,9 @@ B=lambda a,s,b:(a,'b',s,b);L=lambda a,s,b:(a,'l',s,b);D=lambda a,s,b:(a,'d',s,b)
 SECT=[12,19,31,69,102,122,151,160,173,196,216,242,254]   # first line of each part
 pops=lambda v,db=-19:[(a,"pop",db) for a in v]
 SH=[
-("0","V",dict(v=[('r01', 15, 78)],t=[L("0","เจ้าของร้านพูดเอง","“ยังไงก็<i>รอดยาก</i>”")])),
-("1","V",dict(v=[('r01', 312, 440)],t=[B("1:ไม่ใช่","คนพูด","<i>ไม่ใช่</i>คนที่<br>เกลียดร้านนี้")])),
+# the speaker stays a secret until line 2: no name and no face before it
+("0","V",dict(v=[('r21', 1, 37)],t=[L("0","คนเต็มร้าน แต่มีคนบอกว่า","“ยังไงก็<i>รอดยาก</i>”")])),
+("1","Fwho",dict(ev=["1:ไม่ใช่"],t=[L("1:ไม่ใช่","คนพูด","<i>ไม่ใช่</i>คนที่<br>เกลียดร้านนี้")])),
 ("2","V",dict(v=[('r06', 43, 96)],t=[L("2:เจ้าของ","แต่คือ","<i>เจ้าของร้าน</i>")])),
 ("3","Rfront",dict(t=[L("3:เกลือ","ร้านนี้ชื่อ","เกลือ <i>TCG</i>")])),
 ("4","V",dict(v=[('r15', 6, 74), ('r14', 76, 137)],t=[L("4:กายหงิด","ร้านขายการ์ดของยูทูบเบอร์","<i>กายหงิด</i>")])),
@@ -56,7 +57,7 @@ SH=[
 ("72","3Dxset",dict(ev=["72","73:ราคา","74:ราคา"],s=[("72","pop",-19),("73:ราคา","swipe",-21),("74:ราคา","swipe",-19)])),
 ("75","3Dxdrop",dict(ev=['75:ราคา'],t=[])),
 ("76","3Dxten",dict(ev=["76","77:แต่","78"],s=[*pops(["76","77:แต่"]),("78","error",-19)])),
-("79","Rshelf",dict(t=[B("79:ก็ได้","จะไม่ขาย ก็ได้","<i>มองมันทุกวัน</i>")])),
+("79","V",dict(v=[('r27', 30, 74)],t=[B("79:ก็ได้","จะไม่ขาย ก็ได้","<i>มองมันทุกวัน</i>")])),
 ("80","3Dshelf",dict(p="fade",ev=["80:ราคา"],t=[D("80:ราคา","สมมติ 300 กล่อง ราคาตกกล่องละ 200","หายไป <i>60,000</i> บาท")],s=[("80:ราคา","swipe",-20),("81","thud",-11)])),
 ("82","3Dxdays",dict(ev=['82','83'],t=[])),
 ("84","3Dbox",dict(p="still",t=[D("84","ไม่มีใครขโมย ไม่มีอะไรพัง","กล่องยัง<i>อยู่ครบ</i>")])),
@@ -83,10 +84,10 @@ SH=[
 ("123","3Dshop",dict(p="tables",ev=["124","125"],t=[D("125:สาม","ตอนเปิดร้าน (ตอนนี้ 64 ที่)","<i>32</i> ที่นั่ง")],s=[("124","thud",-15),("125:สาม","pop",-17)])),
 ("126","V",dict(v=[('r21', 100, 152)],t=[B("126:แพง","โต๊ะ","ของที่<i>แพงที่สุด</i><br>ในร้าน")])),
 ("127","3Dxfour",dict(ev=["127:มีเพื่อน","128","129","130"],s=[*pops(["127:มีเพื่อน","128"]),("129","swipe",-21),("130:ร้าน","coins",-19)])),
-("131","V",dict(v=[('r21', 1, 98), ('r07', 146, 177)],t=[])),
+("131","V",dict(v=[('r21', 38, 98), ('r11', 232, 290), ('r07', 146, 177)],t=[])),
 ("133","3Dshop",dict(p="full",t=[D("133:แต่","คนเต็มร้าน","แต่<i>ลิ้นชักว่าง</i>")])),
 ("134","K",dict(i="1f6aa",t=[B("134","แล้วไล่เค้าได้มั้ย","<i>ไม่ได้</i>")])),
-("136","V",dict(v=[('r21', 156, 262)],t=[L("136","ไม่มีคนเล่น","ก็<i>ไม่มีใครอยากซื้อ</i>")])),
+("136","V",dict(v=[('r21', 207, 260)],t=[L("136","ไม่มีคนเล่น","ก็<i>ไม่มีใครอยากซื้อ</i>")])),
 ("137","Rfan",dict(t=[L("137:มันก็","การ์ดที่ไม่มีเพื่อนเล่น","ก็แค่<i>กระดาษ</i>")])),
 ("138","V",dict(v=[('r17', 62, 175)],t=[L("138:จัดแข่ง","ทางออก?","<i>จัดแข่ง</i> เก็บค่าสมัคร")])),
 ("139","V",dict(v=[('r03', 5, 130)],t=[L("139:จัดอยู่","แล้วร้านนี้","ก็<i>จัดอยู่แล้ว</i>"),L("140:สามสิบ","วันนึง คนแข่ง","<i>32 คน</i>")])),
@@ -100,7 +101,7 @@ SH=[
 ("158","K",dict(i="1f937",t=[B("159:แล้ว","รู้ว่าขาดทุน","แล้ว<i>เปิดทำไม?</i>")])),
 ("160","Rself",dict(t=[L("160:คลิป","เจ้าของตอบไว้ตั้งแต่","<i>คลิปแรก</i>แล้ว")],s=[("160","shutter",-17)])),
 ("162","Rnear",dict(t=[L("162","เจ้าของอยากมีร้านเล่นการ์ด","<i>ใกล้บ้าน</i>")])),
-("163","Rpals",dict(t=[B("163:จ่าย","ถือซะว่า","จ่ายเดือนละ<i>แสน</i>"),B("164:ได้นั่ง","เพื่อให้ตัวเอง","ได้เล่นการ์ด<br>กับ<i>เพื่อน</i>")])),
+("163","V",dict(v=[('r27', 75, 174)],t=[B("163:จ่าย","ถือซะว่า","จ่ายเดือนละ<i>แสน</i>"),B("164:ได้นั่ง","เพื่อให้ตัวเอง","ได้เล่นการ์ด<br>กับ<i>เพื่อน</i>")])),
 ("165","3Dxinvest",dict(ev=["165","166","167","168"],s=[("165:ออกเงิน","coins",-20),("166","error",-20),*pops(["167","168"])])),
 ("169","K",dict(i="1f511",t=[B("170:รายได้","เงื่อนไขข้อเดียว","<i>รายได้หลัก</i><br>ยังไม่ลด")])),
 ("171","3Dxnine",dict(ev=["171","172:เก้า"],s=[("171:ช่อง","pop",-18),("172:เก้า","kaching",-15)])),
@@ -117,14 +118,14 @@ SH=[
 ("192","K",dict(i="1f37f",t=[B("193:คุณ","คุณก็เพิ่งดูเรื่องนี้มา","ตั้ง<i>หลายนาที</i>")])),
 ("194","3Dshop",dict(p="studio",ev=["195"],t=[D("195:โรงถ่าย","ในมุมของเรา มันคือ","<i>โรงถ่าย</i> ที่มีการ์ดขาย")],s=[("195","thud",-13)])),
 ("196","K",dict(i="270b",t=[B("196:ไม่ได้","เดี๋ยวก่อน","ก็ไม่ได้<br>แปลว่า<i>รอด</i>")])),
-("197","Rfresh",dict(t=[L("197","คลิปเปิดร้าน","สนุก<i>ตอนแรก</i>"),L("198","แล้วตอนที่ 50","<i>ยังสนุกมั้ย?</i>")])),
+("197","V",dict(v=[('r12', 92, 130),('r26', 1, 39)],t=[L("197","คลิปเปิดร้าน","สนุก<i>ตอนแรก</i>"),L("198","แล้วตอนที่ 50","<i>ยังสนุกมั้ย?</i>")])),
 ("199","3Dxeight",dict(ev=["199","200","201"],s=[("200","swipe",-19),("201","pop",-19)])),
 ("202","V",dict(v=[('r06', 98, 170), ('r06', 5, 43)],t=[B("203:จากคน","งานหนักไม่ได้หายไป","ย้ายจาก<i>คนขาย</i><br>ไปหา<i>คนถ่าย</i>")])),
 ("204","3Dxstop",dict(ev=["204","205"],s=[("204","pop",-19),("205","thud",-13)])),
 ("206","Rep5",dict(t=[L("207","ชื่อคลิปตอนที่ 5","<i>กำแพงที่ยากจะก้าวข้าม</i>")])),
 ("208","K",dict(i="1f9f1",t=[B("208:คือ","กำแพงจริง ๆ","คือ<i>ตรงนี้</i>")])),
 ("209","V",dict(v=[('r12', 22, 150)],t=[L("209:มาครั้ง","มาเพราะอยากเจอเจ้าของ","มา<i>ครั้งเดียว</i>")])),
-("210","V",dict(v=[('r24', 1, 86)],t=[L("210:เค้ามา","มาเพราะมีเพื่อนเล่น","มา<i>ทุกอาทิตย์</i>")])),
+("210","V",dict(v=[('r27', 175, 250)],t=[L("210:เค้ามา","มาเพราะมีเพื่อนเล่น","มา<i>ทุกอาทิตย์</i>")])),
 ("211","3Dxfans",dict(ev=["211","212","213","213:แต่คน"],t=[])),
 ("214","3Dshop",dict(p="night",ev=["215"],t=[D("215:วันที่","ร้านจะรอดมั้ย อยู่ที่","วันที่<i>กล้องปิด</i>"),D("215:แล้วโต๊ะ","","แล้วโต๊ะ<i>ยังมีคนนั่ง</i>")],s=[("215:วันที่","click",-12)])),
 ("216","K",dict(i="pk",t=[B("216","ถ้าเป็นเรา","จะทำอะไร<br>กับ<i>กล่องนี้</i>")])),
@@ -156,67 +157,69 @@ SH=[
 # Sounds, placed by hand: shot | when sound, when sound ...   when: s = shot starts, e0 e1 = its 3D signs, t0 t1 = its texts, c0 c1 = its inner cuts.
 # Taken from the reference clips: about one change in three has a sound, near 20 a minute, each acts out the line, none is above the voice. A shot that is not here stays silent on purpose.
 STORY="""
-0|s sob
-1|t0 gasp
-2|t0 sting
+0|s st_murmur, t0 whoosh-short
+1|t0 gasp, e0 whoosh-short
+2|s shutter_user, t0 sting
 3|t0 ding_user
+4|t0 shutter_user
 5|s st_bell
 5:ของเต็ม|s st_twinkle
 5:คนรู้จัก|s shutter
 6|t0 slidedown
 7|t0 st_scratch
-8|s choir
+8|s choir, t0 sparkle
 9|t0 poof
 10|e0 whoosh-short, e1 kaching
-12|t0 correct_user
-15|e0 typing_user, e1 stamp
+12|t0 correct_user, t1 stamp
+15|e1 stamp, e0 click_user
 17|e0 stamp, e1 stamp
 19|s fanfare
-20|s st_select
-21|t0 kaching
+20|s st_select, t0 st_levelup
+21|t0 kaching, t1 kaching
 22|t0 st_levelup
 23|t0 st_boxopen
 24|e0 st_coins3
+26|t0 whoosh-short
 27|s bitjump
-28|s cricket
+28|s cricket, t0 st_lock
 29|s bitfall, t0 rewind
 30|t0 st_buzz
 31|s st_bell
-32|e1 marker, e2 st_coins3
+32|e1 marker, e2 st_coins3, e0 swipe
 35|s blink, t0 deflate
-37|e0 page, e2 impact-bass-1
-40|e0 crumple, e2 st_calc
+37|e0 page, e2 impact-bass-1, e1 click_user
+40|e0 crumple, e2 st_calc, e1 click_user
 42|e0 st_calc, e1 st_count
-44|t0 boing
+44|t0 boing, t1 st_calc
 46|s st_cheer, t0 kaching, t1 run
-48|e1 st_coins3, e2 slidedown
+48|e1 st_coins3, e2 slidedown, e0 whoosh-short, e3 slidedown
 50|s st_applause, t0 st_scratch
-52|e0 st_calc, e1 deflate, e3 st_trombone
+52|e0 st_calc, e1 deflate, e3 st_trombone, e2 bitfall
 56|c0 blink
 58|t0 st_count
-59|s cricket, e0 st_slide
-62|t0 st_lock
+59|s cricket, e0 st_slide, t0 st_count, t1 coins
+62|t0 st_lock, t1 snore
 64|s boing
-65|e1 click-soft, e2 notification
-67|s st_water
-68|e1 st_boxopen
+65|e1 click-soft, e2 notification, e0 st_select
+67|s st_water, t0 swipe
+68|e1 st_boxopen, e0 swipe
 69|s snore
 70|e0 cow, e1 sneaky
-72|e0 st_twinkle, e2 slideup
+72|e0 st_twinkle, e2 slideup, e1 st_wrapper
 75|s slidedown, e0 gasp
-76|e1 page, e2 deflate
-79|s st_tick
+76|e1 page, e2 deflate, e0 click_user
+79|s st_tick, t0 blink
 80|e0 aww
-82|e0 st_calc, e1 st_tick
+82|e0 st_calc, e1 st_calc
 84|s st_lock
 86|t0 st_cheer, t1 aww
 87|s slideup, t0 st_scratch
-90|e0 typing_user, e1 st_trombone
+90|e1 st_trombone, e0 typing_user
 91|s st_tick, e0 st_count
 93|e0 kaching, e1 boing
-95|e0 run, e2 st_cheer, e3 st_groan
+95|e0 run, e2 st_cheer, e3 st_groan, e1 alarm
 98|e0 aww, e1 run
-100|t0 st_buzz
+100|t0 st_buzz, t1 st_scratch
 102|s st_wrapper
 103|t0 blink
 105|s st_wrapper
@@ -224,58 +227,58 @@ STORY="""
 107|s st_wrapper, t0 st_drum
 108|s gasp, t0 laugh
 110|t0 clap1
-112|c0 st_drum, t0 st_trombone
-114|e1 st_wrapper, e2 slidedown
+112|c0 st_drum, t0 st_trombone, t1 st_groan
+114|e1 st_wrapper, e2 slidedown, e0 st_boxopen
 117|s st_twinkle, t0 boing
-120|s st_cheer, c0 kaching
+120|s st_cheer, c0 kaching, t1 st_coins3
 122|s st_shuffle
-123|e0 st_shuffle, e1 ding_user
-126|t0 choir
-127|e0 st_bell, e1 st_water, e2 bitcoin, e3 st_tick
+123|e0 st_shuffle, e1 ding_user, t0 st_count
+126|t0 kaching
+127|e0 st_bell, e2 bitcoin, e1 st_water, e3 st_tick
 131|s st_aircon
-133|t0 cricket
+133|t0 deflate
 134|t0 st_buzz
 136|t0 aww
 137|t0 crumple
 138|t0 st_applause
-139|s correct_user, t1 st_cheer
+139|s correct_user, t1 st_cheer, t0 st_bell
 141|e0 kaching, e1 st_count, e2 slidedown
 144|t0 clap1
 145|e0 st_coins3, e1 impact-bass-1
 147|t0 st_bell
-149|e0 poof
+149|e0 poof, t0 poof
 151|e0 stamp, e1 stamp, e2 stamp, e3 st_buzz
 156|s st_heart, t0 sting
 158|t0 st_scratch
-160|s rewind
+160|s rewind, t0 rewind
 162|t0 st_bell
-163|s st_coins3, t0 st_shuffle
-165|e0 marker, e3 st_applause
+163|s st_coins3, t0 st_shuffle, t1 st_shuffle
+165|e0 marker, e3 st_applause, e1 capfall, e2 whoosh-short
 169|t0 marker
 171|e0 st_rec, e1 kaching
-173|t1 st_rec
+173|t1 st_rec, t0 sting, e0 st_boxopen
 176|t0 punch
 178|s st_wrapper, t1 st_rec
 180|t0 st_applause
-181|e1 kaching, e2 st_count
+181|e1 kaching, e2 st_count, e0 mouse_user
 185|t0 boing
-187|e0 st_bell, e2 st_rec
-189|s st_murmur
-190|s cricket
+187|e0 st_bell, e2 st_rec, e1 click_user
+189|s st_murmur, t0 shutter_user
+190|s cricket, t0 shutter_user
 191|t0 laugh
 192|t0 crumple
-194|e0 st_rec
+194|e0 st_rec, t0 shutter_user
 196|t0 st_scratch
-197|s st_cheer, t1 snore
+197|s st_cheer, t1 whoosh-short
 199|e0 st_calc, e1 bitcoin, e2 sting
 202|t0 run
-204|e1 st_recstop
+204|e1 st_recstop, e0 st_recstop
 206|t0 impact-bass-1
 208|t0 punch
-209|s shutter
-210|s st_shuffle
-211|e0 shutter, e1 run, e3 st_shuffle
-214|s st_rec, t0 st_lightoff
+209|s shutter, t0 shutter_user
+210|s st_shuffle, t0 whoosh-short
+211|e0 shutter, e1 run, e3 st_shuffle, e2 whoosh-short
+214|s st_rec, t0 st_lightoff, t1 whoosh-short, e0 st_gate
 216|t0 st_drum
 217|t0 ding_user
 218|s st_twinkle, c0 st_shuffle
@@ -284,28 +287,28 @@ STORY="""
 225|t0 blink, c1 notification
 227|t0 ding_user
 228|e0 marker, e1 marker, e2 marker, e3 st_buzz
-231|e0 page, e1 kaching
+231|e0 page, e1 kaching, e2 correct_user
 234|t0 st_bell
-236|e1 st_coins3, e2 bitcoin
+236|e1 st_coins3, e2 bitcoin, e0 coins
 238|t0 st_cheer
 240|t0 st_calc
 242|t0 blink
 243|t0 sneaky
-244|e1 st_coins3
-246|s st_cafe
+244|e1 st_coins3, e0 whoosh_user, e2 st_coins3
+246|s st_cafe, t0 stamp, t1 st_gate
 248|t0 st_trombone
-249|s st_murmur, t0 cricket
-251|e0 st_gate, e1 marker
+249|s st_murmur, t0 whoosh-short
+251|e0 st_gate, e1 marker, e2 click_user
 253|t0 st_lock
 254|s poof
 255|e0 st_levelup, e1 sting, e2 st_rec
 258|t0 st_drum, t1 st_bell
-260|t0 ding_user
+260|t0 ding_user, t1 whoosh-short
 """
 # Drawn effects on the punch line, same moments as above (seen in the reference clips, drawn our own way).
-# gloom = colour drains and manga lines drip down, burst = focus lines, shake = the picture jolts, punch = quick step closer and back.
+# reveal = the black figure of the shot before turns into the real person. gloom = colour drains and manga lines drip down, burst = focus lines, shake = the picture jolts, punch = quick step closer and back.
 FX="""
-2|t0 shake
+2|s reveal
 6|t0 gloom
 8|s burst
 30|t0 shake

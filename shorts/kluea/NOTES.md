@@ -50,8 +50,11 @@ Pokémon cards are now the 30th set (M6a, each has the 30 mark) from www.pokemon
 Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 2, 3, 7 to 15. All owner numbers in the script match. Episode 6 (GYYsTZEcLW4, 20:41): 23 Oct sold 89,759, other days average about 40,000, not 30,000; at the assumed 15% that is about break-even, so the clip shows it on screen. 28:57: "โอกาสรอดของร้านเกลือ TCG ต่ำมาก". 07:47: a 32-person tournament took 16,000 but gave away more than it earned. "ยังไงก็รอดยาก" (ep. 1, 5:39) is about shops for playing cards in general; right after it he says viewers need not worry that he will go bust.
 
 ## Sound and effect rules (owner feedback on v7, measured on the 23 reference recordings)
-- Loudness: the loudest effects stay about 6 dB or more UNDER the voice (v7 was up to 8 dB over it: painful). `mix.py` levels every sound by ear-weighted loudness and softens the highs.
-- About one change in three has a sound, near 20 a minute. No automatic filler. A sound must act out the line.
+- Loudness: v7 (loudest effects 8 dB over the voice) hurt, v8 (6 dB under) was too quiet; now `-3.5` in `build.py`, in between. `mix.py` levels every sound by ear-weighted loudness and softens the highs.
+- EVERY text and 3D sign that appears has a sound (`build.py` prints the ones without). Plain texts: click, swoosh or camera shutter, repeating them is fine. Story moments: a sound that acts out the line.
 - A sound starts on the cut, text or sign it belongs to and stops with the shot.
 - Texts stay about 1.9 s where the shot allows it (`early` in `build.py`).
 - Drawn effects on punch lines only: `FX` in `shots.py` (gloom lines, focus lines, shake, step closer).
+- The person in the opening quote stays secret until "เจ้าของร้าน": black figure (`who` in `flat.js`, cut out of the next shot) and then the `reveal` effect.
+- Picture quality: real footage and pictures are cleaned and sharpened before drawing (soft clips more, clear ones less). Prefer video over YouTube covers: the covers are the softest pictures. AI upscalers were tested on the footage and changed nothing.
+- Send the film part by part for checking (six parts, split at the chapter titles), then the whole.
