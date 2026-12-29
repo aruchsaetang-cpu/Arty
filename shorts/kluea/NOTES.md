@@ -40,3 +40,11 @@ Pokémon cards are now the 30th set (M6a, each has the 30 mark) from www.pokemon
 - Sounds: `STORY` in `shots.py` acts out the line (door bell, box drop, card shuffle, till, groan, trombone...). About 30 a minute. No pop sound.
 - One real picture per shot, never twice. Only related footage; stock video only for the noodle line and the cafe line.
 - `real_footage_wanted.txt` lists the moments to record from the owner's episodes.
+
+## Style v7 (asked for: show, never a quiet gap, 3D to explain)
+- `build.py`: pauses in the voice cut to 0.05-0.2 s. `V` shots play the owner's screen recordings (`v` = recording, first, last frame; kept outside git), no frame used twice.
+- `d3x.js`: every explanation is a 3D scene (`3Dx...`): props with an entrance time, camera stops pulled back until every sign is in the picture.
+- `SRC` in `main.js`: every number says whether it is assumed or which episode it is from. The voice promises this tag, so a new scene with numbers needs an entry.
+
+## Fact check (29 Dec 2569)
+Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 2, 3, 7 to 15. All owner numbers in the script match. Episode 6 (GYYsTZEcLW4, 20:41): 23 Oct sold 89,759, other days average about 40,000, not 30,000; at the assumed 15% that is about break-even, so the clip shows it on screen. 28:57: "โอกาสรอดของร้านเกลือ TCG ต่ำมาก". 07:47: a 32-person tournament took 16,000 but gave away more than it earned. "ยังไงก็รอดยาก" (ep. 1, 5:39) is about shops for playing cards in general; right after it he says viewers need not worry that he will go bust.

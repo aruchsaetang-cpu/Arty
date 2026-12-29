@@ -54,6 +54,7 @@ for i,(an,k,o) in enumerate(SH):
     if k[0]=='W':c['clip'],c['lo'],c['hi']=WC[k[1]];c['box']=int(any(v[1]=='b' for v in o.get('t',[])));c['z']=[1,1.07,1.16][i%3]
     if 'p' in o:c['p']=o['p']
     if 'v' in o:c['v']=o['v']
+    if 'asm' in o:c['asm']=1
     if 'i' in o:c['i']=o['i'].split()
     if 'ev' in o:c['ev']=[round(tm(v)-s,3) for v in o['ev']]
     if 'black' in o:c['black']=round(tm(o['black'])-s,3)
