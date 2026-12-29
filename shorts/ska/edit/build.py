@@ -41,7 +41,7 @@ for i,(an,k,o) in enumerate(SH):
     if k[0]=='W':c['clip'],c['lo'],c['hi']=WC[k[1]];c['box']=int(any(v[1]=='b' for v in o.get('t',[])));c['z']=[1,1.07,1.16][i%3]
     if 'p' in o:c['p']=o['p']
     if 'ev' in o:c['ev']=[round(tm(v)-s,3) for v in o['ev']]
-    if 'ring' in o:c['ring']=.6
+    if 'ring' in o:c['ring']=o['ring'] if type(o['ring']) is float else .6
     if 'black' in o:c['black']=round(tm(o['black'])-s,3)
     t=o.get('t',[]);z=[max(s+.08,tm(v[0])-.03) for v in t]
     for j,v in enumerate(t):
@@ -49,7 +49,7 @@ for i,(an,k,o) in enumerate(SH):
         if v[1]=='b' and z[j]>s+.35:E.append(('pop',z[j],-21,1))
     E+=[(v[1],tm(v[0]),v[2],1.4) for v in o.get('s',[])];cuts.append(c)
     if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2:push.append(s)
-T[0][0]=-.3;E=[('thud',.1,*v[2:]) if v[0]=='thud' and v[1]<1.5 else v for v in E] # the price is on screen from the first frame, with the first word
+T[0][:2]=-.3,cuts[3]['s'];E=[('thud',.1,*v[2:]) if v[0]=='thud' and v[1]<1.5 else v for v in E] # the price is on screen from the first frame, with the first word
 for i,c in enumerate(cuts[1:],1):
     if c['s'] in push:E.append(('whoosh-short',c['s']-.05,-24,.6))
     elif c['s']-cuts[i-1]['s']>1:E.append(('click_user',c['s'],-20,.3))

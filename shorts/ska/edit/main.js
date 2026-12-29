@@ -3,7 +3,7 @@ import{fonts}from'../../loveza/hook/fonts.js';import{flat,drawOver,OV}from'./fla
 const $=i=>document.getElementById(i),P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),out=x=>1-(1-x)**4,io=x=>x*x*(3-2*x),lerp=(a,b,x)=>a+(b-a)*x;
 // real pictures = YouTube covers, credited by clip title: [file, from [x,y,w], to [x,y,w], credit]
 const RV='“SKA หมูกะทะ กินจริง รีวิวจริง”',OP='“เปิดร้าน Ska หมูกะทะวันแรก”';
-const REAL={pork:['pork_hq',[340,170,1920],[420,215,1800],'Pexels'],plate:['plate_hq',[40,30,1500],[110,70,1390],RV],grill:['rev1',[780,350,500],[800,368,440],RV],bie:['rev1',[215,138,640],[250,142,580],RV],sign:['rev1',[0,0,640],[0,0,600],RV],
+const REAL={menu:['menu_real',[40,200,1590],[470,320,1190],'@Wongnai',[1385,632,235,165]],shop:['shop_real',[60,10,2600],[430,40,1900],'@Facebook “SKA หมูกะทะ”'],plate:['plate_hq',[40,30,1500],[110,70,1390],RV],grill:['rev1',[780,350,500],[800,368,440],RV],bie:['rev1',[215,138,640],[250,142,580],RV],sign:['rev1',[0,0,640],[0,0,600],RV],
  signbie:['open',[440,0,640],[465,0,590],OP],opening:['open',[90,0,1000],[120,0,940],OP],bie2:['open',[290,100,620],[325,105,560],OP],surp:['surp',[0,0,1280],[0,0,1190],'“เซอร์ไพรส์ทีมงานครั้งใหญ่ เปิดร้านสกาหมูกะทะ”'],
  logo:['kom',[320,40,490],[340,45,450],'คมชัดลึกออนไลน์'],kom:['kom',[0,0,1280],[20,8,1235],'คมชัดลึกออนไลน์'],drama:['drama',[0,0,640],[15,5,600],'DRAMA NEWs'],talk:['talk',[130,60,680],[160,70,620],'“กิน ska หมูกะทะ กระแสดราม่าหนัก”'],
  noodle:['noodle',[640,70,640],[700,90,580],'“Ska ก๋วยเตี๋ยวไก่มะระบุฟเฟ่ต์”'],br2:['br2',[380,0,900],[420,0,820],'“เปิดร้าน SKA หมูกะทะ สาขา2 วันแรก”'],teenoi:['teenoi',[0,0,640],[20,8,600],'กุ๊กขี้เมา'],china:['china',[540,125,580],[560,130,540],'“เที่ยวบินแรกจากจีน”']};
@@ -16,12 +16,12 @@ const pp=(f,n)=>{const m=Math.floor(f)%(2*n-2);return m<n?m:2*n-2-m},pad=(n,d)=>
 const at=t=>cuts.find(c=>t>=c.s-1e-4&&t<c.e-1e-4)||cuts.at(-1);
 const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n.startsWith('3D')&&n.slice(2),fl=n[0]==='F'&&n.slice(1),re=n[0]==='R'&&n.slice(1),v=n[0]==='V'&&n.slice(1),w=n==='W',ov=OV.includes(d3);let ring=0;
  $('gl').style.display=d3?'':'none';$('re').style.display=re?'':'none';$('fl').style.display=fl||ov?'':'none';const im=$('im');im.style.display=w||v?'':'none';
- $('cr').textContent=re==='pork'?'ภาพประกอบ: Pexels':re?'ภาพ: YouTube '+REAL[re][3]:v?'ภาพประกอบ: Pexels':'';
+ $('cr').textContent=re?'ภาพ: '+(REAL[re][3][0]==='@'?REAL[re][3].slice(1):'YouTube '+REAL[re][3]):v?'ภาพประกอบ: Pexels':'';
  if(fl)flat($('fl').getContext('2d'),fl,k,c.ev||[],IM,c.p);
  if(w||v){const u=v?`/wolf/ska/v_${v}/${pad(1+pp(k*24+.01,VN[v]),4)}.jpg`:c.d?`/wolf/LS/${c.d}/${pad(1+Math.floor(k*24+.01),4)}.jpg`:`/wolf/${c.clip}/${pad(1+Math.round(c.lo*24)+pp(k*24+.01,Math.round((c.hi-c.lo)*24)),3)}.jpg`;if(im.getAttribute('src')!==u){im.src=u;await im.decode()}
   im.style.filter=c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';im.style.transform=v?`scale(${1.02+p*.05})`:'none'}
  if(re){const[f,a,b]=REAL[re],e=io(p),W0=IM[f].naturalWidth,H0=IM[f].naturalHeight,ww=lerp(a[2],b[2],e),x=lerp(a[0],b[0],e)+Math.sin(t*1.9)*.6,y=lerp(a[1],b[1],e)+Math.sin(t*2.6+1)*.5,s=1920/ww,i=$('ri');if(i.getAttribute('src')!==IM[f].getAttribute('src')){i.setAttribute('src',IM[f].getAttribute('src'));await i.decode()}
-  i.style.width=W0+'px';const mx=Math.max(0,Math.min(W0-ww,x)),my=Math.max(0,Math.min(H0-ww*9/16,y));i.style.transform=`scale(${s}) translate(${-mx}px,${-my}px)`;if(c.ring!==undefined&&re==='kom'){oval((640-mx)*s,(562-my)*s,400*s,58*s);ring=P(k,c.ring,.5)}}
+  i.style.width=W0+'px';const mx=Math.max(0,Math.min(W0-ww,x)),my=Math.max(0,Math.min(H0-ww*9/16,y));i.style.transform=`scale(${s}) translate(${-mx}px,${-my}px)`;if(c.ring!==undefined&&REAL[re][4]){const[a,b,q,h]=REAL[re][4];oval((a-mx)*s,(b-my)*s,q*s,h*s);ring=P(k,c.ring,.35)}else if(c.ring!==undefined&&re==='kom'){oval((640-mx)*s,(562-my)*s,400*s,58*s);ring=P(k,c.ring,.5)}}
  if(d3){scene3(d3,k,c.ev,c.p);if(ov)drawOver($('fl').getContext('2d'),d3,k,c.ev||[],IM,c.p)}
  draw('ci',ring);$('blk').style.opacity=c.black!==undefined?.86*io(P(k,c.black,.35)):0;
  const N=T.filter(x=>t>=x[0]&&t<x[1]);$('scr').style.opacity=Math.max(0,...N.filter(x=>'lq'.includes(x[2])).map(x=>P(t,x[0],.3)));const box=document.createElement('div');box.className='bx';$('txt').replaceChildren(box);
