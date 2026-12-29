@@ -1,7 +1,17 @@
 // 2D cut-out scenes for the card shop clip; drawing helpers come from the SKA edit.
-import{P,io,out,lerp,INK,rr,el,at,coin,note,bg}from'../../loveza/hook/flat.js';
+import{P,io,out,lerp,INK,rr,el,at,coin,note}from'../../loveza/hook/flat.js';
 import{use,on,pop,T,card,ln,tag,ok,no,ttl as title,note2,arrow,man,dot,shop,flat as ska,RED,GRN,GRY,PAP,N,YEL,PEO}from'../../ska/edit/flat.js';
 import{TC}from'./tcg.js';
+// lively backgrounds: every drawn shot gets its own light colour with soft rays, a sticker card gets a strong one
+const LIT=[['#ffe9a3','#ffe08a','#f3c95c'],['#cdeaff','#bbe1fb','#93c6ea'],['#d3f3d2','#c1eabf','#9bd19a'],['#ffd9d2','#ffcbc2','#f0a79b'],['#e8dcff','#dccdfb','#bda8e6']],HOT=[['#2f6fe0','#2861cb'],['#e8372c','#d42b21'],['#ffc21f','#f7b000'],['#17a35b','#12914f'],['#7d46d6','#6d38c4'],['#ff7a1a','#f16a08']];let TI=0;
+const rays=(a,b,X,Y,r=0,n=14)=>{x.fillStyle=a;x.fillRect(0,0,1920,1080);x.fillStyle=b;for(let i=0;i<n;i++){const q=r+i*2*Math.PI/n;x.beginPath();x.moveTo(X,Y);x.lineTo(X+2300*Math.cos(q),Y+2300*Math.sin(q));x.lineTo(X+2300*Math.cos(q+Math.PI/n),Y+2300*Math.sin(q+Math.PI/n));x.fill()}};
+const bg=(floor=870)=>{const[a,b,c]=LIT[TI%5];rays(a,b,960,floor<1000?floor:560);if(floor<1070){x.fillStyle=c;x.fillRect(0,floor,1920,1080-floor)}};
+export const tint=i=>{TI=i};
+const OUT={};// a picture with a thick white paper edge, like a cut-out sticker
+const cut=(im,id,W)=>OUT[id]??=(()=>{const e=20,h=W*im.height/im.width,c=new OffscreenCanvas(W+2*e+20,h+2*e+20),g=c.getContext('2d'),m=new OffscreenCanvas(c.width,c.height),n=m.getContext('2d');g.imageSmoothingQuality=n.imageSmoothingQuality='high';for(let i=0;i<40;i++)n.drawImage(im,e+10+e*Math.cos(i*Math.PI/20),e+10+e*Math.sin(i*Math.PI/20),W,h);n.globalCompositeOperation='source-in';n.fillStyle='#fff';n.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0);g.drawImage(im,e+10,e+10,W,h);return c})();
+export const sticker=(c,k,s,I,n)=>{c.setTransform(1,0,0,1,0,0);x=c;const U=s.cut||[],v=U.filter(u=>k>=u-1e-4).length,t0=v?U[v-1]:0,j=Math.max(0,s.t.filter(u=>k>=u-1e-3).length-1),id=s.i[Math.min(j,s.i.length-1)],im=id==='pk'?TC.pk:I['s'+id],L=n%2?1:-1,h=k-t0,tk=s.t[0]??9,mv=k<tk?0:tk<.15?1:io(P(k,tk-.02,.16)),X=960+L*560*mv,hot=s.black!==undefined&&k>=s.black?['#1b1b1f','#26262b']:HOT[(n*5+v*2)%6];
+ rays(hot[0],hot[1],960+L*300*mv,540,Math.floor(k*8)*.02,16);const z=out(P(h,0,.18)),st=Math.floor(k*8),q=cut(im,id,470),w=(.55+.45*z+.05*Math.exp(-7*h)*Math.cos(h*30))*(v&&!s.t.slice(1).some(u=>Math.abs(u-t0)<.05)?1.18:1)*(1.5-.5*mv);
+ x.save();x.translate(X,545+(1-z)*160);x.rotate(L*.08+Math.sin(st*1.7)*.022);x.scale(w,w);x.shadowColor='#0006';x.shadowOffsetX=14;x.shadowOffsetY=18;x.drawImage(q,-q.width/2,-q.height/2);x.restore()};
 let x;const BLU='#2f6fb8',PUR='#7a4bb0';
 const pill=(s,X,Y,c=INK,z=60,f='#fff')=>{x.font=`800 ${z}px K`;const w=x.measureText(s).width+z*1.1;rr(X-w/2,Y-z*.98,w,z*1.5,z*.3,c);T(s,X,Y+z*.12,z,f,800)};
 const row=(k,e,L,tg)=>{bg(1080);if(tg)tag();L.forEach(([a,b,c,d],i)=>{const q=on(k,e[i]??99);if(q<=0)return;const Y=(L.length>3?270:330)+i*(L.length>3?200:240);x.globalAlpha=q;rr(170,Y-100,1580,180,24,d||PAP);T(a,230,Y+18,78,d?'#fff':INK,700,'left');T(b,1690,Y+30,120,d?'#fff':c||INK,800,'right');x.globalAlpha=1})};
@@ -98,5 +108,7 @@ const S={
 };
 const shopS=(n,c)=>at(0,0,0,1.05,()=>{rr(-130,-150,260,150,6,'#fff');x.strokeStyle='#cfc3b8';x.lineWidth=5;x.stroke();rr(-144,-206,288,60,8,c);T(n,0,-160,46,'#fff',800);rr(-104,-120,208,100,5,'#ffe9a8')});
 const shopS2=(n,c)=>{at(0,0,0,1.6,()=>shopS(n,c));};
+// chapter title: black with slow red rays, the words slam in
+S.title=(k,e,I,p)=>{rays('#151417','#a3151b',960,540,Math.floor(k*8)*.02,16);const[a,b]=p.split('|');[[a,400,110,'#ffe033',0],[b,690,190,'#fff',.14]].forEach(([s,Y,z,c,t])=>{const q=P(k,t,.16);if(q<=0)return;x.save();x.translate(960,Y);x.rotate(-.03);const w=1.7-.7*out(q);x.font=`700 ${z}px M`;const m=Math.min(1,1700/x.measureText(s).width);x.scale(w*m,w*m);x.globalAlpha=Math.min(1,q*3);x.textAlign='center';x.lineJoin='round';x.lineWidth=z*.2;x.strokeStyle='#141214';x.strokeText(s,0,0);x.fillStyle=c;x.fillText(s,0,0);x.restore()})};
 export const flat=(c,n,k,e,I,p)=>{if(!S[n])return ska(c,n,k,e,I,p);use(c);x=c;S[n](k,e,I,p)};
 export const drawOver=()=>{},OV=[];

@@ -2,7 +2,7 @@
 # shots.py + script + aligned voice -> edl.json, data.json (cuts, texts), sfx.json, cut voice at 16 kHz.  build.py <scratch with al0-2.txt and asr/v16.wav>
 import json,re,sys,wave,hashlib,numpy as np
 from rapidfuzz.distance import Levenshtein
-from shots import SH,SECT
+from shots import SH,SECT,STORY
 V=len(sys.argv)>1;S=sys.argv[1]+'/' if V else '';FPS=24;SR=16000;L=[l.strip() for l in open('../script_voice.txt') if l.strip()];fr=lambda t:round(t*FPS)/FPS
 n=lambda s:re.sub(r'[^\wก-๙]|ๆ','',s.lower())
 A=[];t=.15;guide=[];edl=[]
@@ -53,28 +53,39 @@ for i,(an,k,o) in enumerate(SH):
     c=dict(n='W' if k[0]=='W' else k,s=s,e=e,a=an)
     if k[0]=='W':c['clip'],c['lo'],c['hi']=WC[k[1]];c['box']=int(any(v[1]=='b' for v in o.get('t',[])));c['z']=[1,1.07,1.16][i%3]
     if 'p' in o:c['p']=o['p']
+    if 'i' in o:c['i']=o['i'].split()
     if 'ev' in o:c['ev']=[round(tm(v)-s,3) for v in o['ev']]
-    if 'ring' in o:c['ring']=.6
     if 'black' in o:c['black']=round(tm(o['black'])-s,3)
     t=o.get('t',[]);z=[max(s+.08,tm(v[0])-.03) for v in t]
+    if k=='K':c['t']=[round(v-s,3) for v in z]
     for j,v in enumerate(t):
-        en=e if v[1]=='b' or j+1==len(t) else z[j+1];assert z[j]<e,(an,v);T.append([round(z[j],3),round(en,3),*v[1:]])
-        if v[1]=='b' and z[j]>s+.35:E.append(('pop',z[j],-21,1))
+        en=e if j+1==len(t) else z[j+1];assert z[j]<e,(an,v);T.append([round(z[j],3),round(en,3),'k' if k=='K' else 'l' if k[0]=='R' and v[1]=='b' else v[1],*v[2:]])
     E+=[(v[1],tm(v[0]),v[2],1.4) for v in o.get('s',[])];cuts.append(c)
-    if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2:push.append(s)
-JOKE=['7:เปิดทำไม', '29:ก็แค่', '97', '109', '194:ร้านนี้']
-# sound plan taken from the shop owner's own videos: plain cuts and captions are silent; bass on big numbers, boing on jokes, ding on highlights, whoosh only when the picture slides
-Q=[q for q in E if q[0]!='pop'];big=0
+    if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2 and (not push or s-push[-1]>12):push.append(s)
+# Fast cutting: no picture stays longer than about 3 s. Long drawn, 3D and real shots get inner cuts (c['cut'], seconds from the shot start) and main.js reframes at each one.
+MAX=3.2;ln=[tm(str(i)) for i in range(len(L))]
+for c in cuts:
+    if c['n']=='W' or c['n']=='Ftitle':continue
+    X0=c['e']-c['s'];K=sorted({round(v,2) for v in c.get('ev',[])}|{round(v[0]-c['s'],2) for v in T}|{round(v-c['s'],2) for v in ln});p=0;c['cut']=[]
+    if c['n']=='K':c['cut']=[round(v*24)/24 for v in c['t'][1:]];p=(c['cut'] or [0])[-1]
+    if c['n']=='K' and c['cut'] and c['cut'][0]>MAX+.6:c['cut'].insert(0,round(c['cut'][0]*12)/24)
+    while X0-p>MAX+.3:
+        o=[k for k in K if p+1.5<=k<=p+MAX and X0-k>=1.1];p=o[-1] if o else p+min(2.8,(X0-p)/2);c['cut'].append(round(p*24)/24)
+# Sound plan: STORY acts out the words; then text and cuts that are still silent get a light sound. No pop sound at all.
+Q=[(f,tm(a),d,m) for a,f,d,m in STORY];free=lambda t,g:all(abs(q[1]-t)>=g for q in Q)
+for q in E:
+    if q[0]!='pop' and free(q[1],.9):Q.append(q)
+for c in cuts:
+    if c['n']=='Ftitle':Q+=[('riser',c['s']-1.4,-22,1.45),('impact-bass-1',c['s']+.02,-14,1.4)]
+j=0
+for c in cuts:
+    if c['s'] in push and free(c['s'],.7):Q.append(('whoosh-short',c['s']-.05,-18,.6))
+    elif c['n'][0] in 'RV' and free(c['s'],.7):Q.append(('shutter',c['s']+.02,-17,.6))
+    for u in c.get('cut',[]):
+        if free(c['s']+u,.7):Q.append((('swipe','mouse_user','whoosh-short')[j%3],c['s']+u-.02,-19,.6));j+=1
 for v in T:
-    if re.search(r'\d.*(บาท|กล่อง)|ล้าน',v[3]+v[4]) and not any(abs(q[1]-v[0])<2.5 for q in Q):Q.append((('impact-bass-1','ding_user')[big%2],v[0],(-17,-23)[big%2],1.2));big+=1
-free=lambda t,g:all(abs(q[1]-t)>=g for q in Q)
-for a in JOKE:Q.append(('boing',tm(a),-14,.75))
-for i,c in enumerate(cuts):
-    if c['n']=='Ftitle':Q+=[('riser',c['s']-1.4,-24,1.45),('impact-bass-1',c['s']+.02,-16,1.4)]
-for i,c in enumerate(cuts):
-    if c['s'] in push and free(c['s'],3):Q.append(('whoosh-short',c['s']-.05,-20,.6))
-    elif i and c['n'][0] in 'RV' and free(c['s'],4):Q.append((('mouse_user','shutter')[c['n'][0]=='R'],c['s']+.02,-17,.6))
-E=Q
+    if free(v[0],1.3):Q.append((('key-press','click-soft','ding_user')[j%3],v[0],(-16,-15,-23)[j%3],1.2));j+=1
+E=sorted(Q,key=lambda q:q[1]);assert not any(q[0]=='pop' for q in E)
 if V:
   y=np.zeros(int(D*SR)+SR,'f4')
   for p,q,o in edl:v=x[int(p*SR):int(q*SR)];i=int(o*SR);y[i:i+len(v)]+=v
@@ -89,4 +100,3 @@ r=0;R=[]
 for c in cuts:
     r=r+c['e']-c['s'] if c['n']=='W' else 0;R.append((round(r,1),c['a']))
 print('longest wolf run',max(R))
-if V:import os,subprocess;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../loveza/full/wide.py'),'data.json',S+'voice_cut16.wav'],check=True) # wolf footage: forward only, wide shots only
