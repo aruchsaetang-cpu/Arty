@@ -62,6 +62,18 @@ for i,(an,k,o) in enumerate(SH):
         if v[1]=='b' and z[j]>s+.35:E.append(('pop',z[j],-21,1))
     E+=[(v[1],tm(v[0]),v[2],1.4) for v in o.get('s',[])];cuts.append(c)
     if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2:push.append(s)
+# no pop sound: money captions get a soft ding, drawn parts take turns between common editing sounds, chapter titles get a riser and a bass hit
+Q=[];j=0
+for q in E:
+    if q[0]!='pop':Q.append(q);continue
+    if q[2]==-21:
+        s=next(v for v in T if abs(v[0]-q[1])<.01);
+        if re.search(r'\d.*(บาท|กล่อง)',s[3]+s[4]):Q.append(('ding_user',q[1],-24,1.2))
+    else:Q.append((('swipe','mouse_user','key-press')[j%3],q[1],-19,.6));j+=1
+E=Q
+for c in cuts:
+    if c['n']=='Ftitle':E+=[('riser',c['s']-1.4,-24,1.45),('impact-bass-1',c['s']+.02,-16,1.4)]
+    elif c['n'][0]=='R' and c['s'] and not any(q[0]=='shutter' and abs(q[1]-c['s'])<1.2 for q in E):E.append(('shutter',c['s']+.02,-19,.6))
 for i,c in enumerate(cuts[1:],1):
     if c['s'] in push:E.append(('whoosh-short',c['s']-.05,-24,.6))
     elif c['s']-cuts[i-1]['s']>1:E.append(('click_user',c['s'],-20,.3))

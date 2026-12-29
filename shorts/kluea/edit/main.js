@@ -3,11 +3,14 @@ import{fonts}from'../../loveza/hook/fonts.js';import{flat,drawOver,OV}from'./fla
 const $=i=>document.getElementById(i),P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),out=x=>1-(1-x)**4,io=x=>x*x*(3-2*x),lerp=(a,b,x)=>a+(b-a)*x;
 // real pictures: YouTube covers and Pexels photos: [file, from [x,y,w], to [x,y,w], credit]
 const Y=n=>'YouTube “ร้านเกลือ TCG ในชีวิตจริง” EP.'+n;
-const REAL={front:['front',[0,0,1280],[50,12,1180],Y(1)],sign:['front',[270,0,760],[300,0,700],Y(1)],gai:['front',[180,200,860],[210,215,810],Y(1)],gai2:['ep2',[60,0,1160],[110,0,1060],Y(2)],shelf:['ep2',[0,0,1280],[40,0,1200],Y(2)],ep4:['ep4',[0,0,1280],[40,10,1200],Y(4)],ep4b:['ep4',[60,40,760],[80,50,700],Y(4)],ep5:['ep5',[0,0,1280],[50,14,1180],Y(5)],ep5b:['ep5',[380,20,900],[430,30,820],Y(5)],
- visit:['visit',[0,0,1280],[40,0,1200],'YouTube “ร้านการ์ดกายหงิด”'],play:['inside',[60,45,1790],[110,75,1700],'YouTube “กาย หงิด” ตอนที่ 15'],fan:['pkback',[0,100,1600],[60,140,1480],'Pexels (ภาพประกอบ)'],hand:['liz',[0,40,1600],[60,70,1480],'pokemon-card.com (ภาพประกอบ)']};
+// one picture per shot, never used twice
+const T15='YouTube “กาย หงิด” ตอนที่ 15';
+const REAL={front:['front',[0,0,1280],[50,12,1180],Y(1)],talk:['o15a',[170,50,1690],[190,70,1620],T15],vsign:['visit',[350,6,700],[370,12,660],'YouTube “ร้านการ์ดกายหงิด”'],gai2:['ep2',[60,0,1160],[110,0,1060],Y(2)],full:['o6',[0,0,1280],[50,8,1190],Y(6)],shelf:['shelf5',[112,20,1160],[112,40,1080],Y(5)],
+ build:['o1b',[0,0,1280],[50,20,1180],Y(1)],first:['o1c',[0,0,1280],[60,20,1180],Y(1)],day1:['t6b',[0,0,1280],[20,10,1200],'YouTube “ร้านการ์ดกายหงิด”'],price:['o4c',[112,30,1160],[120,40,1100],Y(4)],ep4:['ep4',[60,40,760],[80,50,700],Y(4)],five:['o5b',[112,20,1160],[112,40,1090],Y(5)],self:['o1a',[0,0,1280],[40,20,1200],Y(1)],cust:['o5c',[112,20,1160],[120,40,1090],Y(5)],ep5:['ep5',[0,0,1280],[50,14,1180],Y(5)],card:['o6b',[112,20,1160],[116,40,1090],Y(6)],point:['o15b',[172,50,1690],[180,80,1600],T15],
+ play:['inside',[60,45,1790],[110,75,1700],T15],fan:['pkback',[0,100,1600],[60,140,1480],'Pexels (ภาพประกอบ)'],hand:['liz',[0,40,1600],[60,70,1480],'pokemon-card.com (ภาพประกอบ)']};
 const VN={vlog:216,table:216};
 const{cuts,T,push,D,guide}=await(await fetch('data.json')).json();await fonts();window.DUR=D;
-const OW={front:1280,ep2:1280,ep4:1280,ep5:1280,visit:1280}; // width the boxes above are measured in; the files themselves may be larger
+const OW=Object.fromEntries("front ep2 ep4 ep5 visit shelf5 o1a o1b o1c t6b o4c o5b o5c o6 o6b".split(" ").map(k=>[k,1280])); // width the boxes above are measured in; the files themselves may be larger
 const IM={};for(const k of new Set([...Object.values(REAL).map(r=>r[0])])){const i=new Image();i.src=`/wolf/kluea/${k}.jpg`;await i.decode();IM[k]=i}
 const oval=(x,y,r,q)=>$('ci').setAttribute('d',`M${x-r*.6} ${y-q} C${x+r*.5} ${y-q*1.5} ${x+r*1.2} ${y-q*.4} ${x+r*.95} ${y+q*.5} C${x+r*.6} ${y+q*1.45} ${x-r*.75} ${y+q*1.35} ${x-r} ${y+q*.3} C${x-r*1.2} ${y-q*.5} ${x-r*.6} ${y-q*1.4} ${x+r*.3} ${y-q*1.2}`);
 const draw=(id,p)=>{const e=$(id);e.style.display=p>0?'':'none';e.style.strokeDasharray='1 1.02';e.style.strokeDashoffset=1-p};
