@@ -7,6 +7,7 @@ const REAL={front:['front',[0,0,1280],[50,12,1180],Y(1)],sign:['front',[270,0,76
  visit:['visit',[0,0,1280],[40,0,1200],'YouTube “ร้านการ์ดกายหงิด”'],play:['inside',[60,45,1790],[110,75,1700],'YouTube “กาย หงิด” ตอนที่ 15'],fan:['pkback',[0,100,1600],[60,140,1480],'Pexels (ภาพประกอบ)'],hand:['liz',[0,40,1600],[60,70,1480],'pokemon-card.com (ภาพประกอบ)']};
 const VN={vlog:216,table:216};
 const{cuts,T,push,D,guide}=await(await fetch('data.json')).json();await fonts();window.DUR=D;
+const OW={front:1280,ep2:1280,ep4:1280,ep5:1280,visit:1280}; // width the boxes above are measured in; the files themselves may be larger
 const IM={};for(const k of new Set([...Object.values(REAL).map(r=>r[0])])){const i=new Image();i.src=`/wolf/kluea/${k}.jpg`;await i.decode();IM[k]=i}
 const oval=(x,y,r,q)=>$('ci').setAttribute('d',`M${x-r*.6} ${y-q} C${x+r*.5} ${y-q*1.5} ${x+r*1.2} ${y-q*.4} ${x+r*.95} ${y+q*.5} C${x+r*.6} ${y+q*1.45} ${x-r*.75} ${y+q*1.35} ${x-r} ${y+q*.3} C${x-r*1.2} ${y-q*.5} ${x-r*.6} ${y-q*1.4} ${x+r*.3} ${y-q*1.2}`);
 const draw=(id,p)=>{const e=$(id);e.style.display=p>0?'':'none';e.style.strokeDasharray='1 1.02';e.style.strokeDashoffset=1-p};
@@ -18,7 +19,7 @@ const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n
  if(fl)flat($('fl').getContext('2d'),fl,k,c.ev||[],IM,c.p);
  if(w||v){const u=v?`/wolf/kluea/v_${v}/${pad(1+pp(k*24+.01,VN[v]),4)}.jpg`:c.d?`/wolf/LS/${c.d}/${pad(1+Math.floor(k*24+.01),4)}.jpg`:`/wolf/${c.clip}/${pad(1+Math.round(c.lo*24)+pp(k*24+.01,Math.round((c.hi-c.lo)*24)),3)}.jpg`;if(im.getAttribute('src')!==u){im.src=u;await im.decode()}
   im.style.filter=c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';im.style.transform=v?`scale(${1.02+p*.05})`:'none'}
- if(re){const[f,a,b]=REAL[re],e=io(p),W0=IM[f].naturalWidth,H0=IM[f].naturalHeight,ww=lerp(a[2],b[2],e),x=lerp(a[0],b[0],e)+Math.sin(t*1.9)*.6,y=lerp(a[1],b[1],e)+Math.sin(t*2.6+1)*.5,s=1920/ww,i=$('ri');if(i.getAttribute('src')!==IM[f].getAttribute('src')){i.setAttribute('src',IM[f].getAttribute('src'));await i.decode()}
+ if(re){const[f,a,b]=REAL[re],e=io(p),W0=OW[f]||IM[f].naturalWidth,H0=W0*IM[f].naturalHeight/IM[f].naturalWidth,ww=lerp(a[2],b[2],e),x=lerp(a[0],b[0],e)+Math.sin(t*1.9)*.6,y=lerp(a[1],b[1],e)+Math.sin(t*2.6+1)*.5,s=1920/ww,i=$('ri');if(i.getAttribute('src')!==IM[f].getAttribute('src')){i.setAttribute('src',IM[f].getAttribute('src'));await i.decode()}
   i.style.width=W0+'px';const mx=Math.max(0,Math.min(W0-ww,x)),my=Math.max(0,Math.min(H0-ww*9/16,y));i.style.transform=`scale(${s}) translate(${-mx}px,${-my}px)`;if(c.ring!==undefined&&false){oval((640-mx)*s,(562-my)*s,400*s,58*s);ring=P(k,c.ring,.5)}}
  if(d3){scene3(d3,k,c.ev,c.p);if(ov)drawOver($('fl').getContext('2d'),d3,k,c.ev||[],IM,c.p)}
  draw('ci',ring);$('blk').style.opacity=c.black!==undefined?.86*io(P(k,c.black,.35)):0;
