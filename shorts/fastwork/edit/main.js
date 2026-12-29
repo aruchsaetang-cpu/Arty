@@ -5,7 +5,7 @@ const $=i=>document.getElementById(i),P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d))
 const H=n=>'@ภาพ: '+n;
 const REAL={
  // 5th value = card: [width on screen, top]: the box (its height is the 4th number) sits as a framed card on a blurred copy of itself
- ad:['h_ad',[1000,0,1500],[950,0,1600],H('Thairath Money / Fastwork')],bow:['h_bow',[0,0,2560],[180,0,2200],H('ไทยรัฐออนไลน์')],bowt:['h_bowt',[0,0,2560],[100,56,2360],H('ไทยรัฐออนไลน์')],face:['h_bow',[560,0,1500],[600,0,1380],H('ไทยรัฐออนไลน์')],
+ ad:['h_ad',[0,0,2560],[110,30,2380],H('Thairath Money / Fastwork')],bow:['h_bow',[0,0,2560],[180,0,2200],H('ไทยรัฐออนไลน์')],bowt:['h_bowt',[0,0,2560],[100,56,2360],H('ไทยรัฐออนไลน์')],face:['h_bow',[560,0,1500],[600,0,1380],H('ไทยรัฐออนไลน์')],
  ann:['h_ann',[30,30,2100,2140],0,H('Extreme IT'),[950,56]],notclose:['h_notclose',[40,40,2080,1200],0,H('Sanook'),[1560,90]],co:['h_co',[40,40,2080,1156],0,H('Talk About Market'),[1560,106]],team:['h_team',[60,60,2040,1290],0,H('Fastwork Blog'),[1080,36]],table:['h_table',[60,665,2040,1200],0,H('Brand Inside'),[1120,36]],com:['h_com',[40,40,2080,2690],0,H('ประชาชาติธุรกิจ'),[760,48]],box:['h_box',[60,50,2040,1330],0,H('Fastwork'),[1050,36]],
  move:['h_move',[0,0,1600],[60,30,1480],H('Fastwork')],old:['h_old',[0,0,2414],[60,40,2280],H('Techsauce')],ck:['h_ck',[0,20,2400],[70,34,2310],H('Forbes Thailand')],ck2:['h_std2',[70,0,2232],[70,30,2060],H('THE STANDARD')],ck3:['h_ck3',[0,20,2400],[60,34,2320],H('Forbes Thailand')],ck4:['h_std1',[84,0,2232],[84,10,2232],H('THE STANDARD')],ck5:['h_ck5',[0,60,2560],[330,80,2100],H('ไทยรัฐ')],cut:['h_cut',[0,240,2400],[0,1650,2400],H('Marketing Oops!')],
  prof:['h_prof',[0,0,1650],[60,20,1520],H('Fastwork')],strong:['h_strong',[0,0,2048],[0,16,1960],H('Marketing Oops!')],show:['h_show',[60,0,1840],[170,40,1680],H('Marketing Oops!')],laptop:['h_man',[300,500,4600],[700,640,3900],H('THE STANDARD')]};
@@ -18,7 +18,7 @@ const pp=(f,n)=>{const m=Math.floor(f)%(2*n-2);return m<n?m:2*n-2-m},pad=(n,d)=>
 const at=t=>cuts.find(c=>t>=c.s-1e-4&&t<c.e-1e-4)||cuts.at(-1);
 const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n.startsWith('3D')&&n.slice(2),fl=n[0]==='F'&&n.slice(1),re=n[0]==='R'&&n.slice(1),v=n[0]==='V'&&n.slice(1),w=n==='W',ov=OV.includes(d3);let ring=0;
  $('gl').style.display=d3?'':'none';$('re').style.display=re?'':'none';$('fl').style.display=fl||ov?'':'none';const im=$('im');im.style.display=w||v?'':'none';
- $('cr').textContent=re?REAL[re][3].slice(1):v?'ภาพประกอบ: Pexels':'';
+ $('cr').className=['ck','ck3','team'].includes(re)?'lf':'';$('cr').textContent=re?REAL[re][3].slice(1):v?'ภาพประกอบ: Pexels':'';
  if(fl)flat($('fl').getContext('2d'),fl,k,c.ev||[],IM,c.p);
  if(w||v){const u=v?`/wolf/fastwork/v_${v}/${pad(1+pp(k*24+.01,VN[v]),4)}.jpg`:c.d?`/wolf/LS/${c.d}/${pad(1+Math.floor(k*24+.01),4)}.jpg`:`/wolf/${c.clip}/${pad(1+Math.round(c.lo*24)+pp(k*24+.01,Math.round((c.hi-c.lo)*24)),3)}.jpg`;if(im.getAttribute('src')!==u){im.src=u;await im.decode()}
   im.style.filter=c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';im.style.transform=v?`scale(${1.02+p*.05})`:'none'}
