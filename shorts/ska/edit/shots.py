@@ -6,7 +6,7 @@ B=lambda a,s,b:(a,'b',s,b);L=lambda a,s,b:(a,'l',s,b);D=lambda a,s,b:(a,'d',s,b)
 SECT=[15,32,65,96,143,169,185,193,223,233]   # first line of each part
 SH=[
 # hook: real pictures first, then the wolf, then the promise
-("0","Rmenu",dict(ring=.2,t=[("0","q","","569 บาท")],s=[("0","thud",-9)])),
+("0","Rmenu",dict(ring=.2,t=[("0","q","","569 บาท")],s=[("0","hit_user",-9)])),
 ("1","Rshop",{}),
 ("1:หมูกระทะ","Vpot",{}),
 ("1:ที่ชื่อ","Rplate",dict(t=[L("1:ที่ชื่อ","หมูกระทะชุดนึง ชื่อว่า","“กิน<i>เอาตาย</i>”")])),
