@@ -30,10 +30,13 @@ const lines=(w,h,c,d,n)=>tex(w,h,(x)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillS
 const glow=(c,i=1.4)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i});
 const W2=8.4,ZB=-4.8,ZF=4.9;
 const CT=['luffy','charizard','ace','mewtwo','pika1','gengar','mew','pikaex'].map(pic);
+// a graded card: clear case, red and white PSA label, real card
+const slab=n=>tex(300,500,(x,w,h)=>{x.fillStyle='#e6edf0';x.beginPath();x.roundRect(0,0,w,h,16);x.fill();x.fillStyle='#c4d0d5';x.fillRect(12,12,w-24,h-24);x.fillStyle='#d3202c';x.fillRect(24,22,w-48,84);x.fillStyle='#fff';x.fillRect(32,30,w-64,68);x.fillStyle='#d3202c';x.font='800 46px K';x.textAlign='left';x.fillText('PSA',42,82);x.fillStyle='#222';x.textAlign='right';x.fillText('10',w-44,82);x.drawImage(TC[n],27,122,246,344)});
+const PSA=['charizard','luffy','mewtwo','ace','mew','gengar'].map(slab);
 // playmat as printed for the tables, number tent
 const mat=tex(256,170,(x,w,h)=>{x.fillStyle='#fdfdfd';x.fillRect(0,0,w,h);x.fillStyle='#9a9c9f';x.fillRect(8,8,w-16,h-16);x.fillStyle='#e9eaeb';for(let i=0;i<5;i++)x.fillRect(52+i*31,22,24,34);x.fillRect(18,70,28,40);x.fillRect(210,70,28,40);x.fillRect(18,122,220,26);x.fillStyle='#fff';x.font='800 17px K';x.textAlign='center';x.fillText('CHARACTER AREA',128,95)});
 const num=n=>tex(96,96,x=>{x.fillStyle='#1c3f98';x.fillRect(0,0,96,96);x.fillStyle='#fff';x.font='800 62px K';x.textAlign='center';x.fillText(n,48,70)});
-const shopG=g=>{const U={t:[],m:[]},GR=M('#8b8987'),GD=M('#5f5d5d'),WL=M('#7b7877'),WH=M('#f4f2ee',{roughness:.45}),TOP=M('#d3a263',{roughness:.45}),LEG=M('#c99555'),BLK=M('#22201f'),CLO=M('#2b2a2c',{roughness:.9}),STR=glow('#ffffff',1.1),SM=PRN.map((n,j)=>{const c=M(COL[j]);return[c,c,c,c,M('#fff',{map:pic(n),roughness:.4}),c]}),FC=CT.map(q=>M('#fff',{map:q,roughness:.35})),MT=M('#fff',{map:mat});
+const shopG=g=>{const U={t:[],m:[]},GR=M('#8b8987'),GD=M('#5f5d5d'),WL=M('#7b7877'),WH=M('#f4f2ee',{roughness:.45}),TOP=M('#d3a263',{roughness:.45}),LEG=M('#c99555'),BLK=M('#22201f'),CLO=M('#2b2a2c',{roughness:.9}),STR=glow('#ffffff',1.1),SM=PRN.map((n,j)=>{const c=M(COL[j]);return[c,c,c,c,M('#fff',{map:pic(n),roughness:.4}),c]}),SL=PSA.map(q=>M('#fff',{map:q,roughness:.3})),FC=CT.map(q=>M('#fff',{map:q,roughness:.35})),MT=M('#fff',{map:mat});
  const tile=M('#fff',{map:tex(1024,512,(x,w,h)=>{x.fillStyle='#6f6d6d';x.fillRect(0,0,w,h);x.fillStyle='#8e8c8b';for(let r=0;r<8;r++)for(let c=0;c<20;c++)x.fillRect(c*51.2+2,r*64+2,47.2,60)})});
  g.add(mesh(B(W2*2,.1,ZF-ZB),M('#d8d5cf',{roughness:.35}),{y:-.05,z:(ZF+ZB)/2}),mesh(B(W2*2,3.7,.14),WL,{y:1.85,z:ZB-.07}),mesh(B(.14,3.7,ZF-ZB),WL,{x:-W2-.07,y:1.85,z:(ZF+ZB)/2}));
  // back left: boxes in rows behind the counter, light strips between the bays, low ceiling edge above
@@ -41,14 +44,14 @@ const shopG=g=>{const U={t:[],m:[]},GR=M('#8b8987'),GD=M('#5f5d5d'),WL=M('#7b787
   for(let r=0;r<3;r++){u.add(mesh(B(w-.2,.04,.4),GR,{y:1.0+r*.64}));const n=Math.floor((w-.4)/.36);for(let i=0;i<n;i++){const j=(Math.floor(i/3)+r+k)%4,h=j?.48:.29;u.add(mesh(B(.29,h,.22),SM[j],{x:-(w-.4)/2+.2+i*.36,y:1.02+h/2+r*.64,z:.02}))}}g.add(u)};
  unit(-6.8,2.9,0);unit(-3.85,2.9,1);unit(-.9,2.9,2);g.add(mesh(B(9.2,.72,1.1),GR,{x:-3.8,y:3.34,z:ZB+.55}));
  // back right: tiled wall with six lit display windows
- g.add(mesh(B(7.6,3.7,.3),tile,{x:4.6,y:1.85,z:ZB+.15}));const IN=glow('#c9b79a',.35);for(let i=0;i<6;i++){const X=2.75+(i%3)*1.55,Y=i<3?2.62:1.5;g.add(mesh(B(1.02,.84,.08),BLK,{x:X,y:Y,z:ZB+.32}),mesh(B(.86,.68,.05),IN,{x:X,y:Y,z:ZB+.345}),mesh(B(.24,.33,.04),[WH,WH,WH,WH,FC[(i*3+1)%8],WH],{x:X-.13,y:Y-.1,z:ZB+.4}),mesh(B(.24,.33,.04),[WH,WH,WH,WH,FC[(i*3+4)%8],WH],{x:X+.17,y:Y-.1,z:ZB+.4}))}
+ g.add(mesh(B(7.6,3.7,.3),tile,{x:4.6,y:1.85,z:ZB+.15}));const IN=glow('#c9b79a',.35);for(let i=0;i<6;i++){const X=2.75+(i%3)*1.55,Y=i<3?2.62:1.5;g.add(mesh(B(1.02,.84,.08),BLK,{x:X,y:Y,z:ZB+.32}),mesh(B(.86,.68,.05),IN,{x:X,y:Y,z:ZB+.345}),mesh(B(.36,.6,.05),[WH,WH,WH,WH,M('#fff',{map:PSA[i],roughness:.25}),WH],{x:X,y:Y-.02,z:ZB+.4}))}
  // counter: dark, light under the top, white end with the kettle logo, till, signs
  const lt=pic('logo');g.add(mesh(B(6.2,.92,.7),GD,{x:-4.0,y:.46,z:-2.75}),mesh(B(6.3,.07,.84),M('#4a4038'),{x:-4.0,y:1.0,z:-2.75}),mesh(B(6.2,.05,.03),STR,{x:-4.0,y:.92,z:-2.385}),mesh(B(6.2,.05,.03),STR,{x:-4.0,y:.05,z:-2.385}),mesh(B(1.05,1.02,.06),WH,{x:-1.5,y:.53,z:-2.36}),mesh(B(.48,.32,.05),INK,{x:-3.6,y:1.26,z:-2.8,rx:-.2}),mesh(B(.26,.36,.03),WH,{x:-2.6,y:1.22,z:-2.5,rx:-.2}),mesh(B(.26,.36,.03),WH,{x:-5.4,y:1.22,z:-2.5,rx:-.2}));
  g.add(mesh(new THREE.PlaneGeometry(.8,.9),new THREE.MeshStandardMaterial({map:lt,transparent:true,alphaTest:.3}),{x:-1.5,y:.54,z:-2.32}));
  // left wall: glass card cabinets with light strips, two screens above, hooks by the front
  const L=new THREE.Group();L.position.set(-W2,0,0);L.rotation.y=PI/2;g.add(L);const GLS=new THREE.MeshStandardMaterial({color:'#cfe0e6',transparent:true,opacity:.14,roughness:.05});
  for(let q=0;q<4;q++){const X=-2.75+q*1.62;L.add(mesh(B(1.5,2.4,.06),GD,{x:X,y:1.22,z:.03}),mesh(B(1.54,.1,.36),BLK,{x:X,y:2.42,z:.18}),mesh(B(1.54,.16,.36),BLK,{x:X,y:.08,z:.18}),mesh(B(1.46,2.3,.02),GLS,{x:X,y:1.25,z:.35}),mesh(B(.08,2.5,.36),GR,{x:X-.81,y:1.25,z:.18}),mesh(B(.07,2.3,.03),STR,{x:X-.81,y:1.25,z:.375}));
-  for(let r=0;r<5;r++){L.add(mesh(B(1.44,.03,.28),GR,{x:X,y:.3+r*.43,z:.18}));for(let i=0;i<5;i++)L.add(mesh(B(.2,.29,.03),[WH,WH,WH,WH,FC[(i*3+r*5+q)%8],WH],{x:X-.54+i*.27,y:.48+r*.43,z:.24,rx:-.08}))}}
+  for(let r=0;r<5;r++){L.add(mesh(B(1.44,.03,.28),GR,{x:X,y:.3+r*.43,z:.18}));for(let i=0;i<5;i++)L.add(mesh(B(.2,.33,.03),[WH,WH,WH,WH,SL[(i*3+r*5+q)%6],WH],{x:X-.54+i*.27,y:.49+r*.43,z:.24,rx:-.08}))}}
  L.add(mesh(B(.07,2.3,.03),STR,{x:2.92,y:1.25,z:.375}));for(const X of[-1.6,1.3])L.add(mesh(B(2.0,1.02,.06),BLK,{x:X,y:3.08,z:.05}),mesh(B(1.88,.9,.02),M('#2c3038',{roughness:.12}),{x:X,y:3.08,z:.09}));
  const tl=tile.clone();tl.map=tile.map.clone();tl.map.repeat.set(.23,1);tl.map.needsUpdate=true;L.add(mesh(B(1.75,3.7,.08),tl,{x:-3.98,y:1.85,z:.04}));for(let i=0;i<12;i++)L.add(mesh(B(.24,.34,.05),[WH,WH,WH,WH,FC[i%8],WH],{x:-4.5+(i%4)*.34,y:1.25+Math.floor(i/4)*.5,z:.14}));
  // staff in the shop's own shirt: two behind the counter, one by the cabinets
