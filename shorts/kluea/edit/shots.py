@@ -153,36 +153,184 @@ SH=[
 ("258","K",dict(i="1f52e 1f6cd",t=[B("258:จะรอด","ร้านเกลือ TCG","จะ<i>รอดมั้ย?</i>"),B("259:วัน","ใครเคยไปเล่นที่ร้าน","ซื้ออะไร<br>กลับบ้าน?")])),
 ("260","K",dict(i="1f514 1f44b",t=[B("260:กด","","กด<i>ติดตาม</i>"),B("261","","เจอกันคลิปหน้า")])),
 ]
-STORY=[
-("0","hit_user",-14,3),("2:เจ้าของ","st_drum",-20,1.6),("3:เกลือ","ding_user",-20,1.4),("4:กายหงิด","st_cheer",-23,2),("5","st_bell",-17,1.3),("5:ของเต็ม","st_twinkle",-18,.9),("6:ยังไง","impact-bass-1",-14,1.6),("7:เปิดทำไม","st_scratch",-14,.6),
-("8","st_twinkle",-17,.9),("9:กล่อง","st_boxdrop",-9,.5),("10","whoosh-short",-17,.6),("10:เข้าร้าน","st_bell",-18,1.3),("10:จนถึง","kaching",-20,1.5),("11","st_slide",-16,1),
-("13","correct_user",-19,1.1),("14","st_buzz",-24,.7),("15:กลาง","typing_user",-19,1.6),("16","st_count",-15,1.6),("17","st_rec",-16,.3),("18","marker",-15,1.2),
-("20:มีเกม","st_select",-15,.5),("21:สั่ง","st_cursor",-15,.4),("21:จัด","st_cursor",-15,.4),("21:เปิด","st_cursor",-15,.4),("21:ขาย","st_cursor",-15,.4),("21:แล้ว","kaching",-17,2),("22:ร้อย","st_levelup",-14,.8),
-("23","st_boxopen",-17,1.8),("24:สอง","st_count",-14,2),("25","st_slide",-19,1),("26:จาก","shutter",-14,.3),("27","st_bell",-18,1.3),("28","st_tick",-19,2.2),("29:ราคาตก","st_slide",-17,1),("29:โหลด","st_select",-15,.5),("30:ไม่มี","st_buzz",-17,1.2),
-("32:หนึ่ง","st_boxdrop",-13,.5),("33:สอง","marker",-15,1),("34","st_coins3",-16,1.8),("35","ding_user",-22,1.3),("36:สามร้อย","st_scratch",-17,.6),
-("37","st_lock",-14,.6),("38","st_aircon",-20,2),("39","impact-bass-1",-14,1.6),("40:หยุด","marker",-15,1.2),("40:เหลือ","page",-16,1),("41:ตก","st_calc",-15,1.8),("42","st_calc",-16,1.5),("43:วันละ","st_boxdrop",-11,.5),("43:แค่","impact-bass-1",-15,1.5),("44:ไม่ใช่","st_buzz",-20,.8),("44:ยี่สิบกล่อง","st_boxdrop",-10,.5),("45","st_drum",-20,2),
-("46:สาม","kaching",-13,2.5),("46:วันแรก","st_cheer",-21,2.6),("47:หมด","whoosh-short",-15,.6),("48:สาม","st_coins3",-17,2),("49:วันหยุด","st_levelup",-17,.7),("49:บางวันเหลือ","st_slide",-17,1),("50","st_applause",-20,1.9),("51:คือ","st_scratch",-14,.6),
-("52","st_calc",-17,1.8),("53:เหลือ","st_slide",-18,1),("54:เกือบ","st_lock",-17,.6),("55:ยังขาด","st_buzz",-16,1.2),("57:ยอดขาย","ding_user",-22,1.3),("58:เงิน","st_count",-15,1.8),
-("59","st_wind",-19,2.4),("60:สมมติ","st_boxdrop",-12,.5),("60:สาม","st_boxdrop",-10,.5),("61:ห้า","kaching",-15,2.2),("62:ไม่ได้","st_lock",-15,.6),("63","st_tick",-20,2.4),("64:ไม่ขาย","boing",-16,.7),("65:เหมือน","key-press",-14,.4),("66:หยิบ","click-soft",-12,.4),("66:ร้านไหน","notification",-17,1),
-("67","st_water",-14,2.4),("68:ข้างใน","st_boxopen",-17,1.4),
-("70","marker",-15,1.2),("71:แต่","st_wind",-19,1.8),("72","st_twinkle",-17,.9),("73:ราคา","st_levelup",-15,.8),("74:ราคา","st_slide",-14,1),("75:ราคาร่วง","st_slide",-13,1),("76","st_boxdrop",-13,.5),("77:แต่","page",-16,1),("78:ก็ขาดทุน","st_buzz",-17,1.2),("79:ก็ได้","st_tick",-17,3),
-("80:ราคา","whoosh-short",-15,.6),("81","impact-bass-1",-12,1.8),("82:เท่ากับ","st_calc",-17,1.5),("83","st_wind",-19,2.4),("84","st_lock",-15,.6),("85","st_twinkle",-19,.9),("86:เมื่อวาน","st_cheer",-23,1.4),("86:วันนี้","st_groan",-17,2),("87","kaching",-20,1.5),("88","st_scratch",-15,.6),
-("90:สั่ง","typing_user",-19,1.6),("90:อาจ","st_trombone",-17,2.6),("91","st_tick",-20,2),("92:ซื้อต่อ","st_count",-16,1.6),("93:ห้าพัน","kaching",-16,2),("94:ไม่มี","st_buzz",-15,1.3),
-("95:ของ","st_boxdrop",-10,.5),("95:คนมา","st_murmur",-20,3),("96","st_cheer",-18,1.8),("97:โกรธ","st_groan",-14,2.1),("98","st_murmur",-20,2.2),("99","st_count",-17,1.6),("100","st_levelup",-18,.7),("101","st_wind",-18,2),
-("103","ding_user",-22,1.3),("104:ทำไม","boing",-15,.7),("105","st_wrapper",-14,1.3),("105:ก็คืนทุน","correct_user",-16,1.1),("106","st_rec",-14,.3),("107:เอากาชา","st_wrapper",-15,1.6),("107:จะกำไร","st_drum",-20,2),("108","st_murmur",-22,1.8),("109:เดี๋ยว","hit_user",-13,2.4),("111:ก็แค่","boing",-14,.7),
-("112:เค้าก็","st_boxopen",-14,2),("113:ต่อให้","st_drum",-20,1.4),("113:ก็ขาดทุน","st_trombone",-15,3),("114","st_calc",-16,1.8),("115:เปิด","st_wrapper",-14,1.8),("116","st_slide",-13,1),("117:มี","correct_user",-20,1),("118:กำไร","kaching",-18,1.8),("119","boing",-16,.7),("120","st_cheer",-20,1.8),("121:คือคน","st_lock",-14,.6),
-("124","st_shuffle",-14,2),("125:สาม","ding_user",-19,1.3),("126:แพง","impact-bass-1",-14,1.6),("127:มีเพื่อน","st_bell",-16,1.3),("128:สั่ง","st_clink",-13,.4),("128:ขวดละ","st_coins3",-19,1.2),("129","st_tick",-15,2.4),("130:ร้าน","st_coins3",-16,1.6),
-("131","st_aircon",-18,3),("132","shutter",-13,.3),("133","st_murmur",-20,1.6),("133:แต่","st_wind",-15,2),("134","st_murmur",-23,1.4),("135","st_buzz",-15,1.2),("136","st_shuffle",-15,2.2),("137:มันก็","st_wind",-18,2),
-("138:จัดแข่ง","st_applause",-17,1.9),("139","correct_user",-18,1.1),("140","st_cheer",-20,2.4),("141","kaching",-15,2),("142","st_count",-16,1.8),("143","st_calc",-16,1.8),("143:จนเหลือ","st_slide",-16,1),("144:นี่","st_applause",-20,1.6),("145","st_coins3",-17,1.6),("146","impact-bass-1",-14,1.6),("148:กลับมา","st_bell",-15,1.3),("150:ยก","whoosh-short",-13,.7),("150:ร้าน","st_wind",-16,2.4),
-("152","st_slide",-17,1),("153","st_slide",-16,1),("154","st_wrapper",-15,1),("155","st_buzz",-15,1.2),("156:ยังไง","st_heart",-13,2.4),("157","impact-bass-1",-13,1.6),("159:แล้ว","st_scratch",-15,.6),
-("160","st_rec",-13,.3),("161","ding_user",-20,1.3),("162","st_drum",-20,1.6),("162:ใกล้","st_bell",-15,1.3),("163:จ่าย","st_count",-15,1.8),("164:ได้นั่ง","st_shuffle",-14,2.2),("165:ออกเงิน","st_count",-14,2),("166","st_buzz",-15,1.2),("167","st_calc",-18,1.4),("168:ร้านแค่","st_cheer",-19,2),("170:ตราบ","ding_user",-21,1.3),("171:ช่อง","st_rec",-13,.3),("172:เก้า","kaching",-13,2.5),
-("175:กล้อง","st_rec",-10,.3),("176","st_boxdrop",-13,.5),("177","st_gate",-13,1.1),("178","st_wrapper",-15,1.6),("178:มีคนดู","st_murmur",-20,1.6),("179:กลาย","st_rec",-12,.3),("180:มีคนดู","st_cheer",-19,2.4),("181:สอง","kaching",-16,2),("182","st_boxdrop",-13,.5),("183:จ่าย","st_count",-16,1.6),("185:เรา","boing",-18,.7),("186","whoosh-short",-16,.6),
-("187","st_lock",-16,.6),("188:เช่า","st_rec",-13,.3),("189","st_murmur",-19,1.6),("190","st_wind",-16,1.6),("191","st_wrapper",-16,1),("191:ยิ่ง","st_cheer",-19,1.6),("193:คุณ","st_tick",-18,2.2),("195","st_rec",-12,.3),("195:โรงถ่าย","st_applause",-18,1.9),
-("196","st_scratch",-14,.6),("197:สนุก","st_cheer",-19,1.8),("198","st_groan",-17,2),("199:ถ้า","kaching",-20,1.4),("200","st_rec",-14,.3),("201:ที่คน","st_heart",-15,2.4),("202","st_lock",-16,.6),("203:ไปให้","st_rec",-14,.3),("204:คลิป","st_recstop",-11,.3),("205","impact-bass-1",-12,1.6),
-("206","shutter",-14,.3),("207","hit_user",-17,2),("208:คือ","st_boxdrop",-12,.5),("209:มาครั้ง","shutter",-14,.3),("210:แต่","st_shuffle",-15,2),("211","st_cheer",-22,1.2),("212","st_bell",-18,1.2),("213:คนแรก","st_lock",-14,.6),("213:แต่","st_shuffle",-16,2),("214","st_rec",-15,.3),("215:วันที่","st_lightoff",-9,.2),("215:แล้วโต๊ะ","st_shuffle",-15,2.2),
-("216:เราจะ","st_drum",-20,2),("217:เรา","ding_user",-19,1.3),("218","st_twinkle",-16,.9),("218:แล้วขาย","st_shuffle",-16,1.6),("220:รับซื้อ","st_count",-17,1.4),("220:ได้สอง","st_coins3",-17,1.4),("221","st_boxdrop",-13,.5),("222","kaching",-15,2),("224:จะทำ","correct_user",-17,1.1),("225:ต้องดู","st_buzz",-20,.8),("226","notification",-19,1),
-("227:ทำ","ding_user",-19,1.3),("228","correct_user",-20,1),("229","page",-17,1),("230:เหลือ","st_drum",-20,1.6),("231","st_count",-17,1.4),("232:ก็เดือน","kaching",-15,2),("233","st_lock",-17,.6),("235:เค้า","st_bell",-17,1.3),
-("236:แยก","st_boxopen",-18,1.2),("237","st_coins3",-17,1.4),("237:เงินจากร้าน","st_coins3",-17,1.4),("238","st_cheer",-21,1.6),("239","st_scratch",-15,.6),("240:อยาก","st_calc",-17,1.8),("241","ding_user",-20,1.3),
-("242","st_bell",-17,1.3),("243:เค้า","st_count",-17,1.5),("244:เพราะ","st_coins3",-18,1.4),("245:เราไม่","st_wind",-17,2),("246","st_cafe",-18,3.4),("247","st_water",-17,1.6),("248:เราก็","st_trombone",-16,3),("250","st_murmur",-20,1.6),("250:กับเงิน","st_wind",-16,2),
-("251:คืน","st_gate",-13,1.1),("251:ลอง","marker",-15,1.2),("252","st_bell",-18,1.2),("252:แล้วซื้อ","kaching",-18,1.6),("253:พรุ่งนี้","correct_user",-17,1.1),
-("254","st_boxdrop",-10,.5),("255:มัน","st_levelup",-15,.8),("256:มัน","st_heart",-15,2),("257:มัน","st_rec",-11,.3),("258:จะรอด","st_drum",-19,2.4),("259:ใคร","st_bell",-18,1.3),("260:กด","mouse_user",-10,.4),("260:ติดตาม","ding_user",-17,1.4),("261","st_applause",-19,1.9)]
+# Sounds, placed by hand: shot | when sound, when sound ...   when: s = shot starts, e0 e1 = its 3D signs, t0 t1 = its texts, c0 c1 = its inner cuts.
+# Taken from the reference clips: about one change in three has a sound, near 20 a minute, each acts out the line, none is above the voice. A shot that is not here stays silent on purpose.
+STORY="""
+0|s sob
+1|t0 gasp
+2|t0 sting
+3|t0 ding_user
+5|s st_bell
+5:ของเต็ม|s st_twinkle
+5:คนรู้จัก|s shutter
+6|t0 slidedown
+7|t0 st_scratch
+8|s choir
+9|t0 poof
+10|e0 whoosh-short, e1 kaching
+12|t0 correct_user
+15|e0 typing_user, e1 stamp
+17|e0 stamp, e1 stamp
+19|s fanfare
+20|s st_select
+21|t0 kaching
+22|t0 st_levelup
+23|t0 st_boxopen
+24|e0 st_coins3
+27|s bitjump
+28|s cricket
+29|s bitfall, t0 rewind
+30|t0 st_buzz
+31|s st_bell
+32|e1 marker, e2 st_coins3
+35|s blink, t0 deflate
+37|e0 page, e2 impact-bass-1
+40|e0 crumple, e2 st_calc
+42|e0 st_calc, e1 st_count
+44|t0 boing
+46|s st_cheer, t0 kaching, t1 run
+48|e1 st_coins3, e2 slidedown
+50|s st_applause, t0 st_scratch
+52|e0 st_calc, e1 deflate, e3 st_trombone
+56|c0 blink
+58|t0 st_count
+59|s cricket, e0 st_slide
+62|t0 st_lock
+64|s boing
+65|e1 click-soft, e2 notification
+67|s st_water
+68|e1 st_boxopen
+69|s snore
+70|e0 cow, e1 sneaky
+72|e0 st_twinkle, e2 slideup
+75|s slidedown, e0 gasp
+76|e1 page, e2 deflate
+79|s st_tick
+80|e0 aww
+82|e0 st_calc, e1 st_tick
+84|s st_lock
+86|t0 st_cheer, t1 aww
+87|s slideup, t0 st_scratch
+90|e0 typing_user, e1 st_trombone
+91|s st_tick, e0 st_count
+93|e0 kaching, e1 boing
+95|e0 run, e2 st_cheer, e3 st_groan
+98|e0 aww, e1 run
+100|t0 st_buzz
+102|s st_wrapper
+103|t0 blink
+105|s st_wrapper
+106|s st_rec
+107|s st_wrapper, t0 st_drum
+108|s gasp, t0 laugh
+110|t0 clap1
+112|c0 st_drum, t0 st_trombone
+114|e1 st_wrapper, e2 slidedown
+117|s st_twinkle, t0 boing
+120|s st_cheer, c0 kaching
+122|s st_shuffle
+123|e0 st_shuffle, e1 ding_user
+126|t0 choir
+127|e0 st_bell, e1 st_water, e2 bitcoin, e3 st_tick
+131|s st_aircon
+133|t0 cricket
+134|t0 st_buzz
+136|t0 aww
+137|t0 crumple
+138|t0 st_applause
+139|s correct_user, t1 st_cheer
+141|e0 kaching, e1 st_count, e2 slidedown
+144|t0 clap1
+145|e0 st_coins3, e1 impact-bass-1
+147|t0 st_bell
+149|e0 poof
+151|e0 stamp, e1 stamp, e2 stamp, e3 st_buzz
+156|s st_heart, t0 sting
+158|t0 st_scratch
+160|s rewind
+162|t0 st_bell
+163|s st_coins3, t0 st_shuffle
+165|e0 marker, e3 st_applause
+169|t0 marker
+171|e0 st_rec, e1 kaching
+173|t1 st_rec
+176|t0 punch
+178|s st_wrapper, t1 st_rec
+180|t0 st_applause
+181|e1 kaching, e2 st_count
+185|t0 boing
+187|e0 st_bell, e2 st_rec
+189|s st_murmur
+190|s cricket
+191|t0 laugh
+192|t0 crumple
+194|e0 st_rec
+196|t0 st_scratch
+197|s st_cheer, t1 snore
+199|e0 st_calc, e1 bitcoin, e2 sting
+202|t0 run
+204|e1 st_recstop
+206|t0 impact-bass-1
+208|t0 punch
+209|s shutter
+210|s st_shuffle
+211|e0 shutter, e1 run, e3 st_shuffle
+214|s st_rec, t0 st_lightoff
+216|t0 st_drum
+217|t0 ding_user
+218|s st_twinkle, c0 st_shuffle
+220|e0 st_count, e1 st_coins3, e2 kaching
+223|t0 correct_user
+225|t0 blink, c1 notification
+227|t0 ding_user
+228|e0 marker, e1 marker, e2 marker, e3 st_buzz
+231|e0 page, e1 kaching
+234|t0 st_bell
+236|e1 st_coins3, e2 bitcoin
+238|t0 st_cheer
+240|t0 st_calc
+242|t0 blink
+243|t0 sneaky
+244|e1 st_coins3
+246|s st_cafe
+248|t0 st_trombone
+249|s st_murmur, t0 cricket
+251|e0 st_gate, e1 marker
+253|t0 st_lock
+254|s poof
+255|e0 st_levelup, e1 sting, e2 st_rec
+258|t0 st_drum, t1 st_bell
+260|t0 ding_user
+"""
+# Drawn effects on the punch line, same moments as above (seen in the reference clips, drawn our own way).
+# gloom = colour drains and manga lines drip down, burst = focus lines, shake = the picture jolts, punch = quick step closer and back.
+FX="""
+2|t0 shake
+6|t0 gloom
+8|s burst
+30|t0 shake
+35|t0 punch
+37|e2 shake
+44|t0 punch
+46|t0 burst
+50|t0 gloom
+62|t0 gloom
+64|s punch
+87|t0 gloom
+100|t0 gloom
+103|t0 punch
+105|s burst
+108|t0 shake
+112|t0 gloom
+117|s burst
+126|t0 burst
+137|t0 gloom
+145|e1 shake
+156|t0 shake
+180|t0 burst
+190|s gloom
+199|e2 shake
+206|t0 shake
+208|t0 shake
+225|t0 punch
+"""
