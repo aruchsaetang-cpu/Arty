@@ -31,3 +31,4 @@ Voice check: draft 2 recording (12:05) contains every line in order; 13 lines sc
 
 ## Real boxes and cards (asked for by the owner)
 `edit/cards.py` cuts them out: the Pokémon 30th box from the cover of episode 4, One Piece boxes and cards from en.onepiece-cardgame.com (their SAMPLE mark is kept), Pokémon cards from Pexels photos. The pictures stay outside git. The box price in the clip is assumed, not that box's real price, so the tag stays on screen.
+Pokémon cards are now the 30th set (M6a, each has the 30 mark) from www.pokemon-card.com; One Piece uses OP-13. The 3D shop follows the covers of episodes 1, 2, 4 and 6 (front, shelves, counter, tables, neon logo); the plan and sizes are our guess.
