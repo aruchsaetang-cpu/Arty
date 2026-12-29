@@ -13,3 +13,5 @@ R = page read. S = search extract only, check before using.
 - CK, Feb 2025: could break even this year at 17% and 50% growth, chose not to; "ถ้าสุดท้ายธุรกิจของผมต้องล้มเหลว อย่างน้อยผมก็สบายใจ" (R thestandard)
 - CK, Jul 2025: focus on revenue and profit is "คำตอบที่ผิด", the target is active users, Instagram example (R forbesthailand)
 - 400,000 freelancers, 1 million visitors a month, over 3 million downloads (R forbesthailand)
+- Earlier years, million baht, revenue / result, read from the Brand Inside chart in the owner's screenshot: 2016 4/-2, 2017 18/-6, 2018 44/-67, 2019 32/-84, 2020 44/-23, 2021 202/+121, 2022 59/-38, 2023 55/-50
+- Script sums (ours): 2025 revenue +19.1 and cost +29.0 against 2024; if all revenue were 17% commission, jobs worth 518 passed through, 956 needed to break even, 1,625 at 10%

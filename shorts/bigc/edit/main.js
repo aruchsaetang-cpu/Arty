@@ -3,10 +3,10 @@ import{fonts}from'../../loveza/hook/fonts.js';import{flat,drawOver,OV}from'./fla
 const $=i=>document.getElementById(i),P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),out=x=>1-(1-x)**4,io=x=>x*x*(3-2*x),lerp=(a,b,x)=>a+(b-a)*x;
 // real pictures = YouTube covers, credited by clip title: [file, from [x,y,w], to [x,y,w], credit]
 const DK='“สำรวจบิ๊กซี ดาวคะนอง วันสุดท้าย”',C4='“ตำนานห้างคาร์ฟูร์” PLEARN DEE';
-const REAL={sign:['sign',[213,60,214],[219,66,200],'“บิ๊กซีปิดรัว ๆ! สาขาล่าสุดปิดแล้ว”'],dkn:['dkn_last',[80,0,390],[110,0,350],DK],dknall:['dkn_last',[215,0,400],[190,0,360],DK],srin:['srinakarin',[60,100,520],[90,120,460],'VNP STORY'],
- deal:['deal',[0,58,640],[20,62,600],'เรื่องเล่าเช้านี้'],owner:['deal',[322,100,280],[332,108,255],'เรื่องเล่าเช้านี้'],cash:['deal',[40,108,280],[55,116,250],'เรื่องเล่าเช้านี้'],
- carre:['carre',[325,0,315],[335,0,290],C4],carread:['carre_ad',[88,70,464],[110,80,420],'โฆษณาคาร์ฟูร์ ปี 2548'],extra:['extra',[160,0,290],[170,0,265],'“Big C Extra (formerly Carrefour)”'],mini:['mini',[200,20,280],[212,30,255],'“เปิดร้าน Mini Big C”'],
- fresh:['chicken',[0,0,640],[20,0,600],'Big C Thailand'],bakery:['bakery',[60,40,560],[90,55,500],'Big C Thailand'],egg:['egg',[140,70,300],[150,80,280],'Big C Thailand']};
+const REAL={sign:['n_sign',[62,311,796],[82,330,756],'“บิ๊กซีปิดรัว ๆ! สาขาล่าสุดปิดแล้ว”'],dknall:['dkn_last',[215,0,400],[190,0,360],DK],srin:['srinakarin',[60,100,520],[90,120,460],'VNP STORY'],
+ deal:['deal',[0,58,640],[20,62,600],'เรื่องเล่าเช้านี้'],owner:['n_own',[30,20,1940],[330,40,1500],'@The People'],cash:['deal',[40,108,280],[55,116,250],'เรื่องเล่าเช้านี้'],
+ carre:['carre',[325,0,315],[335,0,290],C4],carread:['carre_ad',[88,70,464],[110,80,420],'โฆษณาคาร์ฟูร์ ปี 2548'],extra:['extra',[160,0,290],[170,0,265],'“Big C Extra (formerly Carrefour)”'],mini:['n_mini',[30,20,1420],[150,60,1300],'@Forbes Thailand'],
+ fresh:['chicken',[0,0,640],[20,0,600],'Big C Thailand'],place:['n_place',[30,20,1640],[120,20,1540],'@Facebook Big C Place ฉะเชิงเทรา'],green:['n_green',[40,60,1640],[120,120,1500],'@Big C Retail'],super:['n_sup',[40,60,1640],[0,40,1500],'@Big C Retail'],raja:['n_rat',[40,250,1640],[170,250,1480],'@Novotel Bangkok Platinum'],tall:['n_red',[40,500,1640],[20,200,1640],'@Big C Retail'],egg:['egg',[140,70,300],[150,80,280],'Big C Thailand']};
 const VN={fresh:216,market:216,couple:216,cashier:203,parking:216,hand:216,cart:216,door:216,fish:183,crowd:192,closed:145,empty:204,street:216,scroll:192};
 const{cuts,T,push,D,guide}=await(await fetch('data.json')).json();await fonts();window.DUR=D;
 const IM={};for(const k of new Set([...Object.values(REAL).map(r=>r[0])])){const i=new Image();i.src=`/wolf/bigc/${k}.jpg`;await i.decode();IM[k]=i}
@@ -16,7 +16,7 @@ const pp=(f,n)=>{const m=Math.floor(f)%(2*n-2);return m<n?m:2*n-2-m},pad=(n,d)=>
 const at=t=>cuts.find(c=>t>=c.s-1e-4&&t<c.e-1e-4)||cuts.at(-1);
 const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n.startsWith('3D')&&n.slice(2),fl=n[0]==='F'&&n.slice(1),re=n[0]==='R'&&n.slice(1),v=n[0]==='V'&&n.slice(1),w=n==='W',ov=OV.includes(d3);let ring=0;
  $('gl').style.display=d3?'':'none';$('re').style.display=re?'':'none';$('fl').style.display=fl||ov?'':'none';const im=$('im');im.style.display=w||v?'':'none';
- $('cr').textContent=re?'ภาพ: YouTube '+REAL[re][3]:v?'ภาพประกอบ: Pexels':'';
+ $('cr').textContent=re?'ภาพ: '+(REAL[re][3][0]==='@'?REAL[re][3].slice(1):'YouTube '+REAL[re][3]):v?'ภาพประกอบ: Pexels':'';
  if(fl)flat($('fl').getContext('2d'),fl,k,c.ev||[],IM,c.p);
  if(w||v){const u=v?`/wolf/bigc/v_${v}/${pad(1+pp(k*24+.01,VN[v]),4)}.jpg`:c.d?`/wolf/LS/${c.d}/${pad(1+Math.floor(k*24+.01),4)}.jpg`:`/wolf/${c.clip}/${pad(1+Math.round(c.lo*24)+pp(k*24+.01,Math.round((c.hi-c.lo)*24)),3)}.jpg`;if(im.getAttribute('src')!==u){im.src=u;await im.decode()}
   im.style.filter=c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';im.style.transform=v?`scale(${1.02+p*.05})`:'none'}

@@ -11,7 +11,7 @@ const oval=(x,y,r,q)=>$('ci').setAttribute('d',`M${x-r*.6} ${y-q} C${x+r*.5} ${y
 const at=t=>cuts.find(c=>t>=c.s-1e-4&&t<c.e-1e-4)||cuts.at(-1);
 const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n.startsWith('3D'),over=n==='3Dcost',fl=n[0]==='F'&&n.slice(1),tr=n.startsWith('RR')&&n.slice(2),re=!tr&&n[0]==='R'&&n.slice(1),w=n==='W';let ring=0;
  $('gl').style.display=d3?'':'none';$('re').style.display=re?'':'none';$('tri').style.display=tr?'':'none';$('fl').style.display=fl||over?'':'none';const im=$('im');im.style.display=w?'':'none';
- $('cr').textContent=re?'ภาพ: '+(REAL[re][3].includes('/')?'':'YouTube ')+REAL[re][3]:tr?TRIC[tr]:fl==='news'?'ภาพ: YouTube ไทยรัฐทีวี':'';
+ $('cr').textContent=re?'ภาพ: '+(REAL[re][3][0]==='@'?REAL[re][3].slice(1):(REAL[re][3].includes('/')?'':'YouTube ')+REAL[re][3]):tr?TRIC[tr]:fl==='news'?'ภาพ: YouTube ไทยรัฐทีวี':'';
  if(fl){const x=$('fl').getContext('2d');x.setTransform(1,0,0,1,0,0);['months','news','card','shop'].includes(fl)?flat(x,fl,k,IM):flat2(x,fl,k,c.ev||[],IM,c.p)}
  if(w){const f=1+Math.floor(k*24+.01),u=`/wolf/LS/${c.d}/${String(f).padStart(4,'0')}.jpg`;if(im.getAttribute('src')!==u){im.src=u;await im.decode()}
   im.style.filter=c.gray?`grayscale(${P(k,.1,.5)})`:c.black!==undefined?`grayscale(${P(k,c.black,.3)})`:'';im.style.transform='none'}
