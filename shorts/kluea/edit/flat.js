@@ -110,7 +110,7 @@ const shopS=(n,c)=>at(0,0,0,1.05,()=>{rr(-130,-150,260,150,6,'#fff');x.strokeSty
 const shopS2=(n,c)=>{at(0,0,0,1.6,()=>shopS(n,c));};
 // chapter title: black with slow red rays, the words slam in
 // somebody we do not show yet: the real person from the next shot, all black, in a spotlight with a big question mark
-S.who=(k,e,I)=>{rays('#1b1a2b','#2a2745',600,380,Math.floor(k*8)*.02,16);const g=x.createRadialGradient(600,380,60,600,380,1050);g.addColorStop(0,'#ffdf80');g.addColorStop(.45,'#ffd76a99');g.addColorStop(1,'#ffd76a00');x.fillStyle=g;x.fillRect(0,0,1920,1080);x.drawImage(I.who,0,0);
+S.who=(k,e,I)=>{x.drawImage(I.whobg,0,0,1920,1080);x.drawImage(I.who,0,0);
  const h=on(k,e[0]);x.save();x.translate(590,215);x.rotate(.06*Math.sin(k*5));const w=(.6+.4*out(P(k,0,.25)))*(1+.18*Math.exp(-6*Math.max(0,h))*(h>0?1:0));x.scale(w,w);x.font='700 330px M';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffe033';x.fillText('?',0,8);x.restore()};
 S.title=(k,e,I,p)=>{rays('#151417','#a3151b',960,540,Math.floor(k*8)*.02,16);const[a,b]=p.split('|');[[a,400,110,'#ffe033',0],[b,690,190,'#fff',.14]].forEach(([s,Y,z,c,t])=>{const q=P(k,t,.16);if(q<=0)return;x.save();x.translate(960,Y);x.rotate(-.03);const w=1.7-.7*out(q);x.font=`700 ${z}px M`;const m=Math.min(1,1700/x.measureText(s).width);x.scale(w*m,w*m);x.globalAlpha=Math.min(1,q*3);x.textAlign='center';x.lineJoin='round';x.lineWidth=z*.2;x.strokeStyle='#141214';x.strokeText(s,0,0);x.fillStyle=c;x.fillText(s,0,0);x.restore()})};
 export const flat=(c,n,k,e,I,p)=>{if(!S[n])return ska(c,n,k,e,I,p);use(c);x=c;S[n](k,e,I,p)};

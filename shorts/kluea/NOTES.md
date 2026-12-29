@@ -60,5 +60,6 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Send the film part by part for checking, then the whole.
 - No phone record beeps (st_rec) and no footage with the phone's control panel in it: always look at the last pictures of each recording piece, that is where the panel slides in.
 - Lone clicks in the voice recording are turned down in the voice file before mixing.
+- Owner reveal: the black figure stands in the real shop picture, the same one the reveal starts on, never on a drawn background.
 - The five gates are double doors: they open when the box comes, each with a door sound; the last "?" door stays shut.
 - The user checks the first 3 minutes before the next part is made.

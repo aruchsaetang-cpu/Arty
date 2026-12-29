@@ -13,7 +13,7 @@ const{cuts,T,push,D,guide,fx}=await(await fetch('data.json')).json();await fonts
 const OW=Object.fromEntries("front ep2 ep4 ep5 visit shelf5 o1a o1b o1c t6b o4c o5b o5c o6 o6b o7b o3b o2c o7a o7c oxc o2a".split(" ").map(k=>[k,1280])); // width the boxes above are measured in; the files themselves may be larger
 const IM={};for(const k of new Set([...Object.values(REAL).map(r=>r[0])])){const i=new Image();i.src=`/wolf/kluea/${k}.jpg`;await i.decode();IM[k]=i}
 for(const k of new Set(cuts.flatMap(c=>c.i||[])))if(k!=='pk'){const i=new Image();i.src=`st/${k}.webp`;await i.decode();IM['s'+k]=i}
-{const i=new Image();i.src='/wolf/kluea/who.png';await i.decode();IM.who=i}
+{const i=new Image();i.src='/wolf/kluea/who.png';await i.decode();IM.who=i;const b=new Image();b.src='/wolf/kluea/rec/r06/0043.jpg';await b.decode();IM.whobg=b} // the owner blacked out in the real shop, same picture the reveal starts on
 const idx=new Map(cuts.map((c,i)=>[c.s,i]));
 const oval=(x,y,r,q)=>$('ci').setAttribute('d',`M${x-r*.6} ${y-q} C${x+r*.5} ${y-q*1.5} ${x+r*1.2} ${y-q*.4} ${x+r*.95} ${y+q*.5} C${x+r*.6} ${y+q*1.45} ${x-r*.75} ${y+q*1.35} ${x-r} ${y+q*.3} C${x-r*1.2} ${y-q*.5} ${x-r*.6} ${y-q*1.4} ${x+r*.3} ${y-q*1.2}`);
 const draw=(id,p)=>{const e=$(id);e.style.display=p>0?'':'none';e.style.strokeDasharray='1 1.02';e.style.strokeDashoffset=1-p};
