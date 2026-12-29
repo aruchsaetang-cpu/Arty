@@ -49,7 +49,7 @@ for i,(an,k,o) in enumerate(SH):
         if v[1]=='b' and z[j]>s+.35:E.append(('pop',z[j],-21,1))
     E+=[(v[1],tm(v[0]),v[2],1.4) for v in o.get('s',[])];cuts.append(c)
     if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2:push.append(s)
-T[0][:2]=-.3,cuts[3]['s'];E=[('hit_user',.0,v[2],5) if v[0]=='hit_user' else v for v in E] # the price is on screen from the first frame, with the first word
+T[0][0]=-.3;E=[('hit_loud',.0,v[2],5) if v[0]=='hit_loud' else v for v in E] # the price is on screen from the first frame, with the first word
 for i,c in enumerate(cuts[1:],1):
     if c['s'] in push:E.append(('whoosh-short',c['s']-.05,-24,.6))
     elif c['s']-cuts[i-1]['s']>1:E.append(('click_user',c['s'],-20,.3))
