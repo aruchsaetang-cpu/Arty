@@ -7,7 +7,7 @@ SECT=[17,29,45,55,66,77,94,106,122,143,158,175,182,192]   # first line of each p
 pops=lambda v,db=-19:[(a,"pop",db) for a in v]
 SH=[
 # hook: the real sign on the door, then the odd fact, then the cart
-("0","Rsign",dict(t=[L("0:เปิดให้","บิ๊กซี สาขาชุมพร","เปิดให้บริการ<i>วันสุดท้าย</i>")],s=[("0","thud",-9)])),
+("0","Rsign",dict(t=[L("0","บิ๊กซี สาขาชุมพร","เปิดให้บริการ<i>วันสุดท้าย</i>")],s=[("0","thud",-9)])),
 ("1","Wd",{}),
 ("2","Vclosed",dict(t=[L("2","นวนคร","ปิด หลังเปิดมา <i>15 ปี</i>")])),
 ("3","Rdknall",dict(t=[L("3","ดาวคะนอง","ปิด หลังเปิดมา <i>24 ปี</i>")],s=[("3","shutter",-17)])),
