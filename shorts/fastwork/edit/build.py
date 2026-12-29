@@ -62,21 +62,19 @@ for i,(an,k,o) in enumerate(SH):
         if v[1]=='b' and z[j]>s+.35:E.append(('pop',z[j],-21,1))
     E+=[(v[1],tm(v[0]),v[2],1.4) for v in o.get('s',[])];cuts.append(c)
     if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2:push.append(s)
-# no pop sound: money captions get a soft ding, drawn parts take turns between common editing sounds, chapter titles get a riser and a bass hit
-Q=[];j=0
-for q in E:
-    if q[0]!='pop':Q.append(q);continue
-    if q[2]==-21:
-        s=next(v for v in T if abs(v[0]-q[1])<.01);
-        if re.search(r'\d.*(บาท|กล่อง)',s[3]+s[4]):Q.append(('ding_user',q[1],-24,1.2))
-    else:Q.append((('swipe','mouse_user','key-press')[j%3],q[1],-19,.6));j+=1
+JOKE=[]
+# sound plan taken from the shop owner's own videos: plain cuts and captions are silent; bass on big numbers, boing on jokes, ding on highlights, whoosh only when the picture slides
+Q=[q for q in E if q[0]!='pop'];big=0
+for v in T:
+    if re.search(r'\d.*(บาท|กล่อง)|ล้าน',v[3]+v[4]) and not any(abs(q[1]-v[0])<2.5 for q in Q):Q.append((('impact-bass-1','ding_user')[big%2],v[0],(-17,-23)[big%2],1.2));big+=1
+free=lambda t,g:all(abs(q[1]-t)>=g for q in Q)
+for a in JOKE:Q.append(('boing',tm(a),-14,.75))
+for i,c in enumerate(cuts):
+    if c['n']=='Ftitle':Q+=[('riser',c['s']-1.4,-24,1.45),('impact-bass-1',c['s']+.02,-16,1.4)]
+for i,c in enumerate(cuts):
+    if c['s'] in push and free(c['s'],3):Q.append(('whoosh-short',c['s']-.05,-20,.6))
+    elif i and c['n'][0] in 'RV' and free(c['s'],4):Q.append((('mouse_user','shutter')[c['n'][0]=='R'],c['s']+.02,-17,.6))
 E=Q
-for c in cuts:
-    if c['n']=='Ftitle':E+=[('riser',c['s']-1.4,-24,1.45),('impact-bass-1',c['s']+.02,-16,1.4)]
-    elif c['n'][0]=='R' and c['s'] and not any(q[0]=='shutter' and abs(q[1]-c['s'])<1.2 for q in E):E.append(('shutter',c['s']+.02,-19,.6))
-for i,c in enumerate(cuts[1:],1):
-    if c['s'] in push:E.append(('whoosh-short',c['s']-.05,-24,.6))
-    elif c['s']-cuts[i-1]['s']>1:E.append(('click_user',c['s'],-20,.3))
 if V:
   y=np.zeros(int(D*SR)+SR,'f4')
   for p,q,o in edl:v=x[int(p*SR):int(q*SR)];i=int(o*SR);y[i:i+len(v)]+=v

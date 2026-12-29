@@ -32,3 +32,7 @@ Voice check: draft 2 recording (12:05) contains every line in order; 13 lines sc
 ## Real boxes and cards (asked for by the owner)
 `edit/cards.py` cuts them out: the Pokémon 30th box from the cover of episode 4, One Piece boxes and cards from en.onepiece-cardgame.com (their SAMPLE mark is kept), Pokémon cards from Pexels photos. The pictures stay outside git. The box price in the clip is assumed, not that box's real price, so the tag stays on screen.
 Pokémon cards are now the 30th set (M6a, each has the 30 mark) from www.pokemon-card.com; One Piece uses OP-13. The 3D shop: front from the cover of episode 1, room from five screenshots of episode 15 (cabinets and screens left, counter and box shelves back left, tiled wall with six windows back right, oak and black tables); sizes are our guess. Seats: 32 at opening (episode 1), 64 now (title of episode 15). The voice says 32, the caption adds 64.
+
+## Sound and pictures (v5)
+Sound follows the owner's own episode 5 (a video-analysis tool listened to it, 2026-12-29): 4-7 effects a minute, plain cuts and captions silent, bass on big numbers, boing on jokes, ding on highlights, whoosh only when the picture slides, riser and hit on chapter titles. No pop sound at all (asked for). Rule lives in `edit/build.py`; `JOKE` lists the boing lines.
+One picture per shot, never the same one twice (`REAL` in `edit/main.js`). Stock video shots: noodle, queue, cards, friends, filming, cafe (Pexels 2837613, 6229548, 7688654, 5529393, 4498120, 6828711).
