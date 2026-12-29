@@ -64,6 +64,7 @@ for i,(an,k,o) in enumerate(SH):
     if 'p' in o:c['p']=o['p']
     if 'v' in o:c['v']=o['v']
     if 'asm' in o:c['asm']=1
+    if 'note' in o:c['note']=o['note']
     if 'i' in o:c['i']=o['i'].split()
     if 'ev' in o:c['ev']=[round(max(tm(v)-s,.02),3) for v in o['ev']]
     if 'ev' in o and k[:3]=='3Dx':c['ev'][-1]=round(max(min(c['ev'][-1],e-s-1.6),c['ev'][-2]+.45 if len(c['ev'])>1 else .05),3)
