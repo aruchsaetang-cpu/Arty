@@ -27,3 +27,4 @@ Episode 5 (jVV1Wg0m5MA, 27 Oct, 1.06 M views): first day 382,000, then about 30,
 The exact words "ยังไงก็ขาดทุน" are NOT in these three; script quotes "ยังไงก็รอดยาก". Nothing read after episode 5.
 Our sums: 150,000 / 26 days = 5,770 a day; 30,000 x 15% (assumed margin) = 4,500; 150,000 / 20,000 (assumed) = 7.5 clips. Membership 300 x 100 is our idea, not checked against the shop.
 Voice: the owner's first recording is draft 2; only the new lines need recording.
+Voice check: draft 2 recording (12:05) contains every line in order; 13 lines scored low, 12 of them only because numbers come back as digits or the words are very short.

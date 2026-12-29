@@ -10,4 +10,4 @@ for f,t,db,mx in json.load(open('sfx.json')):
 x=rd(v);b=np.zeros(len(m),'f4');h=int(.012*SR)
 for a,e,t in json.load(open('edl.json')):s=x[int(a*SR):int(e*SR)].copy();s[:h]*=np.linspace(0,1,h);s[-h:]*=np.linspace(1,0,h);i=int(t*SR);b[i:i+len(s)]+=s
 m+=b*(10**(-1/20)/max(abs(b).max(),1e-6));m=m[:int(D*SR)];m[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR));
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','alimiter=limit=0.89:level=0:attack=2:release=60','-ac','2',o],input=m.astype('<f4').tobytes(),check=True);print(o,D,'peak',20*np.log10(abs(m).max()))
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','volume=4.5dB,aresample=192000,alimiter=limit=0.8:level=0:attack=3:release=60,aresample=48000','-ac','2',o],input=m.astype('<f4').tobytes(),check=True);print(o,D,'peak',20*np.log10(abs(m).max()))
