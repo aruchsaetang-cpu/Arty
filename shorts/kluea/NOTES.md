@@ -28,3 +28,6 @@ The exact words "ยังไงก็ขาดทุน" are NOT in these three
 Our sums: 150,000 / 26 days = 5,770 a day; 30,000 x 15% (assumed margin) = 4,500; 150,000 / 20,000 (assumed) = 7.5 clips. Membership 300 x 100 is our idea, not checked against the shop.
 Voice: the owner's first recording is draft 2; only the new lines need recording.
 Voice check: draft 2 recording (12:05) contains every line in order; 13 lines scored low, 12 of them only because numbers come back as digits or the words are very short.
+
+## Real boxes and cards (asked for by the owner)
+`edit/cards.py` cuts them out: the Pokémon 30th box from the cover of episode 4, One Piece boxes and cards from en.onepiece-cardgame.com (their SAMPLE mark is kept), Pokémon cards from Pexels photos. The pictures stay outside git. The box price in the clip is assumed, not that box's real price, so the tag stays on screen.
