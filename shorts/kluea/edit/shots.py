@@ -133,7 +133,7 @@ SH=[
 ("218","V",dict(v=[('r13', 58, 200)],t=[L("218","รับซื้อการ์ดจากลูกค้า","ขายแยก<i>ทีละใบ</i>")])),
 ("220","3Dxsingle",dict(ev=["220:รับซื้อ","221","222"],s=[*pops(["220:รับซื้อ","221"]),("222","kaching",-18)])),
 ("223","Rbuy",dict(t=[B("224:จะทำ","ถ้าเป็นเรา","จะทำข้อนี้<i>ก่อนเลย</i>")])),
-("225","V",dict(v=[('r13', 1, 57), ('r08', 100, 132), ('r13', 252, 300)],t=[B("225:ต้องดู","แต่ไม่ง่าย","ดู<i>ของปลอม</i>เป็น<br>รู้<i>ราคาทุกวัน</i>")])),
+("225","V",dict(v=[('r13', 1, 57), ('r09', 226, 258), ('r13', 252, 300)],t=[B("225:ต้องดู","แต่ไม่ง่าย","ดู<i>ของปลอม</i>เป็น<br>รู้<i>ราคาทุกวัน</i>")])),
 ("227","K",dict(i="32",t=[B("227:ทำ","ข้อ 2","<i>สมาชิก</i>รายเดือน")])),
 ("228","3Dxhave",dict(ev=["228","229","230","230:เหลือ"],s=pops(["228","229","230","230:เหลือ"]))),
 ("231","3Dxmember",dict(ev=["231","232:ก็เดือน","233"],s=[*pops(["231","233"]),("232:ก็เดือน","coins",-19)])),
@@ -169,7 +169,7 @@ STORY="""
 7|t0 st_scratch
 8|s choir, t0 sparkle
 9|t0 poof
-10|e0 whoosh-short, e1 kaching
+10|e0 whoosh-short, @0.80 st_gate, @2.14 st_gate, @3.11 st_gate, @4.06 st_gate, e1 kaching, @5.87 st_lock
 12|t0 correct_user, t1 stamp
 15|e1 stamp, e0 click_user
 17|e0 stamp, e1 stamp
@@ -223,7 +223,7 @@ STORY="""
 102|s st_wrapper
 103|t0 blink
 105|s st_wrapper
-106|s st_rec
+106|s click_user
 107|s st_wrapper, t0 st_drum
 108|s gasp, t0 laugh
 110|t0 clap1
@@ -247,7 +247,7 @@ STORY="""
 145|e0 st_coins3, e1 impact-bass-1
 147|t0 st_bell
 149|e0 poof, t0 poof
-151|e0 stamp, e1 stamp, e2 stamp, e3 st_buzz
+151|e0 st_gate, e0 stamp, e1 st_gate, e1 stamp, e2 st_gate, e2 stamp, e3 st_gate, e3 st_buzz
 156|s st_heart, t0 sting
 158|t0 st_scratch
 160|s rewind, t0 rewind
@@ -255,30 +255,30 @@ STORY="""
 163|s st_coins3, t0 st_shuffle, t1 st_shuffle
 165|e0 marker, e3 st_applause, e1 capfall, e2 whoosh-short
 169|t0 marker
-171|e0 st_rec, e1 kaching
-173|t1 st_rec, t0 sting, e0 st_boxopen
+171|e0 st_select, e1 kaching
+173|t1 shutter, t0 sting, e0 st_boxopen
 176|t0 punch
-178|s st_wrapper, t1 st_rec
+178|s st_wrapper, t1 shutter_user
 180|t0 st_applause
 181|e1 kaching, e2 st_count, e0 mouse_user
 185|t0 boing
-187|e0 st_bell, e2 st_rec, e1 click_user
+187|e0 st_bell, e2 whoosh_user, e1 click_user
 189|s st_murmur, t0 shutter_user
 190|s cricket, t0 shutter_user
 191|t0 laugh
 192|t0 crumple
-194|e0 st_rec, t0 shutter_user
+194|e0 st_twinkle, t0 shutter_user
 196|t0 st_scratch
 197|s st_cheer, t1 whoosh-short
 199|e0 st_calc, e1 bitcoin, e2 sting
 202|t0 run
-204|e1 st_recstop, e0 st_recstop
+204|e1 st_lightoff, e0 deflate
 206|t0 impact-bass-1
 208|t0 punch
 209|s shutter, t0 shutter_user
 210|s st_shuffle, t0 whoosh-short
 211|e0 shutter, e1 run, e3 st_shuffle, e2 whoosh-short
-214|s st_rec, t0 st_lightoff, t1 whoosh-short, e0 st_gate
+214|s st_wind, t0 st_lightoff, t1 whoosh-short, e0 st_gate
 216|t0 st_drum
 217|t0 ding_user
 218|s st_twinkle, c0 st_shuffle
@@ -301,7 +301,7 @@ STORY="""
 251|e0 st_gate, e1 marker, e2 click_user
 253|t0 st_lock
 254|s poof
-255|e0 st_levelup, e1 sting, e2 st_rec
+255|e0 st_levelup, e1 sting, e2 sparkle
 258|t0 st_drum, t1 st_bell
 260|t0 ding_user, t1 whoosh-short
 """

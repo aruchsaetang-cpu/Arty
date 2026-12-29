@@ -103,7 +103,7 @@ for c in cuts:
     if c['a'] in FXS:k,q=FXS[c['a']].split();t=c['s'] if k=='s' else tx[0] if k[0]=='t' else c['s']+c['ev'][int(k[1])];fx.append([round(t,3),c['e'],q])
     for q in ST.get(c['a'],'').split(', '):
         if not q:continue
-        k,snd=q.split();P={'e':[c['s']+u for u in c.get('ev',[])],'t':tx,'c':[c['s']+u for u in c.get('cut',[])]}.get(k[0]);t=c['s'] if k=='s' else P[int(k[1:])] if int(k[1:])<len(P) else None
+        k,snd=q.split();P={'e':[c['s']+u for u in c.get('ev',[])],'t':tx,'c':[c['s']+u for u in c.get('cut',[])]}.get(k[0],[]);t=c['s'] if k=='s' else c['s']+float(k[1:]) if k[0]=='@' else P[int(k[1:])] if int(k[1:])<len(P) else None
         if t is None:print('no such moment',c['a'],c['n'],q,{a:len(b) for a,b in dict(t=tx,e=c.get('ev',[]),c=c.get('cut',[])).items()});continue
         Q.append((snd,t,-3.5,min(KEEP.get(snd,1.5),c['e']-t+.12)))
     if c['n']=='Ftitle':Q.append(('impact-bass-1',c['s'],-7,1.2))
@@ -117,6 +117,7 @@ if V:
   w=wave.open(S+'voice_cut16.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(y[:int(D*SR)],-1,1)*32767).astype('<i2').tobytes());w.close()
   for c in cuts:
       if c['n']=='W':c['d']=c['clip'][:2]+'_'+hashlib.md5(y[int(c['s']*SR):int(c['e']*SR)].tobytes()+json.dumps([c['lo'],c['hi'],c['s']]).encode()).hexdigest()[:10]
+T=[[t[0],round(min(t[1],next(c['e'] for c in cuts if c['s']-1e-3<=t[0]<c['e'])-.004),3),*t[2:]] for t in T] # gone before the next shot's first frame
 json.dump(dict(fx=fx,cuts=cuts,T=T,push=push,D=D,guide=guide),open('data.json','w'),ensure_ascii=False,separators=(',',':'));json.dump([[q[0],round(q[1],3),*q[2:]] for q in E],open('sfx.json','w'))
 W=sum(c['e']-c['s'] for c in cuts if c['n']=='W');k={}
 for c in cuts:q=c['n'];q='W' if q=='W' else q[:2] if q[0]=='3' else q[0];k[q]=k.get(q,0)+c['e']-c['s']

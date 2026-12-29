@@ -57,4 +57,8 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Drawn effects on punch lines only: `FX` in `shots.py` (gloom lines, focus lines, shake, step closer).
 - The person in the opening quote stays secret until "เจ้าของร้าน": black figure (`who` in `flat.js`, cut out of the next shot) and then the `reveal` effect.
 - Picture quality: real footage and pictures are cleaned and sharpened before drawing (soft clips more, clear ones less). Prefer video over YouTube covers: the covers are the softest pictures. AI upscalers were tested on the footage and changed nothing.
-- Send the film part by part for checking (six parts, split at the chapter titles), then the whole.
+- Send the film part by part for checking, then the whole.
+- No phone record beeps (st_rec) and no footage with the phone's control panel in it: always look at the last pictures of each recording piece, that is where the panel slides in.
+- Lone clicks in the voice recording are turned down in the voice file before mixing.
+- The five gates are double doors: they open when the box comes, each with a door sound; the last "?" door stays shut.
+- The user checks the first 3 minutes before the next part is made.
