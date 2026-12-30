@@ -37,5 +37,5 @@ Also seen: the 79-baht noodle buffet is confirmed by reviews such as https://foo
 
 ## Short 2 (short2/)
 30 seconds to the owner's own script (short2/script.txt): hook question "เจ๊งได้ไง", opening year, 100 branch target, "so famous it must grow", then the 569 set as the build-up. The ending is held back: the plate stays under its lid. Earlier 20 second cut is in git history.
-Anime and meme GIFs are allowed (never emoji), found on giphy.com, kept outside git in WOLF/ska2. The voice is not recorded yet: scene lengths in build.py are guesses and edl.json is empty.
+Anime and meme GIFs are allowed (never emoji), found on giphy.com, kept outside git in WOLF/ska2. The voice is the owner's own file (outside git); scene starts in build.py and word times in main.js follow it.
 Run: `python3 build.py`, `DIR=short2 node ../short/render.js frames 0-30`, `python3 music.py music.wav loops_dir`, `python3 ../../kluea/edit/mix.py v.wav sfx_dir out.wav music.wav`.
