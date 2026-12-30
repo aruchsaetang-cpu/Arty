@@ -70,6 +70,15 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Chapter card (`S.title`): real shop picture out of focus in blue, yellow tag, white title, five gates with the box at the current one. Leave room above and below the words, Thai vowels were cut off once.
 - Texts: thinner black edge and a soft shadow.
 - Stock clips are recordings `b01`-`b04` (Pexels, credited on screen): sign turned to OPEN, cash out of a wallet, cash machine, fridge. Only where the line names the thing.
-- Music: `music.py` composes one tune per chapter and plays it with FluidR3 instruments (MIT; `apt-get install fluidsynth fluid-soundfont-gm`, `pip install mido`). `mix.py` puts it 17 dB under the voice, lower under effects. It stops on `HOLE` shots, just before a punch line.
-- Order: `build.py`, `music.py <scratch>/klm/music.wav`, `mix.py voice sounds out music`.
+- Music: `music.py` lays real recorded funk, jazz, bossa and retro bass loops (Epidemic Sound, outside git) under the parts; the user found computer-made tunes boring. `mix.py` puts it 14.5 dB under the voice, lower under effects. It stops on `HOLE` shots, just before a punch line.
+- Order: `build.py`, `music.py <scratch>/klm/music.wav <scratch>/mus`, `mix.py voice sounds out music`.
 - The user hates the calculator (`st_calc`) and paper crumple (`crumple`) sounds of the calendar scene: never use them. Number scenes get only a plain click or swoosh.
+- One sign or text = one clean sound. `build.py` prints two sounds closer than 0.6 s in one shot; a sound stops when the next one starts. No sounds with many hits inside (`marker`).
+- The user listens on a tablet: `impact-bass-1` is inaudible there, never use it as the only sound of a sign. `mix.py` counts bass little when it sets the level.
+- `bloop_user` (soft swoosh and a small bloop, sent by the user from the main reference) is the sound of the 3D number signs; the bloop lands on the sign.
+
+## Number and explaining scenes: flat collage (`cut2.js`), like the main reference
+- The user wants real video used flat plus 2D animation, not 3D blocks. Real things cut out of real footage (staff, shop front, noodles, coin piles, card boxes) drop, pop and slide in on a clean light studio; real video plays inside frames and behind the five doors; arrows, rings and crosses are drawn like a marker; labels are solid bars with a small white bar on top.
+- Coin piles are to scale with the numbers. Do not leave half the picture empty: start with the thing big in the middle, move it aside when the next one comes.
+- `has()` says which scenes are done this way; the others still use the 3D version until their part is made.
+- Cut-outs: npm `@imgly/background-removal-node` on a crop of one frame, pictures in <wolf>/kluea/cu (outside git). Coins: Pexels 8661806 (Adrian Frentescu), 30804767 (Just For Music And Film).

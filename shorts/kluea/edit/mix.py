@@ -1,6 +1,6 @@
 # voice (edl.json) + sounds (sfx.json) -> stereo wav, limiter on top.  mix.py voice.wav sfx_dir out.wav [music.wav]
 # Music: MUS dB under the voice (the refs: about 20), a little lower still while an effect plays, a little higher where nobody talks.
-# Every sound is made equally loud: its loudest 0.1 s sits 3.5 dB under the voice, highs count double and are softened, so nothing hurts the ears.
+# Every sound is made equally loud: its loudest 0.1 s sits 3.5 dB under the voice, highs count double, bass counts little (tablets and phones cannot play it) and are softened, so nothing hurts the ears.
 import json,os,sys,subprocess,numpy as np
 v,d,o,*mu=sys.argv[1:];SR=48000;D=json.load(open('data.json'))['D'];R='../../../';A=R+'.claude/skills/media-use/audio/assets/sfx/'
 LIB={'click_user':R+'shorts/aura/audio/sfx/click_user.wav',**{k:A+k+'.mp3' for k in('whoosh-short','click-soft','error','notification')}}
@@ -10,17 +10,17 @@ m=np.zeros(int(SR*(D+6)),'f4');C={};rms=lambda a:np.sqrt(np.convolve(a*a,np.ones
 def soft(a):
     F=np.fft.rfft(a,len(a)+4800);w=np.fft.rfftfreq(len(a)+4800,1/SR);return np.fft.irfft(F*10**(-7/20*np.clip(np.log2(np.maximum(w,1)/2200),0,1.6))*(w>60),len(a)+4800)[:len(a)].astype('f4')
 def loud(a):
-    F=np.fft.rfft(a,len(a)+4800);w=np.fft.rfftfreq(len(a)+4800,1/SR);return rms(np.fft.irfft(F*np.where(w>2000,2,np.where(w<150,.5,1)),len(a)+4800)[:len(a)]).max()
+    F=np.fft.rfft(a,len(a)+4800);w=np.fft.rfftfreq(len(a)+4800,1/SR);return rms(np.fft.irfft(F*np.where(w>2000,2,np.where(w<350,.35,1)),len(a)+4800)[:len(a)]).max()
 r=rms(x);VO=np.sqrt((r[r>.02]**2).mean());BED={'st_murmur','st_aircon','st_cafe','cricket','snore','choir','st_tick','typing_user','st_water','st_heart'}
 for f,t,db,mx in json.load(open('sfx.json')):
     if f not in C:C[f]=soft(rd(LIB.get(f) or f'{d}/{f}.wav'))
-    a=C[f];p=abs(a);k=int(np.argmax(p>p.max()*.05));h=min(int(np.argmax(p>p.max()*.5))-k,int(.2*SR));t-=h/SR;a=a[k:k+int(mx*SR)+h].copy() # the hit itself lands on the cut
+    a=C[f];p=abs(a);k=int(np.argmax(p>p.max()*.05));h=min(int(np.argmax(p>p.max()*.5))-k,int(.3*SR));t-=h/SR;a=a[k:k+int(mx*SR)+h].copy() # the hit itself lands on the cut
     a*=VO*10**((db-(4 if f in BED else 0))/20)/max(loud(a),1e-6);a*=min(1,.75/abs(a).max());n=min(len(a)//2,int(.2*SR));a[-n:]*=np.linspace(1,0,n);a[:96]*=np.linspace(0,1,96);i=max(0,int(t*SR));m[i:i+len(a)]+=a
 b=np.zeros(len(m),'f4');h=int(.012*SR)
 for a,e,t in json.load(open('edl.json')):s=x[int(a*SR):int(e*SR)].copy();s[:h]*=np.linspace(0,1,h);s[-h:]*=np.linspace(1,0,h);i=int(t*SR);b[i:i+len(s)]+=s
 b*=10**(-1/20)/max(abs(b).max(),1e-6);N0=int(D*SR);dry=m[:N0]+b[:N0]
 if mu:
-    MUS=-17;z=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',mu[0],'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2)[:N0].copy()
+    MUS=-14.5;z=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',mu[0],'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2)[:N0].copy()
     lv=np.sqrt((z**2).mean(1)[np.abs(z).sum(1)>1e-4].mean());z*=VO*10**(MUS/20)/lv
     env=lambda a,w:np.sqrt(np.convolve(np.add.reduceat(a*a,np.arange(0,len(a),480))/480,np.ones(w)/w,'same'))
     ev,es=env(b[:N0],60),env(m[:N0],12);g=np.where(ev<VO*.25,2.0,1.0)*np.where(es>VO*.3,.7,1.0);g=np.convolve(np.pad(g,(30,30),'edge'),np.hanning(41)/np.hanning(41).sum(),'same')[30:-30];z*=np.interp(np.arange(N0),np.arange(len(g))*480,g)[:len(z),None]

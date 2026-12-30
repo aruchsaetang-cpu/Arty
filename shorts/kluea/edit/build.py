@@ -108,6 +108,10 @@ for c in cuts:
         Q.append((snd,t,.5 if snd=='kaching' else -3.5,min(KEEP.get(snd,1.5),c['e']-t+.12)))
     if c['n']=='Ftitle':Q.append(('impact-bass-1',c['s'],-7,1.2))
 E=sorted(Q,key=lambda q:q[1])
+BED={'st_murmur','st_aircon','st_cafe','cricket','snore','choir','st_tick','typing_user','st_water','st_heart','impact-bass-1','st_gate'} # one sound at a time: a sound stops when the next one starts
+E=[q if q[0] in BED else (*q[:3],min([q[3]]+[p[1]-q[1]+.03 for p in E if p[1]-q[1]>.12])) for q in E]
+for q,p in zip(E,E[1:]):
+    if p[1]-q[1]<.6 and not {q[0],p[0]}&BED and any(c['s']-.03<=q[1] and p[1]<c['e'] for c in cuts):print('two sounds close together',round(q[1],2),q[0],p[0])
 for t,w in [(v[0],v[4]) for v in T]+[(c['s']+u,c['a']+c['n']+' sign') for c in cuts for u in c.get('ev',[])]: # every text and sign that appears must be heard
     if min(abs(q[1]-t) for q in E)>.2:print('no sound for',round(t,2),w)
 assert not {q[0] for q in E}&{'pop','st_boxdrop','thud','st_clink'}
