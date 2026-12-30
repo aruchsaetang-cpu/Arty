@@ -72,3 +72,4 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Stock clips are recordings `b01`-`b04` (Pexels, credited on screen): sign turned to OPEN, cash out of a wallet, cash machine, fridge. Only where the line names the thing.
 - Music: `music.py` composes one tune per chapter and plays it with FluidR3 instruments (MIT; `apt-get install fluidsynth fluid-soundfont-gm`, `pip install mido`). `mix.py` puts it 17 dB under the voice, lower under effects. It stops on `HOLE` shots, just before a punch line.
 - Order: `build.py`, `music.py <scratch>/klm/music.wav`, `mix.py voice sounds out music`.
+- The user hates the calculator (`st_calc`) and paper crumple (`crumple`) sounds of the calendar scene: never use them. Number scenes get only a plain click or swoosh.

@@ -189,13 +189,13 @@ STORY="""
 32|e1 marker, e2 st_coins3, e0 swipe
 35|s blink, t0 deflate
 37|e0 page, e2 impact-bass-1, e1 click_user
-40|e0 crumple, e2 st_calc, e1 click_user
-42|e0 st_calc, e1 st_count
-44|t0 boing, t1 st_calc
+40|e0 whoosh-short, e1 click_user, e2 click_user
+42|e0 whoosh-short, e1 st_count
+44|t0 boing, t1 click_user
 46|s st_cheer, t0 kaching, t1 run
 48|e1 st_coins3, e2 slidedown, e0 whoosh-short, e3 slidedown
 50|s st_applause, t0 st_scratch
-52|e0 st_calc, e1 deflate, e3 st_trombone, e2 bitfall
+52|e0 whoosh-short, e1 deflate, e3 st_trombone, e2 bitfall
 56|c0 blink
 58|t0 st_count
 59|s cricket, e0 st_slide, t0 st_count, t1 kaching
@@ -212,7 +212,7 @@ STORY="""
 76|e1 page, e2 deflate, e0 click_user
 79|s st_tick, t0 blink
 80|e0 aww
-82|e0 st_calc, e1 st_calc
+82|e0 click_user, e1 whoosh-short
 84|s st_lock
 86|t0 st_cheer, t1 aww
 87|s slideup, t0 st_scratch
@@ -241,7 +241,7 @@ STORY="""
 133|t0 deflate
 134|t0 st_buzz
 136|t0 aww
-137|t0 crumple
+137|t0 click_user
 138|t0 st_applause
 139|s correct_user, t1 st_cheer, t0 st_bell
 141|e0 kaching, e1 st_count, e2 slidedown
@@ -268,11 +268,11 @@ STORY="""
 189|s st_murmur, t0 shutter_user
 190|s cricket, t0 shutter_user
 191|t0 laugh
-192|t0 crumple
+192|t0 whoosh-short
 194|e0 st_twinkle, t0 shutter_user
 196|t0 st_scratch
 197|s st_cheer, t1 whoosh-short
-199|e0 st_calc, e1 bitcoin, e2 sting
+199|e0 click_user, e1 bitcoin, e2 sting
 202|t0 run
 204|e1 st_lightoff, e0 deflate
 206|t0 impact-bass-1
@@ -293,7 +293,7 @@ STORY="""
 234|t0 st_bell
 236|e1 st_coins3, e2 bitcoin, e0 coins
 238|t0 st_cheer
-240|t0 st_calc
+240|t0 whoosh-short
 242|t0 blink
 243|t0 sneaky
 244|e1 st_coins3, e0 whoosh_user, e2 st_coins3
