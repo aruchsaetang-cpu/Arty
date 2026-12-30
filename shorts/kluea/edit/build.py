@@ -3,7 +3,7 @@
 import json,re,sys,wave,hashlib,numpy as np
 from rapidfuzz.distance import Levenshtein
 from shots import SH,SECT,STORY,FX
-V=len(sys.argv)>1;S=sys.argv[1]+'/' if V else '';FPS=24;SR=16000;L=[l.strip() for l in open('../script_voice.txt') if l.strip()];fr=lambda t:round(t*FPS)/FPS
+PAD=0.036;V=len(sys.argv)>1;S=sys.argv[1]+'/' if V else '';FPS=24;SR=16000;L=[l.strip() for l in open('../script_voice.txt') if l.strip()];fr=lambda t:round(t*FPS)/FPS
 n=lambda s:re.sub(r'[^\wก-๙]|ๆ','',s.lower())
 A=[];t=.15;guide=[];edl=[]
 for i,l in enumerate(L):
@@ -16,11 +16,15 @@ guide=[[round(s,2),round(s+d+.25,2),l] for (s,d),l in zip(A,L)]
 if V:
     seg=sorted(json.loads(x) for k in range(3) for x in open(S+f'al{k}.txt'))
     a='';ai=[];b='';bt=[]
+    # voice left out: the recording says 'with the words...' and never says which words. Third value: pause that keeps all later cuts on whole frames
+    DROP=(358.55,360.0,PAD)
     for i,l in enumerate(L):
         for p,c in enumerate(n(l)):a+=c;ai.append((i,p))
     for j,s,e,t in seg:
         t=n(t)
-        for q,c in enumerate(t):b+=c;bt.append(s+(e-s)*q/max(len(t),1))
+        for q,c in enumerate(t):
+            v=s+(e-s)*q/max(len(t),1)
+            if not DROP[0]-.2<v<DROP[1]:b+=c;bt.append(v)
     X=[];Y=[];idx={v:i for i,v in enumerate(ai)}
     for o in Levenshtein.opcodes(a,b):
         if o.tag=='equal':
@@ -28,7 +32,7 @@ if V:
     on=np.array([s for _,s,_,_ in seg])
     def src(an): # voice time of "line" or "line:phrase", moved to the nearest speech start
         l,_,p=an.partition(':');l=int(l);q=n(L[l]).find(n(p)) if p else 0;assert q>=0,(an,L[l]);t=float(np.interp(idx[(l,q)],X,Y));d=on-t;c=d[np.abs(d).argmin()];return t+c if abs(c)<(.22 if p else .45) else t
-    w=wave.open(S+'asr/v16.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f4')/32768;h=SR//100
+    w=wave.open(S+'asr/v16.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f4')/32768;h=SR//100;x[int(DROP[0]*SR):int(DROP[1]*SR)]=0
     db=20*np.log10(np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1))+1e-7);sp=np.convolve(db>-40,np.ones(7),'same')>0
     T0=max(0,np.flatnonzero(sp)[0]/100-.06);T1=min(len(x)/SR,np.flatnonzero(sp)[-1]/100+.15);sect=[src(str(i)) for i in SECT];line=[src(str(i)) for i in range(len(L))];gaps=[];s=None
     for i in range(int(T0*100),len(sp)):
@@ -39,7 +43,7 @@ if V:
     edl=[];cur=T0;out=.1;M=[(T0,out)]
     for g0,g1 in gaps: # short pauses stay, long ones are cut
         near=lambda A:min(abs(g1-v) for v in A)<.25
-        keep=min(g1-g0,.16 if near(sect) else .07 if near(line) else .05);c0=g0+keep*.4;c1=g1-keep*.6
+        keep=min(g1-g0,.16 if near(sect) else .07 if near(line) else .05)+(DROP[2] if g0<DROP[0]<g1 else 0);c0=g0+keep*.4;c1=g1-keep*.6
         if c0-cur>.05:edl.append([cur,c0,out]);out+=c0-cur;M+=[(c0,out),(c1,out)];cur=c1
     edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+.5)*FPS)/FPS
     mx,my=zip(*M);f=lambda t:float(np.interp(t,mx,my));tm=lambda an:f(src(an));
@@ -119,7 +123,7 @@ for c in cuts:
 Q=out
 # The user's own four sounds carry the whole clip: bloop on number and drawing scenes, swoosh, click and camera shutter by turns on everything else. Only the cash register (key money moments) and the doors are kept besides.
 Q.sort(key=lambda q:q[1]);tn=0
-WORDS={'still','want','choice','full','drawer','kick','much','lift','why','buyon'} # scenes with words, not numbers: the other three take turns, so the bloop does not get boring
+WORDS={'still','want','choice','full','drawer','kick','much','lift','why','buyon','invest','cam','lost','dunno','twoshops','watch','studio','wait','stop','wall','fans','night','plan','member0','have','pockets','fake','ask','other','copy','notsame','three','you','follow'} # scenes with words, not numbers: the other three take turns, so the bloop does not get boring
 for i,(f,t,g,mx) in enumerate(Q):
     if f in('kaching','st_gate'):continue
     c=next(c for c in cuts if c['s']-.001<=t<c['e'])
