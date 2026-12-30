@@ -84,3 +84,4 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Cut-outs: npm `@imgly/background-removal-node` on a crop of one frame, pictures in <wolf>/kluea/cu (outside git). Coins: Pexels 8661806 (Adrian Frentescu), 30804767 (Just For Music And Film).
 - One text or sign = one sound, enforced in `build.py`: no crowd noise, cheer or camera click next to a text that already has its own sound. No deflating balloon, falling game tone or trombone under numbers; the soft bloop is the number sound.
 - Joke sounds are banned in `build.py` (balloon, trombone, groan, falling or jumping game tones, boing, cow, snore, sneaky): the user hears them as strange. Use the soft bloop, swoosh, click, shutter, stamp, bell, cash.
+- Main sounds (owner's choice): only their own bloop, swoosh and click, set at the end of the sound plan in `build.py` whatever STORY names; plus the cash register at key money moments and the doors. No stings, gasps, bells or shutters.
