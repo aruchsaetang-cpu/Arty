@@ -1,17 +1,16 @@
 // guyknid Short, 1080x1920: same flat collage as the SKA short. Pictures and video frames come from outside git (WOLF).
 const c=document.getElementById('c'),x=c.getContext('2d'),D=await(await fetch('data.json')).json(),A={},P={};
-const LEN={"rec/r01": 482, "rec/r02": 321, "rec/r03": 167, "rec/r04": 169, "rec/r05": 230, "rec/r06": 186, "rec/r07": 188, "rec/r08": 135, "rec/r09": 301, "rec/r10": 194, "rec/r11": 309, "rec/r12": 164, "rec/r13": 321, "rec/r14": 267, "rec/r15": 222, "rec/r16": 196, "rec/r17": 293, "rec/r18": 146, "rec/r19": 182, "rec/r20": 137, "rec/r21": 273, "rec/r22": 340, "rec/r23": 414, "rec/r24": 89, "rec/r25": 62, "rec/r26": 39, "rec/r27": 250},GIF={"spark": ["a_spark4", 25], "nod": ["a_nod8", 30], "shock": ["a_shock3", 25]};
+const LEN=await(await fetch('lens.json')).json(),GIF={"spark": ["a_spark4", 25], "nod": ["a_nod8", 30], "shock": ["a_shock3", 25]};
 const load=u=>new Promise((r,e)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>e(new Error(u));i.src=u});
-await Promise.all([['shop','cu/shop.jpg'],['who','who_c.png'],['owner','cu/owner.png'],['visit','visit.jpg'],['front','front.jpg'],['o1b','o1b.jpg'],['coin','cu/s2.png'],['inside','inside.jpg'],['cover','cover_full.jpg']].map(async([k,u])=>A[k]=await load('/wolf/kluea/'+u)));
+await Promise.all([['shop','cu/shop.jpg'],['who','who_c.png'],['owner','cu/owner.png'],['coin','cu/s2.png'],['inside','inside.jpg'],['cover','cover_full.jpg']].map(async([k,u])=>A[k]=await load('/wolf/kluea/'+u)));
 await Promise.all(['700 40px K','700 40px M'].map(f=>document.fonts.load(f,'กA1')));
 const INK='#1d2230',RED='#c4202f',GRN='#14854c',BLU='#1f3f9e',YEL='#fdc220',GRY='#7d828e',cl=v=>Math.max(0,Math.min(1,v)),p=(k,a,d)=>cl((k-a)/d),out=v=>1-(1-v)**3,io=v=>v*v*(3-2*v),back=v=>v<=0?0:1+2.2*(v-1)**3+1.2*(v-1)**2,lerp=(a,b,v)=>a+(b-a)*v,rnd=n=>{const s=Math.sin(n*127.1+3)*43758.5;return s-Math.floor(s)};
 const at=(X,Y,r,s,f)=>{x.save();x.translate(X,Y);x.rotate(r||0);x.scale(s,s);f();x.restore()},sh=(b,y,C='#0005')=>{x.shadowColor=C;x.shadowBlur=b;x.shadowOffsetY=y},T=(s,X,Y,z,C=INK,a='center',f='M')=>{x.font=`700 ${z}px ${f}`;x.textAlign=a;x.fillStyle=C;x.fillText(s,X,Y)};
 const bg=(fl=0)=>{let g=x.createRadialGradient(540,800,100,540,900,1250);g.addColorStop(0,'#fff');g.addColorStop(1,'#e4ddcd');x.fillStyle=g;x.fillRect(0,0,1080,1920);if(fl){g=x.createLinearGradient(0,fl,0,1920);g.addColorStop(0,'#d9d0bb');g.addColorStop(1,'#ebe4d4');x.fillStyle=g;x.fillRect(0,fl,1080,1920-fl)}},foot=(X,Y,w,o=.3)=>{x.save();x.translate(X,Y);x.scale(1,.12);const g=x.createRadialGradient(0,0,0,0,0,w*.6);g.addColorStop(0,`rgba(0,0,0,${o})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,w*.6,0,7);x.fill();x.restore()};
 const cover=(i,W,H,fx=.5,fy=.5)=>{const s=Math.max(W/i.width,H/i.height),w=W/s,h=H/s;x.drawImage(i,(i.width-w)*fx,(i.height-h)*fy,w,h,-W/2,-H/2,W,H)},win=(i,W,H,b=14,fx,fy)=>{x.save();sh(36,18);x.fillStyle='#fff';x.fillRect(-W/2-b,-H/2-b,W+2*b,H+2*b);x.restore();if(i)cover(i,W,H,fx,fy)};
-const clip=(n,k,a=0)=>P[`/wolf/kluea/${n}/${String(Math.min(LEN[n],Math.max(1,Math.floor((a+Math.max(0,k))*24)+1))).padStart(4,'0')}.jpg`];
-// two windows: top and bottom, the subtitle keeps the gap between them. They slide in from the sides, no zoom.
-const TOP=[540,515,1040,770],BOT=[540,1485,1040,790];
-const put=(img,[X,Y,W,H],k,dir=1,fx=.5,fy=.5,t=0)=>{if(k<t)return;const v=out(p(k,t-.1,.3));at(X+(1-v)*1100*dir,Y,.012*dir,1,()=>win(img,W,H,14,fx,fy))};
+// one picture fills the whole screen (crops: shots.json, made by prep.py); t = when it starts inside the scene
+const full=(n,k,t=0)=>x.drawImage(P[`/wolf/kluea/sh/${n}/${String(Math.min(LEN[n],Math.floor(Math.max(0,k-t)*24+.01)+1)).padStart(4,'0')}.jpg`],0,0,1080,1920);
+const seq=(k,L)=>{const q=L.filter(q=>k>=q[1]-1e-3).at(-1);full(q[0],k,q[1])};
 const gif=(n,k,X,Y,w,h,t=.3,r=.04)=>{const q=back(p(k,t,.28));if(q>0){const[d,l]=GIF[n];at(X,Y,r,q,()=>win(P[`/wolf/ska2/${d}/${String(Math.floor(Math.max(0,k-t)*24)%l+1).padStart(4,'0')}.jpg`],w,h,12))}};
 const cut=(n,X,Y,w,k,t=0)=>{const q=back(p(k,t-.05,.3));if(q>0)at(X,Y,0,lerp(.7,1,q),()=>{const i=A[n],h=w*i.height/i.width;x.save();sh(46,10,'#0008');x.drawImage(i,-w/2,-h,w,h);x.restore()})};
 const tag=()=>{x.font='700 30px K';const s='ภาพ: YouTube กาย หงิด',w=x.measureText(s).width+28;x.fillStyle='#000a';x.fillRect(24,24,w,46);T(s,38,57,30,'#fff','left','K')};
@@ -19,17 +18,18 @@ const front=(k,g)=>{const I=A.shop,h=1920,w=I.width*h/I.height;x.save();x.filter
 const S={
  hook(k){front(k,.75);cut('who',540,1930,820,k,0);tag()},
  owner(k){front(k,0);cut('owner',540,1935,1500,k);gif('spark',k,540,450,760,570,.55,-.02);tag()},
- shop(k){bg();put(A.front,TOP,k,-1,.62);put(A.o1b,BOT,k,1,.36);tag()},
- game(k){bg();if(k<D.cue.tcg){put(clip('rec/r15',k,6),TOP,k,-1);put(clip('rec/r16',k,.3),BOT,k,1,.35)}else{put(clip('rec/r17',k-D.cue.tcg,8.6),TOP,k,1,.35,.5,D.cue.tcg);put(clip('rec/r18',k-D.cue.tcg,1),BOT,k,-1,.35,.5,D.cue.tcg)}tag()},
- first(k){bg();put(clip('rec/r11',k,1),TOP,k,-1,.62);put(clip('rec/r09',k,2),BOT,k,1);tag()},
- queue(k){bg();put(clip('rec/r07',k,.5),TOP,k,1);put(clip('rec/r05',k,1),BOT,k,-1,.6);tag()},
- many(k){bg();put(clip('rec/r10',k,.2),TOP,k,-1,.4);gif('nod',k,540,1485,1000,760,.75,.015);if(k<.8)put(clip('rec/r12',k,.5),BOT,k,1,.4);for(let i=0;i<9;i++){const v=back(p(k,D.cue.profit+i*.04,.3));if(v>0)at(80+i*115,1900,0,v,()=>{const c=A.coin,h=150*c.height/c.width;x.drawImage(c,-75,-h,150,h)})}tag()},
- books(k){bg();put(clip('rec/r24',k,.1),TOP,k,-1,.3);if(k<D.cue.shock)put(clip('rec/r26',k,0),BOT,k,1,.45);else gif('shock',k,540,1485,800,800,D.cue.shock,.02);tag()},
+ shop(k){seq(k,CUT.shop);tag()},
+ game(k){seq(k,CUT.game);tag()},
+ first(k){seq(k,CUT.first);tag()},
+ queue(k){seq(k,CUT.queue);tag()},
+ many(k){seq(k,CUT.many);gif('nod',k,540,1450,700,500,D.cue.profit+.02,.02);for(let i=0;i<9;i++){const v=back(p(k,D.cue.profit+.1+i*.04,.3));if(v>0)at(76+i*116,1905,0,v,()=>{const c=A.coin,h=170*c.height/c.width;x.drawImage(c,-85,-h,170,h)})}tag()},
+ books(k){seq(k,CUT.books);gif('shock',k,540,1520,680,680,D.cue.shock+.45,.02);tag()},
  why(k){x.save();x.filter='grayscale(1) brightness(.55)';at(540,960,0,1,()=>cover(A.inside,1080,1920,.55));x.restore();cut('who',540,1930,820,k,0);tag()},
- stop(k){bg();put(A.cover,[540,540,1040,585],k,-1);put(clip('rec/r08',k,1),BOT,k,1,.45);{const v=back(p(k,.95,.35));if(v>0)at(540,1180,0,v*(1+.03*Math.sin(k*7)),()=>{x.save();sh(26,12);x.fillStyle=RED;x.beginPath();x.roundRect(-190,-58,380,116,58);x.fill();x.restore();x.fillStyle='#fff';x.beginPath();x.moveTo(-130,-30);x.lineTo(-130,30);x.lineTo(-80,0);x.fill();T('ดูเลย',40,26,76,'#fff')})}tag()}
+ // only the owner's cover of the full clip; the same cover, out of focus, fills the rest of the screen
+ stop(k){const I=A.cover,q=out(p(k,-.05,.35));x.save();x.filter='blur(38px) brightness(.6)';at(540,960,0,1.1,()=>cover(I,1080,1920));x.restore();at(540,570,0,lerp(1.1,1,q),()=>{x.save();sh(50,16,'#000c');x.fillRect(-540,-304,1080,608);x.restore();x.drawImage(I,-540,-304,1080,608)})}
 };
-const NEED={owner:['spark'],game:[['rec/r15',6,2.6],['rec/r16',.3,2.6],['rec/r17',8.6,2.7],['rec/r18',1,2.6]],first:[['rec/r11',1,2.9],['rec/r09',2,2.9]],queue:[['rec/r07',.5,3.1],['rec/r05',1,3.1]],many:[['rec/r10',.2,4.3],['rec/r12',.5,1.3],'nod'],books:[['rec/r24',.1,4.5],['rec/r26',0,3.1],'shock'],stop:[['rec/r08',1,2.7]]};
+const CUT=D.cut,NEED={owner:['spark'],many:['nod'],books:['shock']};
 // subtitle of the spoken words, always on the same line in the middle; the word being said is yellow (times: subs.json)
 const SUB=await(await fetch('subs.json')).json(),sub=t=>{const q=SUB.find(q=>t>=q[1][0]-.02&&t<q[0]);if(!q)return;const W=q.slice(1);let z=112;const w=()=>{x.font=`700 ${z}px M`;return W.map(a=>x.measureText(a[1]).width)};let m=w(),n=m.reduce((a,b)=>a+b);if(n>980){z*=980/n;m=w();n=m.reduce((a,b)=>a+b)}const e=out(p(t,q[1][0]-.06,.16));at(540,985,0,lerp(.85,1,e),()=>{x.lineJoin='round';let X=-n/2;x.save();sh(16,8,'#0008');x.strokeStyle=INK;x.lineWidth=26;x.textAlign='left';W.forEach((a,i)=>{x.strokeText(a[1],X,0);X+=m[i]});x.restore();X=-n/2;W.forEach((a,i)=>{const on=t>=a[0]-.02&&(i+1>=W.length||t<W[i+1][0]-.02);T(a[1],X,0,z,on?YEL:'#fff','left');X+=m[i]})})};
-window.renderAt=async t=>{t=Math.min(t,D.D-1e-3);const[n,s,e]=D.sc.find(q=>t>=q[1]-1e-6&&t<q[2])||D.sc.at(-1);const L=[],f=(d,i)=>`/wolf/${d}/${String(i).padStart(4,'0')}.jpg`;for(const m of NEED[n]||[]){if(typeof m==='string'){const[d,l]=GIF[m];for(let i=1;i<=l;i++)L.push(f('ska2/'+d,i))}else{const[c,a,d]=m;for(let i=Math.floor(a*24)+1;i<=Math.min(LEN[c],Math.ceil((a+d)*24)+1);i++)L.push(f('kluea/'+c,i))}}for(const u in P)if(!L.includes(u))delete P[u];await Promise.all(L.filter(u=>!P[u]).map(async u=>P[u]=await load(u)));x.setTransform(1,0,0,1,0,0);x.imageSmoothingQuality='high';x.globalAlpha=1;S[n](t-s);sub(t)};
+window.renderAt=async t=>{t=Math.min(t,D.D-1e-3);const[n,s,e]=D.sc.find(q=>t>=q[1]-1e-6&&t<q[2])||D.sc.at(-1);const L=[],f=(d,i)=>`/wolf/${d}/${String(i).padStart(4,'0')}.jpg`;for(const m of NEED[n]||[]){const[d,l]=GIF[m];for(let i=1;i<=l;i++)L.push(f('ska2/'+d,i))}for(const[c]of CUT[n]||[])for(let i=1;i<=LEN[c];i++)L.push(f('kluea/sh/'+c,i));for(const u in P)if(!L.includes(u))delete P[u];await Promise.all(L.filter(u=>!P[u]).map(async u=>P[u]=await load(u)));x.setTransform(1,0,0,1,0,0);x.imageSmoothingQuality='high';x.globalAlpha=1;S[n](t-s);sub(t)};
 await renderAt(0);window.ready=1;

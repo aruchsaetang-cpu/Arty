@@ -90,7 +90,7 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - 3:03 to 6:14 is flat too (`cut2.js`: ten, fade, days, still, want, order, buyon, resale, queue, choice, open, tables, four, full, drawer, kick, tour, much, versus, lift, why). Real people are never shown as made-up customers; those are plain drawn figures (`man`). Label bars grow when Thai marks stand high.
 
 ## Short (`short/`, about 24 s, 1080x1920)
-- Same standard as `shorts/ska/short2`: one subtitle, word by word, in the middle; two picture windows above and below it; no labels; one serious song (Rynos Theme); black figure in the hook, owner revealed on the second line; ending held back.
+- Same standard as `shorts/ska/short2`: one subtitle, word by word, in the middle; one picture fills the whole screen (`shots.json` + `prep.py`), never two halves; no labels; one serious song (Rynos Theme); black figure in the hook, owner revealed on the second line; ending held back.
 - `build.py` holds the word times of the owner's voice file and shortens its long silences (`CUTS`). Render with `../../ska/short/render.js`, `DIR=../kluea/short`.
-- The last scene shows the owner's own cover of the full clip.
+- The last scene shows only the owner's cover of the full clip, no button or other pictures.
 - Files over about 300 MB may not open in the app: send the long film in parts of about 140 MB.

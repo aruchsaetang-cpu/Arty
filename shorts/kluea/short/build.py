@@ -28,8 +28,14 @@ for i,(n,p) in enumerate(ph):
     SUB.append(row)
 g=[l for l in SUB];gk=lambda s,w:round(next(x[0] for l in SUB for x in l[1:] if x[1].startswith(w))-at[s],2)
 CUE=dict(name=gk('owner','กายหงิด'),tcg=gk('game','ของเขา'),profit=gk('many','ยังไง'),shock=gk('books','ทำให้ผู้ชม'))
-SND=[('hook',.05,'whoosh_user'),('owner',0,'shutter_user'),('owner',.55,'bloop_user'),('shop',0,'whoosh_user'),('game',0,'click_user'),('game',CUE['tcg'],'whoosh_user'),('first',0,'shutter_user'),('queue',0,'whoosh_user'),('many',0,'shutter_user'),('many',CUE['profit'],'kaching'),('books',0,'click_user'),('books',CUE['shock'],'bloop_user'),('why',0,'whoosh_user'),('stop',0,'shutter_user'),('stop',1.0,'click_user')]
+CUT=dict(shop=[['box',0],['in',gk('shop','เกลือ')]],game=[['gamer',0],['g1',CUE['tcg']],['g2',round(CUE['tcg']+1.25,2)]],first=[['day',0],['table',gk('first','เป็น')]],
+ queue=[['crowd',0]],many=[['full',0],['laugh',gk('many','คนแน่น')],['flower',CUE['profit']]],books=[['talk',0],['cry',CUE['shock']]])
+# one sound per picture change, taking turns; the cash register only on the profit line
+SND=[('hook',.05,'whoosh_user'),('owner',0,'shutter_user'),('owner',.55,'bloop_user'),('stop',0,'shutter_user'),('why',0,'whoosh_user'),('books',round(CUE['shock']+.45,2),'bloop_user')]
+V=['whoosh_user','click_user','shutter_user'];n=0
+for s in CUT:
+    for c,o in CUT[s]:SND.append((s,o,'kaching' if c=='flower' else V[n%3]));n+=1
 E1=[0]+[b for a,b in CUTS];E2=[a for a,b in CUTS]+[END]
 json.dump([[a,b,to(a+1e-6)] for a,b in zip(E1,E2)],open('edl.json','w'))
 json.dump(SUB,open('subs.json','w'),ensure_ascii=False);json.dump([[f,round(at[s]+o,3),-5,1.6] for s,o,f in SND],open('sfx.json','w'))
-json.dump(dict(D=D,at=at,sc=SC,cue=CUE,cuts=[]),open('data.json','w'));print('D',D,SC,CUE);print(SUB)
+json.dump(dict(D=D,at=at,sc=SC,cue=CUE,cut=CUT,cuts=[]),open('data.json','w'));print('D',D,SC,CUE);print(SUB)
