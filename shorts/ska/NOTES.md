@@ -36,6 +36,6 @@ Pexels: grillA, potA, nightA, nightB (Pete Miller Portraits); empty1, table (Pav
 Also seen: the 79-baht noodle buffet is confirmed by reviews such as https://food.trueid.net/detail/29VrKBjBRYr9 ; branch 2 sign reads "SKA หมูกะทะ by EPIC TIME".
 
 ## Short 2 (short2/)
-New flat collage look and sound standard, no wolf. Hook of the long clip, then the pork mountain; the real plate stays under a lid and the end card says "ติดตามต่อคลิปเต็ม" (owner's wish: build up, do not reveal). The owner of the shop stays a black shape, the shop sign is covered.
-Reactions are real meme GIFs (owner's wish: never emoji), found on giphy.com, kept outside git in WOLF/ska2/m_*: travolta2, cry1, math5, shock5, shock2, drool1, hungry5, mind2, pop3 and the owner's own Pikachu.
-Run: `python3 build.py`, `DIR=short2 node ../short/render.js frames 0-60`, `python3 music.py music.wav loops_dir`, `python3 ../../kluea/edit/mix.py v.wav sfx_dir out.wav music.wav`.
+20 seconds, flat collage look and sound standard, no wolf. The owner's wishes: name บี้ เดอะสกา from the first frame, sharp real pictures (his shop, two photos of him, news covers, the real menu), few and small meme GIFs, never emoji, and hold the ending back: the real plate stays under a lid, then "ติดตามต่อคลิปเต็ม".
+Pictures stay outside git (WOLF/ska, WOLF/ska2: owner.png and owner2.png are cut out of the review and opening covers; GIFs from giphy.com).
+Run: `python3 build.py`, `DIR=short2 node ../short/render.js frames 0-20`, `python3 music.py music.wav loops_dir`, `python3 ../../kluea/edit/mix.py v.wav sfx_dir out.wav music.wav`.
