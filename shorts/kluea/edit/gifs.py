@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw,ImageFilter
 AT={'24':('m_shock5',280,590,360,-4),'32':('m_math5',300,420,370,-4),'59':('m_mind2',1650,430,400,4),'86':('m_cry1',1630,650,400,4),'93':('m_travolta2',1650,810,300,4),
     '141':('a_nod8',960,200,290,-3),'149':('a_panic2',1640,810,290,4),'158':('pika',300,620,430,-5),'171':('a_spark4',1340,870,330,3),'185':('m_shock2',340,480,430,-4),
     '196':('a_jaw6',330,430,370,-4),'216':('a_shock3',320,660,400,-4),'227':('m_pop3',290,700,400,-4),'236':('m_drool1',260,430,360,-4)}
-LATE={'59':5.2}  # seconds into the scene, where the default start would cover somebody
+LATE={'59':5.2,'141':7.5}  # seconds into the scene, where the default start would cover somebody
 src,gdir,out=sys.argv[1:4];test=len(sys.argv)>4;FPS=24;cuts={c['a']:c for c in json.load(open('data.json'))['cuts']}
 os.makedirs(out,exist_ok=True);G={}
 def card(n,i,w,rot,scale):
