@@ -15,7 +15,7 @@ SH=[
 ("5:ของเต็ม","V",dict(v=[('r22', 100, 150)],t=[L("5:ของเต็ม","ในร้านจริง","ของ<i>เต็มชั้น</i>")])),
 ("5:คนรู้จัก","V",dict(v=[('r11', 100, 176)],t=[L("5:คนรู้จัก","คนรู้จัก","<i>ทั้งประเทศ</i>")])),
 ("6","V",dict(v=[('r01', 81, 185)],t=[B("6:ยังไง","เจ้าของบอกเองว่า","เปิดร้านแบบนี้<br><i>ยังไงก็รอดยาก</i>")])),
-("7","K",dict(i="2753",t=[B("7:เปิดทำไม","ถ้ารู้อยู่แล้ว","<i>เปิดทำไม?</i>")])),
+("7","V",dict(v=[("b01",8,60)],t=[B("7:เปิดทำไม","ถ้ารู้อยู่แล้ว","<i>เปิดทำไม?</i>")])),
 ("8","V",dict(v=[('r13', 205, 250)],t=[L("8","คำตอบไม่ได้อยู่ที่","การ์ดใบละ<i>แสน</i>")])),
 ("9","3Dbox",dict(t=[D("9:กล่อง","มันอยู่ใน","กล่อง<i>ธรรมดา ๆ</i> กล่องนี้")],s=[("9:กล่อง","thud",-12)])),
 ("10","3Dxgates",dict(ev=["10","11"],s=pops(["10","10:เข้าร้าน","10:จนถึง"]))),
@@ -45,15 +45,16 @@ SH=[
 ("50","V",dict(v=[('r14', 138, 258)],t=[B("51:คือ","30,000 คือยอดขาย","<i>ไม่ใช่กำไร</i>")])),
 ("52","3Dxgap",dict(ev=["52","53:เหลือ","54:เกือบ","55:ยังขาด"],s=[*pops(["53:เหลือ","54:เกือบ"]),("55:ยังขาด","error",-18)])),
 ("56","V",dict(v=[('r02', 80, 200)],t=[B("57:ยอดขาย","ยอดขายหลักหมื่น","ไม่ได้แปลว่า<i>รอด</i>")])),
-("58","K",dict(i="1f45b",t=[B("58:เงิน","ยังไม่นับ","เงินที่ต้อง<br><i>ควักก่อน</i>")])),
+("58","V",dict(v=[("b02",1,60)],t=[B("58:เงิน","ยังไม่นับ","เงินที่ต้อง<br><i>ควักก่อน</i>")])),
 ("59","3Dshelf",dict(p="fill",ev=["60:สมมติ"],t=[D("60:สาม","สมมติ มีของบนชั้น","<i>300</i> กล่อง"),D("61:ห้า","สมมติ กล่องละ 1,700","= <i>510,000</i> บาท")],s=[("60:สมมติ","swipe",-20),("61:ห้า","kaching",-17)])),
-("62","V",dict(v=[('r22', 1, 99), ('r22', 157, 192)],t=[B("62:ไม่ได้","เงินห้าแสนกว่า","ไม่ได้อยู่ใน<i>ธนาคาร</i>"),B("63","","มัน<i>นอนอยู่บนชั้น</i>")])),
+("62","V",dict(v=[('b03', 1, 70), ('r22', 28, 95)],t=[B("62:ไม่ได้","เงินห้าแสนกว่า","ไม่ได้อยู่ใน<i>ธนาคาร</i>"),B("63","","มัน<i>นอนอยู่บนชั้น</i>")])),
 ("64","V",dict(v=[("r20",62,128)],t=[L("64:ไม่ขาย","แล้วทำไม","ไม่ขาย<i>แพงขึ้น</i>?")])),
 ("65","3Dxphone",dict(ev=["65:เหมือน","66:หยิบ","66:ร้านไหน"],s=[*pops(["65:เหมือน"]),("66:หยิบ","click-soft",-14),("66:ร้านไหน","notification",-20)])),
 ("67","Vnoodle",dict(t=[L("67","ขายก๋วยเตี๋ยว","น้ำซุปเรา<i>ไม่เหมือนใคร</i>")])),
 ("68","3Dxnoodle",dict(ev=["68","68"],s=pops(["68"]))),
 ("69","Ftitle",dict(p="ด่านที่ 2|กล่องนอนอยู่บนชั้น",s=[("69","thud",-9)])),
-("70","3Dxexpiry",dict(ev=["70","71"],s=pops(["70","71"]))),
+("70","V",dict(v=[("b04",1,70)],t=[])),
+("70:เขียน","3Dxexpiry",dict(ev=["70:เขียน","71"],s=pops(["70:เขียน","71"]))),
 ("72","3Dxset",dict(ev=["72","73:ราคา","74:ราคา"],s=[("72","pop",-19),("73:ราคา","swipe",-21),("74:ราคา","swipe",-19)])),
 ("75","3Dxdrop",dict(ev=['75:ราคา'],t=[])),
 ("76","3Dxten",dict(ev=["76","77:แต่","78"],s=[*pops(["76","77:แต่"]),("78","error",-19)])),
@@ -167,15 +168,15 @@ STORY="""
 5:คนรู้จัก|s shutter
 6|t0 slidedown
 7|t0 st_scratch
-8|s choir, t0 kaching
+8|s choir, t0 sparkle
 9|t0 poof
-10|e0 whoosh-short, @0.80 st_gate, @2.14 st_gate, @3.11 st_gate, @4.06 st_gate, e1 kaching, @5.87 st_lock
+10|e0 whoosh-short, @0.80 st_gate, @2.14 st_gate, @3.11 st_gate, @4.06 st_gate, e1 st_coins3, @5.87 st_lock
 12|t0 correct_user, t1 stamp
-15|e1 kaching, e0 click_user
+15|e1 stamp, e0 click_user
 17|e0 stamp, e1 stamp
 19|s fanfare
 20|s st_select, t0 st_levelup
-21|t0 kaching, t1 kaching
+21|t0 click_user, t1 kaching
 22|t0 st_levelup
 23|t0 st_boxopen
 24|e0 st_coins3, @0.15 kaching
@@ -185,32 +186,33 @@ STORY="""
 29|s bitfall, t0 rewind
 30|t0 st_buzz
 31|s st_bell
-32|e1 kaching, e2 st_coins3, e0 kaching
-35|s blink, t0 kaching
-37|e0 kaching, e2 impact-bass-1, e1 kaching, e2 kaching
-40|e0 crumple, e2 kaching, e1 click_user
+32|e1 marker, e2 st_coins3, e0 swipe
+35|s blink, t0 deflate
+37|e0 page, e2 impact-bass-1, e1 click_user
+40|e0 crumple, e2 st_calc, e1 click_user
 42|e0 st_calc, e1 st_count
 44|t0 boing, t1 st_calc
 46|s st_cheer, t0 kaching, t1 run
-48|e1 kaching, e2 kaching, e0 kaching, e3 st_coins3
-50|s st_applause, t0 kaching
-52|e0 kaching, e1 kaching, e3 st_trombone, e2 kaching
-56|c0 blink, t0 kaching
-58|t0 kaching
+48|e1 st_coins3, e2 slidedown, e0 whoosh-short, e3 slidedown
+50|s st_applause, t0 st_scratch
+52|e0 st_calc, e1 deflate, e3 st_trombone, e2 bitfall
+56|c0 blink
+58|t0 st_count
 59|s cricket, e0 st_slide, t0 st_count, t1 kaching
-62|t0 kaching, t1 snore
+62|t0 st_lock, t1 snore
 64|s boing
 65|e1 click-soft, e2 notification, e0 st_select
 67|s st_water, t0 swipe
 68|e1 st_boxopen, e0 swipe
 69|s snore
-70|e0 cow, e1 sneaky
+70|s st_boxopen
+70:เขียน|e0 cow, e1 sneaky
 72|e0 st_twinkle, e2 slideup, e1 st_wrapper
 75|s slidedown, e0 gasp
-76|e1 kaching, e2 deflate, e0 click_user, @1.79 kaching
+76|e1 page, e2 deflate, e0 click_user
 79|s st_tick, t0 blink
-80|e0 kaching
-82|e0 kaching, e1 st_calc
+80|e0 aww
+82|e0 st_calc, e1 st_calc
 84|s st_lock
 86|t0 st_cheer, t1 aww
 87|s slideup, t0 st_scratch
@@ -223,28 +225,28 @@ STORY="""
 102|s st_wrapper
 103|t0 blink
 105|s st_wrapper
-106|s kaching
+106|s click_user
 107|s st_wrapper, t0 st_drum
 108|s gasp, t0 laugh
 110|t0 clap1
 112|c0 st_drum, t0 st_trombone, t1 st_groan
-114|e1 st_wrapper, e2 slidedown, e0 kaching, @5.88 kaching
+114|e1 st_wrapper, e2 slidedown, e0 st_boxopen
 117|s st_twinkle, t0 boing
-120|s st_cheer, t1 kaching
+120|s st_cheer, c0 kaching, t1 st_coins3
 122|s st_shuffle
 123|e0 st_shuffle, e1 ding_user, t0 st_count
 126|t0 kaching
-127|e0 st_bell, e2 bitcoin, e1 st_water, e3 kaching, @2.77 kaching
+127|e0 st_bell, e2 bitcoin, e1 st_water, e3 st_tick
 131|s st_aircon
 133|t0 deflate
 134|t0 st_buzz
 136|t0 aww
 137|t0 crumple
-138|t0 kaching
+138|t0 st_applause
 139|s correct_user, t1 st_cheer, t0 st_bell
-141|e0 kaching, e1 st_count, e2 kaching
+141|e0 kaching, e1 st_count, e2 slidedown
 144|t0 clap1
-145|e0 kaching, e1 impact-bass-1, e1 kaching
+145|e0 st_coins3, e1 impact-bass-1
 147|t0 st_bell
 149|e0 poof, t0 poof
 151|e0 st_gate, e0 stamp, e1 st_gate, e1 stamp, e2 st_gate, e2 stamp, e3 st_gate, e3 st_buzz
@@ -252,7 +254,7 @@ STORY="""
 158|t0 st_scratch
 160|s rewind, t0 rewind
 162|t0 st_bell
-163|s st_coins3, t0 kaching, t1 st_shuffle
+163|s st_coins3, t0 st_shuffle, t1 st_shuffle
 165|e0 marker, e3 st_applause, e1 capfall, e2 whoosh-short
 169|t0 marker
 171|e0 st_select, e1 kaching
@@ -260,7 +262,7 @@ STORY="""
 176|t0 punch
 178|s st_wrapper, t1 shutter_user
 180|t0 st_applause
-181|e1 kaching, e2 kaching, e0 mouse_user, @0.20 kaching
+181|e1 kaching, e2 st_count, e0 mouse_user
 185|t0 boing
 187|e0 st_bell, e2 whoosh_user, e1 click_user
 189|s st_murmur, t0 shutter_user
@@ -270,7 +272,7 @@ STORY="""
 194|e0 st_twinkle, t0 shutter_user
 196|t0 st_scratch
 197|s st_cheer, t1 whoosh-short
-199|e0 kaching, e1 bitcoin, e2 sting
+199|e0 st_calc, e1 bitcoin, e2 sting
 202|t0 run
 204|e1 st_lightoff, e0 deflate
 206|t0 impact-bass-1
@@ -282,14 +284,14 @@ STORY="""
 216|t0 st_drum
 217|t0 ding_user
 218|s st_twinkle, c0 st_shuffle
-220|e0 st_count, e1 st_coins3, e2 kaching, @1.25 kaching, @4.33 kaching
+220|e0 st_count, e1 st_coins3, e2 kaching
 223|t0 correct_user
 225|t0 blink, c1 notification
 227|t0 ding_user
 228|e0 marker, e1 marker, e2 marker, e3 st_buzz
-231|e0 kaching, e1 kaching, e2 correct_user
+231|e0 page, e1 kaching, e2 correct_user
 234|t0 st_bell
-236|e1 kaching, e2 kaching, e0 coins
+236|e1 st_coins3, e2 bitcoin, e0 coins
 238|t0 st_cheer
 240|t0 st_calc
 242|t0 blink
@@ -297,7 +299,7 @@ STORY="""
 244|e1 st_coins3, e0 whoosh_user, e2 st_coins3
 246|s st_cafe, t0 stamp, t1 st_gate
 248|t0 st_trombone
-249|s st_murmur, t0 kaching
+249|s st_murmur, t0 whoosh-short
 251|e0 st_gate, e1 marker, e2 click_user
 253|t0 st_lock
 254|s poof
@@ -317,7 +319,6 @@ FX="""
 44|t0 punch
 46|t0 burst
 50|t0 gloom
-62|t0 gloom
 64|s punch
 87|t0 gloom
 100|t0 gloom

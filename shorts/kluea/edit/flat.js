@@ -2,15 +2,15 @@
 import{P,io,out,lerp,INK,rr,el,at,coin,note}from'../../loveza/hook/flat.js';
 import{use,on,pop,T,card,ln,tag,ok,no,ttl as title,note2,arrow,man,dot,shop,flat as ska,RED,GRN,GRY,PAP,N,YEL,PEO}from'../../ska/edit/flat.js';
 import{TC}from'./tcg.js';
-// lively backgrounds: every drawn shot gets its own light colour with soft rays, a sticker card gets a strong one
-const LIT=[['#ffe9a3','#ffe08a','#f3c95c'],['#cdeaff','#bbe1fb','#93c6ea'],['#d3f3d2','#c1eabf','#9bd19a'],['#ffd9d2','#ffcbc2','#f0a79b'],['#e8dcff','#dccdfb','#bda8e6']],HOT=[['#2f6fe0','#2861cb'],['#e8372c','#d42b21'],['#ffc21f','#f7b000'],['#17a35b','#12914f'],['#7d46d6','#6d38c4'],['#ff7a1a','#f16a08']];let TI=0;
-const rays=(a,b,X,Y,r=0,n=14)=>{x.fillStyle=a;x.fillRect(0,0,1920,1080);x.fillStyle=b;for(let i=0;i<n;i++){const q=r+i*2*Math.PI/n;x.beginPath();x.moveTo(X,Y);x.lineTo(X+2300*Math.cos(q),Y+2300*Math.sin(q));x.lineTo(X+2300*Math.cos(q+Math.PI/n),Y+2300*Math.sin(q+Math.PI/n));x.fill()}};
-const bg=(floor=870)=>{const[a,b,c]=LIT[TI%5];rays(a,b,960,floor<1000?floor:560);if(floor<1070){x.fillStyle=c;x.fillRect(0,floor,1920,1080-floor)}};
+// one calm studio light per chapter, in the shop's own colours: cream, jersey blue, sign yellow (no rays, no rainbow)
+export const STUDIO=[['#fbf7ee','#e3d6bb'],['#f1f5fb','#bccbe4'],['#fdf7e4','#e9d190'],['#f0f4f6','#b9c6cf'],['#fbf3ea','#e6cbb0'],['#eff3fa','#b4c3df']];let TI=0;
+const soft=(a,b,X=960,Y=430,r=1250)=>{const g=x.createRadialGradient(X,Y,60,X,Y,r);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1920,1080)};
+const bg=(floor=870)=>{const[a,b]=STUDIO[TI%6];soft(a,b);if(floor<1070){const g=x.createLinearGradient(0,floor,0,1080);g.addColorStop(0,b);g.addColorStop(1,a);x.globalAlpha=.8;x.fillStyle=g;x.fillRect(0,floor,1920,1080-floor);x.globalAlpha=1}};
 export const tint=i=>{TI=i};
 const OUT={};// a picture with a thick white paper edge, like a cut-out sticker
 const cut=(im,id,W)=>OUT[id]??=(()=>{const e=20,h=W*im.height/im.width,c=new OffscreenCanvas(W+2*e+20,h+2*e+20),g=c.getContext('2d'),m=new OffscreenCanvas(c.width,c.height),n=m.getContext('2d');g.imageSmoothingQuality=n.imageSmoothingQuality='high';for(let i=0;i<40;i++)n.drawImage(im,e+10+e*Math.cos(i*Math.PI/20),e+10+e*Math.sin(i*Math.PI/20),W,h);n.globalCompositeOperation='source-in';n.fillStyle='#fff';n.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0);g.drawImage(im,e+10,e+10,W,h);return c})();
-export const sticker=(c,k,s,I,n)=>{c.setTransform(1,0,0,1,0,0);x=c;const U=s.cut||[],v=U.filter(u=>k>=u-1e-4).length,t0=v?U[v-1]:0,j=Math.max(0,s.t.filter(u=>k>=u-1e-3).length-1),id=s.i[Math.min(j,s.i.length-1)],im=id==='pk'?TC.pk:I['s'+id],L=n%2?1:-1,h=k-t0,tk=s.t[0]??9,mv=k<tk?0:tk<.15?1:io(P(k,tk-.02,.16)),X=960+L*560*mv,hot=s.black!==undefined&&k>=s.black?['#1b1b1f','#26262b']:HOT[(n*5+v*2)%6];
- rays(hot[0],hot[1],960+L*300*mv,540,Math.floor(k*8)*.02,16);const z=out(P(h,0,.18)),st=Math.floor(k*8),q=cut(im,id,470),w=(.55+.45*z+.05*Math.exp(-7*h)*Math.cos(h*30))*(v&&!s.t.slice(1).some(u=>Math.abs(u-t0)<.05)?1.18:1)*(1.5-.5*mv);
+export const sticker=(c,k,s,I,n)=>{c.setTransform(1,0,0,1,0,0);x=c;const U=s.cut||[],v=U.filter(u=>k>=u-1e-4).length,t0=v?U[v-1]:0,j=Math.max(0,s.t.filter(u=>k>=u-1e-3).length-1),id=s.i[Math.min(j,s.i.length-1)],im=id==='pk'?TC.pk:I['s'+id],L=n%2?1:-1,h=k-t0,tk=s.t[0]??9,mv=k<tk?0:tk<.15?1:io(P(k,tk-.02,.16)),X=960+L*560*mv;
+ const nb=s.black!==undefined&&k>=s.black;soft(nb?'#3a3d47':'#2f55b0',nb?'#17181d':'#122456',960+L*420*mv,520,1150);const z=out(P(h,0,.18)),st=Math.floor(k*8),q=cut(im,id,470),w=(.55+.45*z+.05*Math.exp(-7*h)*Math.cos(h*30))*(v&&!s.t.slice(1).some(u=>Math.abs(u-t0)<.05)?1.18:1)*(1.5-.5*mv);
  x.save();x.translate(X,545+(1-z)*160);x.rotate(L*.08+Math.sin(st*1.7)*.022);x.scale(w,w);x.shadowColor='#0006';x.shadowOffsetX=14;x.shadowOffsetY=18;x.drawImage(q,-q.width/2,-q.height/2);x.restore()};
 let x;const BLU='#2f6fb8',PUR='#7a4bb0';
 const pill=(s,X,Y,c=INK,z=60,f='#fff')=>{x.font=`800 ${z}px K`;const w=x.measureText(s).width+z*1.1;rr(X-w/2,Y-z*.98,w,z*1.5,z*.3,c);T(s,X,Y+z*.12,z,f,800)};
@@ -108,10 +108,18 @@ const S={
 };
 const shopS=(n,c)=>at(0,0,0,1.05,()=>{rr(-130,-150,260,150,6,'#fff');x.strokeStyle='#cfc3b8';x.lineWidth=5;x.stroke();rr(-144,-206,288,60,8,c);T(n,0,-160,46,'#fff',800);rr(-104,-120,208,100,5,'#ffe9a8')});
 const shopS2=(n,c)=>{at(0,0,0,1.6,()=>shopS(n,c));};
-// chapter title: black with slow red rays, the words slam in
 // somebody we do not show yet: the real person from the next shot, all black, in a spotlight with a big question mark
 S.who=(k,e,I)=>{x.drawImage(I.whobg,0,0,1920,1080);x.drawImage(I.who,0,0);
  const h=on(k,e[0]);x.save();x.translate(590,215);x.rotate(.06*Math.sin(k*5));const w=(.6+.4*out(P(k,0,.25)))*(1+.18*Math.exp(-6*Math.max(0,h))*(h>0?1:0));x.scale(w,w);x.font='700 330px M';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffe033';x.fillText('?',0,8);x.restore()};
-S.title=(k,e,I,p)=>{rays('#151417','#a3151b',960,540,Math.floor(k*8)*.02,16);const[a,b]=p.split('|');[[a,400,110,'#ffe033',0],[b,690,190,'#fff',.14]].forEach(([s,Y,z,c,t])=>{const q=P(k,t,.16);if(q<=0)return;x.save();x.translate(960,Y);x.rotate(-.03);const w=1.7-.7*out(q);x.font=`700 ${z}px M`;const m=Math.min(1,1700/x.measureText(s).width);x.scale(w*m,w*m);x.globalAlpha=Math.min(1,q*3);x.textAlign='center';x.lineJoin='round';x.lineWidth=z*.2;x.strokeStyle='#141214';x.strokeText(s,0,0);x.fillStyle=c;x.fillText(s,0,0);x.restore()})};
+// chapter card: a real shop picture out of focus in jersey blue, sign-yellow tag, big clean title, and the five gates with the box standing at this one
+const CH={'จากในเกม':['build',0],'ด่านที่ 1':['price',1],'ด่านที่ 2':['shelf',2],'ด่านที่ 3':['card',3],'ด่านที่ 4':['play',4],'ด่านที่ 5':['vlog',5]},BLR={};
+S.title=(k,e,I,p)=>{const[a,b]=p.split('|'),[im,n]=CH[a]||['front',0],R=I['@'+im]||I.whobg;
+ const c=BLR[a]??=(()=>{const c=new OffscreenCanvas(1920,1080),g=c.getContext('2d'),s=Math.max(2040/R.width,1200/R.height);g.filter='blur(8px) saturate(.85)';g.drawImage(R,960-R.width*s/2,540-R.height*s/2,R.width*s,R.height*s);g.filter='none';const q=g.createLinearGradient(0,0,1920,0);q.addColorStop(0,'#0d1b42f2');q.addColorStop(.6,'#142a63b0');q.addColorStop(1,'#1f3f9a3a');g.fillStyle=q;g.fillRect(0,0,1920,1080);return c})();
+ x.drawImage(c,0,0);const X=150,ease=u=>1-(1-u)**4,t=ease(P(k,.02,.3)),u=ease(P(k,.12,.38)),w=ease(P(k,.28,.45));
+ x.fillStyle='#ffc21f';x.fillRect(X,290,12,410*t);x.textAlign='left';x.textBaseline='alphabetic';
+ x.save();x.beginPath();x.rect(X+12,260,1700,420);x.clip();x.translate((t-1)*420,0);x.font='700 74px M';const W=x.measureText(a).width+64;x.fillStyle='#ffc21f';x.beginPath();x.roundRect(X+48,290,W,132,14);x.fill();x.fillStyle='#14244f';x.fillText(a,X+80,382);x.restore();
+ x.save();x.beginPath();x.rect(X+30,424,1720,310);x.clip();x.font='700 170px M';const m=Math.min(1,1560/x.measureText(b).width);x.translate(X+48,648+(1-u)*320);x.scale(m,m);x.fillStyle='#fff';x.fillText(b,0,0);x.restore();
+ if(n)for(let i=1;i<=5;i++){const q=ease(P(k,.24+i*.04,.3)),cx=X+90+(i-1)*250;if(i<5){x.fillStyle=i<n?'#ffc21f':'#ffffff44';x.fillRect(cx+46,886,158*q,8)}x.globalAlpha=q;x.beginPath();x.arc(cx,890,42,0,7);x.fillStyle=i<=n?'#ffc21f':'#ffffff26';x.fill();x.lineWidth=5;x.strokeStyle=i<=n?'#ffc21f':'#ffffff88';x.stroke();x.font='700 50px M';x.textAlign='center';x.fillStyle=i<=n?'#14244f':'#fff';x.fillText(i,cx,908);x.globalAlpha=1}
+ if(n){const bx=TC.pk,h=150,q=ease(P(k,.4,.5));x.globalAlpha=q;const cx=X+90+(n-2+q)*250;x.drawImage(bx,cx-h*bx.width/bx.height/2,838-h,h*bx.width/bx.height,h);x.globalAlpha=1}};
 export const flat=(c,n,k,e,I,p)=>{if(!S[n])return ska(c,n,k,e,I,p);use(c);x=c;S[n](k,e,I,p)};
 export const drawOver=()=>{},OV=[];

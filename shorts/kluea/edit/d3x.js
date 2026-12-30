@@ -3,7 +3,7 @@ import*as THREE from'three';import{sc,shoot}from'../../loveza/hook/studio.js';im
 const P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,lerp=(a,b,x)=>a+(b-a)*x,PI=Math.PI,rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
 const back=x=>1+2.4*(x-1)**3+1.4*(x-1)**2; // goes a little past the end, then settles
 const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(a,b,h,n=40)=>new THREE.CylinderGeometry(a,b,h,n);
-const RED='#e5322d',GRN='#1f9d57',BLU='#2f6fe0',YEL='#ffc21f',INK='#231c22',WHT='#fffdf8',PUR='#7d46d6',ORG='#f3801f',GRY='#8d8789';
+const RED='#d8402f',GRN='#279464',BLU='#2f55b0',YEL='#ffc21f',INK='#1d2233',WHT='#fffdf8',PUR='#6b57b8',ORG='#ec8a2c',GRY='#8d8789';
 const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,PI/2,PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,PI,PI*1.5);return s};
 const slabG=(w,h,d,r)=>{const g=new THREE.ExtrudeGeometry(rr(w,h,r),{depth:d,bevelEnabled:true,bevelSize:.035,bevelThickness:.035,bevelSegments:3,curveSegments:10});g.translate(0,0,-d/2);return g};
 const face=(t,o={})=>new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,...o});

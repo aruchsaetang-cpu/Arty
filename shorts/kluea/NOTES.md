@@ -38,7 +38,7 @@ Pokémon cards are now the 30th set (M6a, each has the 30 mark) from www.pokemon
 - Fonts: Mali 700 (`M`, big words, white or yellow with a thick black edge, slam in) and Itim (`K`, drawn scenes). Stickers: Fluent Emoji 3D (MIT), `edit/st/`.
 - A new view about every 2-3 s: `build.py` puts inner cuts (`cut`) into long shots, `frames()` in `main.js` goes close on what has just appeared.
 - Sounds: `STORY` in `shots.py`, placed by hand on the exact picture change (22 a minute, 66 kinds). No pop, no sound of things put on a table.
-- One real picture per shot, never twice. Only related footage; stock video only for the noodle line and the cafe line.
+- One real picture per shot, never twice. Mostly related footage; a few stock clips where the line names an everyday thing.
 - `real_footage_wanted.txt` lists the moments to record from the owner's episodes.
 
 ## Style v7 (asked for: show, never a quiet gap, 3D to explain)
@@ -63,4 +63,12 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Owner reveal: the black figure stands in the real shop picture, the same one the reveal starts on, never on a drawn background.
 - The five gates are double doors: they open when the box comes, each with a door sound; the last "?" door stays shut.
 - The user checks the first 3 minutes before the next part is made.
-- Every amount of money (price, cost, sales, income) gets the cash register sound `kaching` when it appears, a little louder than the rest. Losses said as a verdict keep the sad sound.
+- Cash register sound `kaching` only at key money moments (about one or two a minute: rich!, 2,000,000, 382,000, 510,000), never on every amount.
+
+## Look and music (owner feedback on v9c: more professional, no red and black, a soundtrack, a few everyday clips)
+- Colours come from the shop: jersey blue, sign yellow, cream. `STUDIO` in `flat.js` gives each chapter one calm light for its 2D and 3D scenes. No rays, no rainbow, no rain lines.
+- Chapter card (`S.title`): real shop picture out of focus in blue, yellow tag, white title, five gates with the box at the current one. Leave room above and below the words, Thai vowels were cut off once.
+- Texts: thinner black edge and a soft shadow.
+- Stock clips are recordings `b01`-`b04` (Pexels, credited on screen): sign turned to OPEN, cash out of a wallet, cash machine, fridge. Only where the line names the thing.
+- Music: `music.py` composes one tune per chapter and plays it with FluidR3 instruments (MIT; `apt-get install fluidsynth fluid-soundfont-gm`, `pip install mido`). `mix.py` puts it 17 dB under the voice, lower under effects. It stops on `HOLE` shots, just before a punch line.
+- Order: `build.py`, `music.py <scratch>/klm/music.wav`, `mix.py voice sounds out music`.
