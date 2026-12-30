@@ -5,8 +5,7 @@ import json,sys,subprocess,wave,numpy as np
 o,d=sys.argv[1:3];D=json.load(open('data.json'));END=float(sys.argv[3]) if len(sys.argv)>3 else D['D'];SR=48000
 C=D['cuts'];at=lambda a:next(c['s'] for c in C if c['a']==a);en=lambda a:next(c['e'] for c in C if c['a']==a)
 # The song follows the story: what happens, then which song.
-PLAN=[(None,'roulette'), # who says so? a mystery
- ('12','backbay'), # plain facts
+PLAN=[(None,'division'), # the whole intro: dark, serious piano and strings (owner: like the ref, drama)
  ('19','hepcats'), # the game, easy money
  ('31','thief'), # costs pile up
  ('46','funkorama'), # the big first day
@@ -19,11 +18,13 @@ PLAN=[(None,'roulette'), # who says so? a mystery
  ('160','bliss'), # why the owner opened anyway
  ('173','funkorama'), # the camera
  ('196','thief'),('204','ddgroove'),('209','forecast'),('216','fretless'),('238','roulette'),('246','mirror'),('249','bliss')]
-FROM={'funkorama':10} # skip a thin beginning (seconds)
-HOLE=[('1','1',0),('7','7',0),('30','30',0),('50','50',2.9)] # music stops for these shots (first, last, seconds after the first starts)
+FROM={'funkorama':10,'division':7.6} # start this far in (seconds): division's first big hit (11.85) then lands on the owner reveal (4.25)
+LIFT={'division':(4.1,2)} # a quiet beginning made louder: until (seconds), times
+HOLE=[('7','7',0),('30','30',0),('50','50',2.9)] # music stops for these shots (first, last, seconds after the first starts)
 def load(n):
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{d}/{n}.mp3','-af','bass=g=-8:f=220:w=.7','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2).copy()
     l=np.abs(a).max(1);a=a[np.nonzero(l>l.max()*.02)[0][0]+int(FROM.get(n,0)*SR):]
+    if n in LIFT:e,v=LIFT[n];a[:int(e*SR)]*=v
     b=a[:60*SR].mean(1);F=np.fft.rfft(b);w=np.fft.rfftfreq(len(b),1/SR);return a/np.sqrt((np.fft.irfft(F*(w>350),len(b))**2).mean())*.03 # equally loud on a phone or tablet, which hardly play bass
 L={n:load(n) for n in {n for _,n in PLAN}};pos=dict.fromkeys(L,0);X=int(.02*SR);f=int(.35*SR)
 def take(n,k):

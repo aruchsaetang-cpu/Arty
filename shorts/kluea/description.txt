@@ -17,7 +17,7 @@
 หมายเหตุ
 ร้านเกลือ TCG ยังไม่ได้ปิด ขาดทุนไม่ได้แปลว่าเจ๊ง
 ค่าทำร้าน ค่าเช่า ค่าใช้จ่ายต่อเดือน ยอดขาย และผลการแข่ง มาจากที่เจ้าของร้านพูดในคลิปตอนที่ 1, 4 และ 5 (ช่วงครึ่งเดือนแรกหลังเปิด) ในตอนที่ 6 เจ้าของบอกว่ายอดขายเฉลี่ยขึ้นเป็นราววันละ 40,000
-ราคากล่อง 1,700/2,000 กำไร 15% ของ 300 กล่อง กล่องที่เปิดได้ 900 รายได้คลิปละ 20,000 และค่าสมาชิก เป็นตัวเลขสมมติ
+ราคากล่อง 1,700/2,000 กำไร 15% ของ 300 กล่อง กล่องที่เปิดได้ 900 รายได้คลิปละ 20,000 และค่าสมาชิก เป็นตัวเลขสมมุติ
 การวิเคราะห์เป็นความเห็นของช่อง
 
 📚 แหล่งข้อมูล
@@ -31,7 +31,7 @@
 ราคาการ์ดในต่างประเทศ https://www.wargamer.com/pokemon-trading-card-game/phantasmal-flames-fall-price-dropping
 
 📷 ภาพ: วิดีโอ ปกและภาพจากคลิป YouTube ตามชื่อที่ขึ้นมุมจอ และ Pexels (วิดีโอก๋วยเตี๋ยว: Suraphat Nuea-on · ป้ายร้าน: Amina Filkins https://www.pexels.com/video/5404704/ · กระเป๋าเงิน: Jakub Zerdzicki https://www.pexels.com/video/35054136/ · ตู้เอทีเอ็ม: Cliff Mote https://www.pexels.com/video/9453911/ · กองเหรียญ: Adrian Frentescu https://www.pexels.com/video/8661806/ · เหรียญทอง: Just For Music And Film https://www.pexels.com/video/30804767/ · ตู้แช่: Polina Tankilevitch https://www.pexels.com/video/3735225/) (ภาพลูกค้าเจอเจ้าของจากตอนที่ 3 ภาพคนเล่นการ์ดที่โต๊ะจากตอนที่ 6)
-🎵 ดนตรี: "Deadly Roulette", "Backbay Lounge", "Hep Cats", "Thief in the Night", "Funkorama", "DD Groove", "Shaving Mirror", "Local Forecast - Slower", "I Knew a Guy", "Kool Kats", "Poppers and Prosecco", "Almost Bliss", "Fretless" โดย Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ (ตัดความยาวและปรับความดัง)
+🎵 ดนตรี: "Division", "Deadly Roulette", "Backbay Lounge", "Hep Cats", "Thief in the Night", "Funkorama", "DD Groove", "Shaving Mirror", "Local Forecast - Slower", "I Knew a Guy", "Kool Kats", "Poppers and Prosecco", "Almost Bliss", "Fretless" โดย Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ (ตัดความยาวและปรับความดัง)
 🔊 เสียงประกอบ: คลังเสียง vidIQ, Epidemic Sound · สติกเกอร์: Fluent Emoji 3D
 กล่องโปเกมอน 30th จากปกคลิปร้านเกลือ TCG ตอนที่ 4 การ์ดโปเกมอนจาก https://www.pokemon-card.com กล่องและการ์ดวันพีซจาก https://en.onepiece-cardgame.com
 ร้านแบบ 3D สร้างตามภาพในคลิปของร้าน (ตอนที่ 1 และ 15) ไม่ใช่ขนาดจริง
