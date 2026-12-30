@@ -5,7 +5,7 @@ const P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),io=x=>x*x*(3-2*x),out=x=>1-(1-x
 const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
 const INK='#1d2230',RED='#c2202e',GRN='#13824f',BLU='#1f3f9a',YEL='#ffc21f',MAR='#8a1230',GRY='#7d828c';
 const A={};for(const f of['shop.jpg',...'bowl boy girl head cry count s2 s3 s4 s5 gold gold2 owner'.split(' ').map(n=>n+'.png')]){const i=new Image();i.src='/wolf/kluea/cu/'+f;await i.decode();A[f.split('.')[0]]=i}
-let x,Q=[];const VC=new Map();
+let x,Q=[],K=0,NP=0;const VC=new Map();
 const frame=(r,n)=>{const u=`/wolf/kluea/rec/${r}/${String(n).padStart(4,'0')}.jpg`;let i=VC.get(u);if(!i){i=new Image();i.src=u;VC.set(u,i);Q.push(i.decode());if(VC.size>40)VC.delete(VC.keys().next().value)}return i};
 const at=(X,Y,r,s,f)=>{x.save();x.translate(X,Y);x.rotate(r);Array.isArray(s)?x.scale(s[0],s[1]):x.scale(s,s);f();x.restore()};
 const sh=(b=26,y=16,c='#00000055')=>{x.shadowColor=c;x.shadowBlur=b;x.shadowOffsetY=y};
@@ -17,7 +17,7 @@ const drop=(k,t,X,Y,w,f,h=620)=>{if(k<t-.22)return;const q=P(k,t-.22,.22),a=k-t,
 const pop=(k,t,X,Y,f,r=0)=>{const q=P(k,t,.24);if(q>0)at(X,Y,r,Math.max(.01,back(q)),f)};
 const side=(k,t,X,Y,d,f)=>{const q=out(P(k,t,.4));if(k>=t)at(X+(1-q)*d*1100,Y,0,1,f)};
 // foot at 0, h or w given
-const pic=(i,w,o={})=>{const h=w*i.height/i.width;x.save();sh(o.b??22,o.y??12);x.imageSmoothingQuality='high';if(o.f)x.filter=o.f;x.drawImage(i,-w/2,-h,w,h);x.restore();return h};
+const pic=(i,w,o={})=>{const h=w*i.height/i.width;x.save();{const i=NP++,a=w>400?.011:.022;x.rotate(Math.sin(K*2.5+i*1.9)*a);x.scale(1,1+Math.sin(K*3.3+i*1.3)*a*.6)}sh(o.b??22,o.y??12);x.imageSmoothingQuality='high';if(o.f)x.filter=o.f;x.drawImage(i,-w/2,-h,w,h);x.restore();return h};
 const box=(w=300,n='pk',o)=>pic(TC[n],w,o);
 // a coin pile of any height: the closest real pile, stretched only a little, higher ones are piles on piles
 const PL=[A.s5,A.s4,A.s3,A.s2],R=PL.map(i=>i.height/i.width);
@@ -64,8 +64,8 @@ const S={
  cal(k,e){bg(0,1);const sl=out(P(k,0,.35)),sw=Math.sin(k*2.2)*.006*Math.exp(-k);at(640,(1-sl)*-900,sw,1,()=>{x.save();sh(40,20);x.fillStyle='#fff';x.fillRect(-540,60,1080,960);x.restore();x.save();x.beginPath();x.rect(-540,60,1080,250);x.clip();x.drawImage(A.shop,-540,56,1080,587);x.restore();x.fillStyle=BLU;x.fillRect(-540,300,1080,66);'จ อ พ พฤ ศ ส อา'.split(' ').forEach((d,i)=>T(d,-462+i*154,348,42,i?'#fff':'#ffd45e'));for(const s of[-1,1]){x.fillStyle='#444';x.beginPath();x.arc(s*200,64,12,0,7);x.fill()}
    for(let i=0;i<30;i++){const c=(i+2)%7,r=Math.floor((i+2)/7),X=-462+c*154,Y=440+r*124,mo=c===0;T(i+1,X,Y+14,66,mo?RED:INK);x.fillStyle='#e6e6e6';x.fillRect(X-77,Y+58,154,2);if(mo&&k>e[0])cross(X,Y-10,44,P(k,e[0]+(r-1)*.13,.26),13)}});
   bar(k,e[1],'26 วัน','เหลือวันเปิด เดือนละ',1520,250,BLU,120);if(k>=e[2]-.1){[0,1,2].forEach(i=>{const q=out(P(k,e[2]+i*.08,.45));at(1340+i*180,980,0,1,()=>{foot(0,0,190,.3*q);pile([110,210,150][i]*q,150)})});bar(k,e[2],'เกือบ 6,000','ตกวันละ',1520,560,RED,104)}},
- twenty(k,e){bg(930,1);const m=io(P(k,e[1]-.4,.35));at(lerp(960,330,m),lerp(400,110,m),0,lerp(1.35,.72,m),()=>bar(k,e[0],'6,000 ÷ 300','ค่าเปิดร้าน ÷ กำไรต่อกล่อง',0,0,INK,130));
-  for(let i=0;i<20;i++){const r=i<7?0:i<13?1:i<17?2:3,c=[0,7,13,17][r],n=[7,6,4,3][r],X=720+(i-c-(n-1)/2)*188,Y=960-r*158,t=e[1]+.05+i*.045;drop(k,t,X,Y,r?1:170,()=>box(188,i%5===2?'op13':i%7===4?'op18':'pk',{b:10,y:5}),900)}bar(k,e[1]+1.05,'20 กล่อง','ต้องขายวันละ',1620,330,RED,104);bar(k,e[1]+1.5,'แค่ให้เท่าทุน','',1620,520,INK,58)},
+ twenty(k,e){bg(930,1);const m=io(P(k,e[1]-.4,.35));if(m<1){x.globalAlpha=1-m;const q=out(P(k,.3,.5));foot(560,930,240,.32*q);at(560,930,0,1,()=>pile(330*q,200));drop(k,.75,1360,930,380,()=>box(380));if(k>.8)coins(k,1.2,640,640,8,2.2,1500);T('÷',960,800,190,INK);x.globalAlpha=1}at(lerp(960,375,m),lerp(230,130,m),0,lerp(1.35,.72,m),()=>bar(k,e[0],'6,000 ÷ 300','ค่าเปิดร้าน ÷ กำไรต่อกล่อง',0,0,INK,130));
+  for(let i=0;i<20;i++){const r=i<7?0:i<13?1:i<17?2:3,c=[0,7,13,17][r],n=[7,6,4,3][r],X=720+(i-c-(n-1)/2)*188,Y=960-r*158,t=e[1]+.05+i*.045;drop(k,t,X,Y,r?1:170,()=>box(188,i%5===2?'op13':i%7===4?'op18':'pk',{b:10,y:5}),900)}bar(k,e[1]+1.05,'20 กล่อง','ต้องขายวันละ',1585,330,RED,104);bar(k,e[1]+1.5,'แค่ให้เท่าทุน','',1585,520,INK,58)},
  // first day against every day: real crowd, piles to scale
  sales(k,e){bg(900,1);const c=k<e[1]-.05?0:1;at(1330,430,.012,1+.012*k,()=>{const q=1-io(P(k,e[1]-.25,.3));if(q>0){x.globalAlpha=q;win(frame('r11',pp(k,138,160,.7)),900,560);x.globalAlpha=1}});
   const col=(X,h,t,big,sm,cl,z=72,w=170)=>{if(k<t)return;const q=out(P(k,t,.55));foot(X,900,210,.32*q);at(X,900,0,1,()=>pile(h*q,w));bar(k,t+.1,big,sm,X,Math.max(90,900-h-z*1.62-34),cl,z)};
@@ -86,13 +86,13 @@ const S={
   if(k>=e[1]-.22){drop(k,e[1],1380,900,480,()=>box(480));bar(k,e[1]+.45,'ไม่มีใครเขียนบอก','',1380,930,INK,70);pop(k,e[1]+.2,1380,410,()=>T('?',0,0,300,RED),Math.sin(k*5)*.1)}},
  // old set, new set, then a drawn line up or down
  set(k,e){bg(900,1);const m=io(P(k,e[1]-.35,.4)),o=io(P(k,e[0]+.15,.35));at(lerp(lerp(960,520,o),260,m),900,0,lerp(1,.62,m),()=>{foot(0,0,480,.34);box(480,'pk',{f:`grayscale(${o*.85*(1-m)}) brightness(${1-.12*o*(1-m)})`});bar(k,.1,'ชุดเก่า','',0,-560,GRY,80)});
-  if(k>=e[0]+.05&&m<1)at(m*1300,0,0,1,()=>{drop(k,e[0]+.35,1320,900,470,()=>box(470,'op16'));bar(k,e[0]+.45,'ชุดใหม่','',1320,300,RED,96)});
+  if(k>=e[0]+.05&&m<1)at(m*1300,0,0,1,()=>{drop(k,e[0]+.35,1320,900,470,()=>box(470,'op16'));bar(k,e[0]+.45,'ชุดใหม่','',1320,300,RED,96);arrow([640,300],[1090,420],[900,150],out(P(k,e[0]+1.1,.6)),18,RED);for(let i=0;i<6;i++){const u=P(k,e[0]+1.3+i*.4,.9);if(u>0&&u<1)at(lerp(560,1230,io(u)),620-Math.sin(u*Math.PI)*330,u*7,1,()=>x.drawImage(i%2?A.gold:A.gold2,-44,-39,88,78))}});
   if(m>0){x.globalAlpha=m;wob([[620,160],[620,900],[1840,900]],1,8,INK);x.globalAlpha=1;const L=(t,s,c)=>{const q=io(P(k,t,.7)),A2=[];for(let i=0;i<=40;i++){const u=i/40;A2.push([640+u*820,560-s*(u*u*300)-Math.sin(u*16)*16])}wob(A2,q,20,c);if(q>0){const i=Math.min(40,Math.round(q*40));at(A2[i][0],A2[i][1]+66,0,1,()=>box(150,'pk',{b:10,y:5}))}};L(e[1],1,GRN);bar(k,e[1]+.5,'ยังอยากได้ = ขึ้น','',1500,110,GRN,64);if(k>=e[2])L(e[2],-1,RED);bar(k,e[2]+.45,'เลิกอยากได้ = ลง','',1500,640,RED,64)}},
  // the price falls down real piles
- drop(k,e){bg(900,1);const H=[640,600,620,470,330,230,140,60];H.forEach((h,i)=>{const X=190+i*222,q=out(P(k,-.15+i*.05,.5));foot(X,900,200,.32*q);at(X,900,0,1,()=>pile(h*q,164))});const u=Math.min(7,Math.max(0,(k-.45)/.27)),i=Math.floor(u),f=u-i,h=lerp(H[i],H[Math.min(7,i+1)],io(f)),X=190+u*222;at(X,900-h+10-Math.sin(f*Math.PI)*90,u<7?f*.18:0,1,()=>box(176,'pk',{b:12,y:6}));if(k>.8)arrow([640,190],[1690,640],[1420,180],out(P(k,.8,1.5)),18,RED);bar(k,e[0],'ร่วงเร็วมาก','โปเกมอนบางชุด',1330,90,RED,120)},
+ drop(k,e){bg(900,1);const H=[640,600,620,470,330,230,140,60];H.forEach((h,i)=>{const X=190+i*222,q=out(P(k,-.15+i*.05,.5));foot(X,900,200,.32*q);at(X,900,0,1,()=>pile(h*q,164))});const u=Math.min(7,Math.max(0,(k-.45)/.27)),i=Math.floor(u),f=u-i,h=lerp(H[i],H[Math.min(7,i+1)],io(f)),X=190+u*222;at(X,900-h+10-Math.sin(f*Math.PI)*90,u<7?f*.18:0,1,()=>box(176,'pk',{b:12,y:6}));if(k>.8)arrow([640,190],[1690,640],[1420,180],out(P(k,.8,1.5)),18,RED);bar(k,e[0],'ร่วงเร็วมาก','โปเกมอนบางชุด',1330,140,RED,120)},
 };
 const SC=['pk','op13','pk','op18','pk','op16'];let W0;
 const shelfWall=n=>{x.fillStyle='#4a4d55';x.fillRect(0,0,1920,1080);for(let r=0;r<10;r++){const Y=100+r*108;x.fillStyle='#33363d';x.fillRect(0,Y-92,1920,92);x.fillStyle='#fff6dc55';x.fillRect(0,Y-92,1920,5);for(let c=0;c<30;c++){const i=(9-r)*30+c;if(i<n){const im=TC[SC[(Math.floor(c/5)+r)%6]],h=82,w=Math.min(62,h*im.width/im.height);x.drawImage(im,2+c*64+(62-w)/2,Y-w*im.height/im.width,w,w*im.height/im.width)}}x.fillStyle='#b98a58';x.fillRect(0,Y,1920,14)}};
 const NM=n=>n[0]==='x'?n.slice(1):n;
 export const has=(n,p)=>!!n&&(n==='box'&&!p||n==='shelf'&&p==='fill'||n[0]==='x'&&!!S[n.slice(1)]);
-export const collage=async(g,n,k,e,end,p,c)=>{for(let i=0;i<4;i++){Q=[];x=g;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.shadowColor='transparent';(n==='box'?S['9']:S[NM(n)])(k,e,end,p,c);g.restore();if(!Q.length)break;await Promise.all(Q)}};
+export const collage=async(g,n,k,e,end,p,c)=>{for(let i=0;i<4;i++){Q=[];x=g;g.save();{const z=1+.007*k;g.setTransform(z,0,0,z,960*(1-z),620*(1-z))}K=k;NP=0;g.globalAlpha=1;g.filter='none';g.shadowColor='transparent';(n==='box'?S['9']:S[NM(n)])(k,e,end,p,c);g.restore();if(!Q.length)break;await Promise.all(Q)}};
