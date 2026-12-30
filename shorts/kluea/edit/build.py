@@ -124,7 +124,7 @@ for q,p in zip(E,E[1:]):
     if p[1]-q[1]<.6 and not {q[0],p[0]}&BED and any(c['s']-.03<=q[1] and p[1]<c['e'] for c in cuts):print('two sounds close together',round(q[1],2),q[0],p[0])
 for t,w in [(v[0],v[4]) for v in T]+[(c['s']+u,c['a']+c['n']+' sign') for c in cuts for u in c.get('ev',[])]: # every text and sign that appears must be heard
     if min(abs(q[1]-t) for q in E)>.2:print('no sound for',round(t,2),w)
-assert not {q[0] for q in E}&{'pop','st_boxdrop','thud','st_clink'}
+assert not {q[0] for q in E}&{'deflate','st_trombone','st_groan','bitfall','bitjump','boing','cow','sneaky','snore','pop','st_boxdrop','thud','st_clink'}
 if V:
   y=np.zeros(int(D*SR)+SR,'f4')
   for p,q,o in edl:v=x[int(p*SR):int(q*SR)];i=int(o*SR);y[i:i+len(v)]+=v

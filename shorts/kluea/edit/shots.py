@@ -166,7 +166,7 @@ STORY="""
 5|s st_bell
 5:ของเต็ม|s st_twinkle
 5:คนรู้จัก|s shutter
-6|t0 slidedown
+6|t0 stamp
 7|t0 st_scratch
 8|t0 sparkle
 9|t0 poof
@@ -181,17 +181,17 @@ STORY="""
 23|t0 st_boxopen
 24|e0 st_coins3, @0.15 kaching
 26|t0 whoosh-short
-27|s bitjump
+27|t0 click_user
 28|t0 cricket
 29|t0 rewind
 30|t0 st_buzz
 31|s st_bell
 32|e0 bloop_user, e1 bloop_user, e2 st_coins3
-35|t0 deflate
+35|t0 whoosh-short
 37|e0 bloop_user, e1 bloop_user, e2 kaching
 40|e0 bloop_user, e1 bloop_user, e2 bloop_user
 42|e0 bloop_user, e1 st_count
-44|t0 boing, t1 click_user
+44|t0 whoosh-short, t1 click_user
 46|t0 kaching, t1 run
 48|e0 bloop_user, e1 st_coins3, e2 bloop_user, e3 bloop_user
 50|t0 st_scratch
@@ -199,27 +199,27 @@ STORY="""
 56|c0 blink
 58|t0 st_count
 59|t0 st_count, t1 kaching, @0.60 bloop_user
-62|t0 st_lock, t1 snore
-64|s boing
+62|t0 st_lock, t1 whoosh-short
+64|t0 click_user
 65|e1 click-soft, e2 notification, e0 st_select
 67|t0 swipe
 68|e1 bloop_user
-69|s snore
+69|s st_bell
 70|s st_boxopen
-70:เขียน|e0 cow, e1 sneaky
+70:เขียน|e0 bloop_user, e1 bloop_user
 72|e0 st_twinkle, e1 slideup, e2 slidedown
 75|e0 slidedown
-76|e1 bloop_user, e2 deflate, e0 bloop_user
+76|e1 bloop_user, e2 whoosh-short, e0 bloop_user
 79|t0 blink
 80|e0 aww
 82|e0 bloop_user, e1 bloop_user
 84|s st_lock
 86|t0 st_cheer, t1 aww
 87|s slideup, t0 st_scratch
-90|e0 bloop_user, e1 st_trombone
+90|e0 bloop_user, e1 stamp
 91|s st_tick, e0 st_count
-93|e0 kaching, e1 boing
-95|e0 run, e2 st_cheer, e3 st_groan, e1 alarm
+93|e0 kaching, e1 click_user
+95|e0 run, e2 st_cheer, e3 stamp, e1 alarm
 98|e0 aww, e1 run
 100|t0 st_buzz, t1 st_scratch
 102|s st_wrapper
@@ -229,16 +229,16 @@ STORY="""
 107|s st_wrapper, t0 st_drum
 108|s gasp, t0 laugh
 110|t0 clap1
-112|c0 st_drum, t0 st_trombone, t1 st_groan
+112|c0 st_drum, t0 stamp, t1 stamp
 114|e1 st_wrapper, e2 slidedown, e0 st_boxopen
-117|s st_twinkle, t0 boing
+117|s st_twinkle, t0 click_user
 120|s st_cheer, t1 kaching
 122|s st_shuffle
 123|e0 st_shuffle, e1 ding_user, t0 st_count
 126|t0 kaching
 127|e0 st_bell, e2 bitcoin, e1 st_water, e3 st_tick
 131|s st_aircon
-133|t0 deflate
+133|t0 whoosh-short
 134|t0 st_buzz
 136|t0 aww
 137|t0 click_user
@@ -263,7 +263,7 @@ STORY="""
 178|s st_wrapper, t1 shutter_user
 180|t0 st_applause
 181|e1 kaching, e2 st_count, e0 mouse_user
-185|t0 boing
+185|t0 click_user
 187|e0 st_bell, e2 whoosh_user, e1 bloop_user
 189|s st_murmur, t0 shutter_user
 190|t0 shutter_user
@@ -274,7 +274,7 @@ STORY="""
 197|s st_cheer, t1 whoosh-short
 199|e0 bloop_user, e1 bitcoin, e2 sting
 202|t0 run
-204|e1 st_lightoff, e0 deflate
+204|e1 st_lightoff, e0 whoosh-short
 206|t0 stamp
 208|t0 punch
 209|s shutter, t0 shutter_user
@@ -295,10 +295,10 @@ STORY="""
 238|t0 st_cheer
 240|t0 whoosh-short
 242|t0 blink
-243|t0 sneaky
+243|t0 whoosh-short
 244|e1 st_coins3, e0 whoosh_user, e2 st_coins3
 246|s st_cafe, t0 stamp, t1 st_gate
-248|t0 st_trombone
+248|t0 stamp
 249|s st_murmur, t0 whoosh-short
 251|e0 st_gate, e1 bloop_user, e2 bloop_user
 253|t0 st_lock

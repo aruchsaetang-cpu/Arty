@@ -1,18 +1,14 @@
-# Background music: real recorded loops (Epidemic Sound, licensed through the sound library for this video; the files stay outside git).
+# Background music: whole songs by Kevin MacLeod (incompetech.com, CC BY 4.0, credit in description.txt; the files stay outside git). Untouched sound: no short loops, no slowing.
 # music.py out.wav loops_dir [end]   one tune per part; a tune that comes back goes on where it stopped, so nothing repeats soon.
 # Music stops just before a punch line and comes back after it (HOLE).
 import json,sys,subprocess,wave,numpy as np
 o,d=sys.argv[1:3];D=json.load(open('data.json'));END=float(sys.argv[3]) if len(sys.argv)>3 else D['D'];SR=48000
 C=D['cuts'];at=lambda a:next(c['s'] for c in C if c['a']==a);en=lambda a:next(c['e'] for c in C if c['a']==a)
-PLAN=[(None,'bossa'),('19','jazz'),('31','happycalm'),('69','cooltrumpet'),('102','bossa'),('122','happycalm'),('151','jazz'),('178','bossa'),('204','cooltrumpet'),('228','happycalm'),('246','bossa')]
-# Calm: only soft jazz and bossa, played a little slower and with the sharp highs taken off, like lo-fi. LOOP = seconds of whole bars, so a tune comes back on the beat.
-SLOW=.92;LOOP={'simplebeat':12,'celestbeat':12,'bossa':45.98,'happycalm':64,'cooltrumpet':68.57};SET={'jazz':['simplebeat','celestbeat']}
+PLAN=[(None,'bossa'),('19','backbay'),('31','smooth'),('69','brunch'),('102','backbay'),('122','bossa'),('151','smooth'),('178','brunch'),('204','backbay'),('228','smooth'),('246','bossa')]
 HOLE=[('1','1'),('7','7'),('30','30')] # music stops for these shots (first, last)
 def load(n):
-    P=[]
-    for k in SET.get(n,[n]):
-        a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{d}/{k}.mp3','-af',f'aresample={SR},atrim=0:{LOOP[k]},asetrate={int(SR*SLOW)},aresample={SR},lowpass=f=5500:p=1,highpass=f=70','-ac','2','-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2);P.append(a/np.sqrt((a**2).mean())*.1)
-    return np.concatenate(P)
+    a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{d}/{n}.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2).copy()
+    l=np.abs(a).max(1);a=a[np.nonzero(l>l.max()*.02)[0][0]:];return a/np.sqrt((a**2).mean())*.1
 L={n:load(n) for n in {n for _,n in PLAN}};pos=dict.fromkeys(L,0);X=int(.02*SR);f=int(.35*SR)
 def take(n,k):
     a=L[n];out=[];w=np.linspace(0,1,X)[:,None]
