@@ -2,7 +2,7 @@
 const c=document.getElementById('c'),x=c.getContext('2d'),D=await(await fetch('data.json')).json(),A={},P={};
 const LEN=await(await fetch('lens.json')).json(),GIF={"spark": ["a_spark4", 25], "nod": ["a_nod8", 30], "shock": ["a_shock3", 25]};
 const load=u=>new Promise((r,e)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>e(new Error(u));i.src=u});
-await Promise.all([['shop','cu/shop.jpg'],['who','who_c.png'],['owner','cu/owner.png'],['coin','cu/s2.png'],['inside','inside.jpg'],['cover','cover_full.jpg']].map(async([k,u])=>A[k]=await load('/wolf/kluea/'+u)));
+await Promise.all([['shop','cu/shop.jpg'],['who','who_c.png'],['owner','cu/owner.png'],['coin','cu/s2.png'],['inside','inside.jpg'],['cover','cover_full.jpg'],['logo','logo.png']].map(async([k,u])=>A[k]=await load('/wolf/kluea/'+u)));
 await Promise.all(['700 40px K','700 40px M'].map(f=>document.fonts.load(f,'กA1')));
 const INK='#1d2230',RED='#c4202f',GRN='#14854c',BLU='#1f3f9e',YEL='#fdc220',GRY='#7d828e',cl=v=>Math.max(0,Math.min(1,v)),p=(k,a,d)=>cl((k-a)/d),out=v=>1-(1-v)**3,io=v=>v*v*(3-2*v),back=v=>v<=0?0:1+2.2*(v-1)**3+1.2*(v-1)**2,lerp=(a,b,v)=>a+(b-a)*v,rnd=n=>{const s=Math.sin(n*127.1+3)*43758.5;return s-Math.floor(s)};
 const at=(X,Y,r,s,f)=>{x.save();x.translate(X,Y);x.rotate(r||0);x.scale(s,s);f();x.restore()},sh=(b,y,C='#0005')=>{x.shadowColor=C;x.shadowBlur=b;x.shadowOffsetY=y},T=(s,X,Y,z,C=INK,a='center',f='M')=>{x.font=`700 ${z}px ${f}`;x.textAlign=a;x.fillStyle=C;x.fillText(s,X,Y)};
@@ -26,7 +26,11 @@ const S={
  books(k){seq(k,CUT.books);gif('shock',k,540,1520,680,680,D.cue.shock+.45,.02);tag()},
  why(k){x.save();x.filter='grayscale(1) brightness(.55)';at(540,960,0,1,()=>cover(A.inside,1080,1920,.55));x.restore();cut('who',540,1930,820,k,0);tag()},
  // only the owner's cover of the full clip; the same cover, out of focus, fills the rest of the screen
- stop(k){const I=A.cover,q=out(p(k,-.05,.35));x.save();x.filter='blur(38px) brightness(.6)';at(540,960,0,1.1,()=>cover(I,1080,1920));x.restore();at(540,570,0,lerp(1.1,1,q),()=>{x.save();sh(50,16,'#000c');x.fillRect(-540,-304,1080,608);x.restore();x.drawImage(I,-540,-304,1080,608)})}
+ stop(k){const I=A.cover,q=out(p(k,-.05,.35));x.save();x.filter='blur(38px) brightness(.6)';at(540,960,0,1.1,()=>cover(I,1080,1920));x.restore();at(540,570,0,lerp(1.1,1,q),()=>{x.save();sh(50,16,'#000c');x.fillRect(-540,-304,1080,608);x.restore();x.drawImage(I,-540,-304,1080,608)});
+  // the channel, then a button that a pointer clicks (above the part YouTube covers with its own buttons)
+  const c=back(p(k,.35,.35));if(c>0)at(540,1235,0,c,()=>{x.save();sh(30,12,'#0009');x.fillStyle='#fff';x.beginPath();x.roundRect(-440,-125,880,250,125);x.fill();x.restore();x.drawImage(A.logo,-425,-110,220,220);T('ARTY CLIPS',-175,8,86,INK,'left');T('@ARTYCLIP-y1k',-172,72,50,GRY,'left')});
+  const b=back(p(k,.8,.35)),d=p(k,1.45,.12)-p(k,1.6,.2),on=k>1.55;if(b>0)at(540,1480,0,b*(1-.09*d),()=>{x.save();sh(28,12,'#0009');x.fillStyle=on?GRN:RED;x.beginPath();x.roundRect(-270,-85,540,170,85);x.fill();x.restore();T(on?'ติดตามแล้ว':'กดติดตาม',0,30,on?84:96,'#fff')});
+  const h=out(p(k,.95,.5));if(h>0)at(lerp(1000,690,h),lerp(1800,1510,h),0,2.1*(1-.12*d),()=>{x.save();sh(14,6,'#0008');x.beginPath();x.moveTo(0,0);for(const[u,v]of[[0,68],[16,53],[27,78],[40,72],[29,48],[51,48]])x.lineTo(u,v);x.closePath();x.fillStyle='#fff';x.fill();x.restore();x.strokeStyle=INK;x.lineWidth=5;x.lineJoin='round';x.stroke()})}
 };
 const CUT=D.cut,NEED={owner:['spark'],many:['nod'],books:['shock']};
 // subtitle of the spoken words, always on the same line in the middle; the word being said is yellow (times: subs.json)

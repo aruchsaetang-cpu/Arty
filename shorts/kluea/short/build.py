@@ -31,7 +31,7 @@ CUE=dict(name=gk('owner','กายหงิด'),tcg=gk('game','ของเข
 CUT=dict(shop=[['box',0],['in',gk('shop','เกลือ')]],game=[['gamer',0],['g1',CUE['tcg']],['g2',round(CUE['tcg']+1.25,2)]],first=[['day',0],['table',gk('first','เป็น')]],
  queue=[['crowd',0]],many=[['full',0],['laugh',gk('many','คนแน่น')],['flower',CUE['profit']]],books=[['talk',0],['cry',CUE['shock']]])
 # one sound per picture change, taking turns; the cash register only on the profit line
-SND=[('hook',.05,'whoosh_user'),('owner',0,'shutter_user'),('owner',.55,'bloop_user'),('stop',0,'shutter_user'),('why',0,'whoosh_user'),('books',round(CUE['shock']+.45,2),'bloop_user')]
+SND=[('hook',.05,'whoosh_user'),('owner',0,'shutter_user'),('owner',.55,'bloop_user'),('stop',0,'shutter_user'),('stop',.38,'bloop_user'),('stop',.82,'whoosh_user'),('stop',1.5,'click_user'),('why',0,'whoosh_user'),('books',round(CUE['shock']+.45,2),'bloop_user')]
 V=['whoosh_user','click_user','shutter_user'];n=0
 for s in CUT:
     for c,o in CUT[s]:SND.append((s,o,'kaching' if c=='flower' else V[n%3]));n+=1

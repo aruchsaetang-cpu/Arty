@@ -92,5 +92,5 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 ## Short (`short/`, about 24 s, 1080x1920)
 - Same standard as `shorts/ska/short2`: one subtitle, word by word, in the middle; one picture fills the whole screen (`shots.json` + `prep.py`), never two halves; no labels; one serious song (Rynos Theme); black figure in the hook, owner revealed on the second line; ending held back.
 - `build.py` holds the word times of the owner's voice file and shortens its long silences (`CUTS`). Render with `../../ska/short/render.js`, `DIR=../kluea/short`.
-- The last scene shows only the owner's cover of the full clip, no button or other pictures.
+- The last scene: the owner's cover of the full clip on top, the channel (ARTY CLIPS) and a follow button that a pointer clicks below. No other pictures.
 - Files over about 300 MB may not open in the app: send the long film in parts of about 140 MB.
