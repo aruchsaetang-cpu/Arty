@@ -117,13 +117,13 @@ for c in cuts:
         else:print('sound without a text, left out',round(q[1],2),q[0],c['a'])
     out+=got.values()
 Q=out
-# The user's own three sounds carry the whole clip: bloop on number and drawing scenes, swoosh and click by turns on everything else. Only the cash register (key money moments) and the doors are kept besides.
+# The user's own four sounds carry the whole clip: bloop on number and drawing scenes, swoosh, click and camera shutter by turns on everything else. Only the cash register (key money moments) and the doors are kept besides.
 Q.sort(key=lambda q:q[1]);tn=0
 for i,(f,t,g,mx) in enumerate(Q):
     if f in('kaching','st_gate'):continue
     c=next(c for c in cuts if c['s']-.001<=t<c['e'])
     if c['n'].startswith('3D'):f='bloop_user'
-    else:f=('whoosh-short','click_user')[tn%2];tn+=1
+    else:f=('whoosh-short','click_user','shutter_user')[tn%3];tn+=1
     Q[i]=(f,t,-3.5,min(1.5,c['e']-t+.12))
 E=sorted(Q,key=lambda q:q[1])
 BED={'st_murmur','st_aircon','st_cafe','cricket','snore','choir','st_tick','typing_user','st_water','st_heart','impact-bass-1','st_gate'} # one sound at a time: a sound stops when the next one starts
@@ -132,7 +132,7 @@ for q,p in zip(E,E[1:]):
     if p[1]-q[1]<.6 and not {q[0],p[0]}&BED and any(c['s']-.03<=q[1] and p[1]<c['e'] for c in cuts):print('two sounds close together',round(q[1],2),q[0],p[0])
 for t,w in [(v[0],v[4]) for v in T]+[(c['s']+u,c['a']+c['n']+' sign') for c in cuts for u in c.get('ev',[])]: # every text and sign that appears must be heard
     if min(abs(q[1]-t) for q in E)>.2:print('no sound for',round(t,2),w)
-assert {q[0] for q in E}<={'bloop_user','whoosh-short','click_user','kaching','st_gate'}
+assert {q[0] for q in E}<={'bloop_user','whoosh-short','click_user','shutter_user','kaching','st_gate'}
 assert not {q[0] for q in E}&{'deflate','st_trombone','st_groan','bitfall','bitjump','boing','cow','sneaky','snore','pop','st_boxdrop','thud','st_clink'}
 if V:
   y=np.zeros(int(D*SR)+SR,'f4')
