@@ -49,14 +49,14 @@ const table=w=>{const h=w*.3;x.fillStyle='#8a8f99';for(const s of[-1,1])x.fillRe
 const CD='pika1 pika2 pika3 pika4 pika5 pika6 energy'.split(' ');
 const card=(n,w)=>{const i=TC[n];x.save();sh(12,6,'#0004');x.drawImage(i,-w/2,-w*.7,w,w*i.height/i.width);x.restore()};
 let G1;const grid=()=>{if(G1)return G1;const m=TC.pk,o=document.createElement('canvas');o.width=88;o.height=Math.round(88*m.height/m.width);const q=o.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(m,0,0,o.width,o.height);const g=document.createElement('canvas');g.width=o.width;g.height=o.height;const p=g.getContext('2d');p.filter='grayscale(1) opacity(.22)';p.drawImage(o,0,0);return G1=[o,g]};
-const DR=[['ซื้อเข้า',['r02',196,225]],['บนชั้น',['r22',176,194]],['เปิดกล่อง',['r10',179,193]],['โต๊ะ',['r21',158,204]],['?',0]];
+const DR=[['ซื้อเข้า',['r02',196,225]],['บนชั้น',['r22',176,194]],['เปิดกล่อง',['r09',262,267,.22]],['โต๊ะ',['r21',158,204]],['?',0]];
 const S={
  // the box drops alone, and something small falls out of the story: a marker ring round it
  '9'(k){bg(930,1);const s=1+.02*k;at(960,930,0,s,()=>{drop(k,.22,0,0,560,()=>box(560))});ring(965,700,370,300,out(P(k,.75,.45)),14,RED)},
  // real rooms of the shop behind double doors; the box hops past, the doors open, coins fall
  gates(k,e,end,p){bg(850,1);const sm=p==='sum',L=sm?4:5,W=1800/L,go=k=>lerp(-.7,L-1.12,io(P(k,.05,end-.5)));
   for(let i=0;i<L;i++){const X=60+W*(i+.5),w=W-46,h=520,u=go(k),q=sm?out(P(k,e[i]-.1,.35)):io(P(u,i-.55,.42)),j=i===4?Math.max(0,Math.sin(k*26))*.05*P(k,end-.6,.1):q,V=DR[i][1];
-   foot(X,850,W*1.05,.3);at(X,850,0,1,()=>{x.fillStyle='#fff';x.save();sh(28,14);x.fillRect(-w/2-14,-h-14,w+28,h+14);x.restore();x.save();x.beginPath();x.rect(-w/2,-h,w,h);x.clip();if(V)at(0,-h/2,0,1,()=>{const im=frame(V[0],pp(k,V[1],V[2],.6));if(im.width){const s=h/im.height;x.drawImage(im,-im.width*s/2+Math.max([60,0,0,-330][i],(w-im.width*s)/2),-h/2,im.width*s,h)}});else{x.fillStyle='#15171f';x.fillRect(-w/2,-h,w,h);T('?',0,-h*.36,230,YEL)}
+   foot(X,850,W*1.05,.3);at(X,850,0,1,()=>{x.fillStyle='#fff';x.save();sh(28,14);x.fillRect(-w/2-14,-h-14,w+28,h+14);x.restore();x.save();x.beginPath();x.rect(-w/2,-h,w,h);x.clip();if(V)at(0,-h/2,0,1,()=>{const im=frame(V[0],pp(k,V[1],V[2],V[3]||.6));if(im.width){const s=h/im.height;x.drawImage(im,-im.width*s/2+Math.max([60,0,0,-330][i],(w-im.width*s)/2),-h/2,im.width*s,h)}});else{x.fillStyle='#15171f';x.fillRect(-w/2,-h,w,h);T('?',0,-h*.36,230,YEL)}
      const d=w/2*(1-j*.93);for(const s of[-1,1]){const g=x.createLinearGradient(s*w/2,0,s*(w/2-d),0);g.addColorStop(0,'#5c6a7c');g.addColorStop(1,j>.02&&j<.98?'#8896a8':'#6d7c8f');x.fillStyle=g;x.fillRect(s<0?-w/2:w/2-d,-h,d,h);x.fillStyle='#ffffff30';for(let n=1;n<7;n++)x.fillRect(s*(w/2-d*n/7),-h,2,h);x.fillStyle=YEL;x.fillRect(s*(w/2-d)+(s<0?-16:8),-h*.5,8,74)}x.restore();
      x.fillStyle=i===4?INK:BLU;x.fillRect(-w/2-14,-h-124,w+28,112);T(i===4?'?':DR[i][0],0,-h-38,58,'#fff')});
    if(sm)bar(k,e[i]+.12,['กำไรบาง','ราคาตก','ยิ่งหาย','ไม่พอค่าเปิดร้าน'][i],'',X,890,RED,i===3?50:66)}
