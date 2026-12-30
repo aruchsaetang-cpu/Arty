@@ -22,7 +22,7 @@ b*=10**(-1/20)/max(abs(b).max(),1e-6);N0=int(D*SR);dry=m[:N0]+b[:N0]
 if mu:
     # P2: a round length is far faster
     MUS=-12.9;z=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',mu[0],'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2)[:N0].copy()
-    P2=1<<25;hp=lambda a:np.fft.irfft(np.fft.rfft(a,P2)*(np.fft.rfftfreq(P2,1/SR)>350),P2)[:len(a)].astype('f4');q=hp(z.mean(1))[np.abs(z).sum(1)>1e-4];bv=rms(hp(b[:N0]));lv=np.sqrt((q**2).mean())*VO/np.sqrt((bv[bv>.012]**2).mean())
+    P2=1<<25;hp=lambda a:np.fft.irfft(np.fft.rfft(a,P2)*(np.fft.rfftfreq(P2,1/SR)>350),P2)[:len(a)].astype('f4');q=hp(z.mean(1))[np.abs(z).sum(1)>1e-4];bv=rms(hp(b[:N0]));lv=np.sqrt((q**2).mean())*VO/(np.sqrt((bv[bv>.012]**2).mean()) if (bv>.012).any() else VO)
     print('music gain %.2f'%(VO*10**(MUS/20)/lv));z*=VO*10**(MUS/20)/lv # both measured above 350 Hz: a tablet plays nothing lower
     env=lambda a,w:np.sqrt(np.convolve(np.add.reduceat(a*a,np.arange(0,len(a),480))/480,np.ones(w)/w,'same'))
     ev,es=env(b[:N0],60),env(m[:N0],12);g=np.where(ev<VO*.25,2.0,1.0)*np.where(es>VO*.3,.8,1.0);g=np.convolve(np.pad(g,(30,30),'edge'),np.hanning(41)/np.hanning(41).sum(),'same')[30:-30];z*=np.interp(np.arange(N0),np.arange(len(g))*480,g)[:len(z),None]
