@@ -41,6 +41,9 @@ def lev(z,w):e=(z.reshape(K,h)**2).mean(1);k=np.hanning(w+2)[1:-1];return np.sqr
 u=(.03/lev(z,300))**.85;z=z*np.repeat(u,h);q=lev(z,15);u*=np.minimum(1,(.03/q))**.7 # first the slow swells, then single loud notes
 k=np.hanning(9);u=np.convolve(np.pad(u,4,'edge'),k/k.sum(),'valid')*10**(np.interp(np.arange(K)*h/SR,*zip(*RISE))/20);u[-30:]=u[-31]+(1-u[-31])*np.linspace(0,1,30)
 m[:K*h]*=np.interp(np.arange(K*h),np.arange(K)*h+h/2,u)[:,None]
+if END>at('76')+20: # after the first three minutes (signed off as they are): thin beginnings of songs are lifted, thick parts held back
+    i0=int(at('76')*SR)//h;K=len(m)//h-i0;z=m[i0*h:(i0+K)*h].mean(1);N=1<<int(np.ceil(np.log2(len(z))));z=np.fft.irfft(np.fft.rfft(z,N)*(np.fft.rfftfreq(N,1/SR)>350),N)[:len(z)]
+    u=np.clip((.03/lev(z,300))**.6,.6,2.5);u[:100]=1+(u[100]-1)*np.linspace(0,1,100);m[i0*h:(i0+K)*h]*=np.interp(np.arange(K*h),np.arange(K)*h+h/2,u)[:,None]
 g=np.ones(len(m),'f4')
 for a,b,q in HOLE:
     s,e=at(a)+q,en(b)

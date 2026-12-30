@@ -67,7 +67,7 @@ for i,(an,k,o) in enumerate(SH):
     if 'note' in o:c['note']=o['note']
     if 'i' in o:c['i']=o['i'].split()
     if 'ev' in o:c['ev']=[round(max(tm(v)-s,.02),3) for v in o['ev']]
-    if 'ev' in o and k[:3]=='3Dx':c['ev'][-1]=round(max(min(c['ev'][-1],e-s-1.6),c['ev'][-2]+.45 if len(c['ev'])>1 else .05),3)
+    if 'ev' in o and k[:3]=='3Dx':c['ev'][-1]=round(max(min(c['ev'][-1],e-s-o.get('h',1.6)),c['ev'][-2]+.45 if len(c['ev'])>1 else .05),3)
     if 'black' in o:c['black']=round(tm(o['black'])-s,3)
     t=o.get('t',[]);z=early([max(s+.08,tm(v[0])-.03) for v in t],e,s+.08)
     if k=='K':c['t']=[round(v-s,3) for v in z]
@@ -119,10 +119,11 @@ for c in cuts:
 Q=out
 # The user's own four sounds carry the whole clip: bloop on number and drawing scenes, swoosh, click and camera shutter by turns on everything else. Only the cash register (key money moments) and the doors are kept besides.
 Q.sort(key=lambda q:q[1]);tn=0
+WORDS={'still','want','choice','full','drawer','kick','much','lift','why','buyon'} # scenes with words, not numbers: the other three take turns, so the bloop does not get boring
 for i,(f,t,g,mx) in enumerate(Q):
     if f in('kaching','st_gate'):continue
     c=next(c for c in cuts if c['s']-.001<=t<c['e'])
-    if c['n'].startswith('3D'):f='bloop_user'
+    if c['n'].startswith('3D') and c['n'][3:] not in WORDS:f='bloop_user'
     else:f=('whoosh-short','click_user','shutter_user')[tn%3];tn+=1
     Q[i]=(f,t,-3.5,min(1.5,c['e']-t+.12))
 E=sorted(Q,key=lambda q:q[1])
