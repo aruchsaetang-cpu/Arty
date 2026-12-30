@@ -49,7 +49,7 @@ const table=w=>{const h=w*.3;x.fillStyle='#8a8f99';for(const s of[-1,1])x.fillRe
 const CD='pika1 pika2 pika3 pika4 pika5 pika6 energy'.split(' ');
 const card=(n,w)=>{const i=TC[n];x.save();sh(12,6,'#0004');x.drawImage(i,-w/2,-w*.7,w,w*i.height/i.width);x.restore()};
 let G1;const grid=()=>{if(G1)return G1;const m=TC.pk,o=document.createElement('canvas');o.width=88;o.height=Math.round(88*m.height/m.width);const q=o.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(m,0,0,o.width,o.height);const g=document.createElement('canvas');g.width=o.width;g.height=o.height;const p=g.getContext('2d');p.filter='grayscale(1) opacity(.22)';p.drawImage(o,0,0);return G1=[o,g]};
-const DR=[['ซื้อเข้า',['r02',196,225]],['บนชั้น',['r22',176,194]],['เปิดกล่อง',['r09',259,274]],['โต๊ะ',['r21',158,204]],['?',0]];
+const DR=[['ซื้อเข้า',['r02',196,225]],['บนชั้น',['r22',176,194]],['เปิดกล่อง',['r10',179,193]],['โต๊ะ',['r21',158,204]],['?',0]];
 const S={
  // the box drops alone, and something small falls out of the story: a marker ring round it
  '9'(k){bg(930,1);const s=1+.02*k;at(960,930,0,s,()=>{drop(k,.22,0,0,560,()=>box(560))});ring(965,700,370,300,out(P(k,.75,.45)),14,RED)},
