@@ -70,7 +70,7 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Chapter card (`S.title`): real shop picture out of focus in blue, yellow tag, white title, five gates with the box at the current one. Leave room above and below the words, Thai vowels were cut off once.
 - Texts: thinner black edge and a soft shadow.
 - Stock clips are recordings `b01`-`b04` (Pexels, credited on screen): sign turned to OPEN, cash out of a wallet, cash machine, fridge. Only where the line names the thing.
-- Music: `music.py` lays real recorded funk, jazz, bossa and retro bass loops (Epidemic Sound, outside git) under the parts; the user found computer-made tunes boring. `mix.py` puts it 14.5 dB under the voice, lower under effects. It stops on `HOLE` shots, just before a punch line.
+- Music: `music.py` lays real recorded calm jazz and bossa loops, slowed 8 % with softer highs (the user wants it chill; fast funk and retro bass were too busy), (Epidemic Sound, outside git) under the parts; the user found computer-made tunes boring. `mix.py` puts it 17 dB under the voice, lower under effects. It stops on `HOLE` shots, just before a punch line.
 - Order: `build.py`, `music.py <scratch>/klm/music.wav <scratch>/mus`, `mix.py voice sounds out music`.
 - The user hates the calculator (`st_calc`) and paper crumple (`crumple`) sounds of the calendar scene: never use them. Number scenes get only a plain click or swoosh.
 - One sign or text = one clean sound. `build.py` prints two sounds closer than 0.6 s in one shot; a sound stops when the next one starts. No sounds with many hits inside (`marker`).
@@ -82,3 +82,4 @@ Episodes 1, 4, 5 read in full, 6 watched by a video-analysis tool. Not reached: 
 - Coin piles are to scale with the numbers. Do not leave half the picture empty: start with the thing big in the middle, move it aside when the next one comes.
 - `has()` says which scenes are done this way; the others still use the 3D version until their part is made.
 - Cut-outs: npm `@imgly/background-removal-node` on a crop of one frame, pictures in <wolf>/kluea/cu (outside git). Coins: Pexels 8661806 (Adrian Frentescu), 30804767 (Just For Music And Film).
+- One text or sign = one sound, enforced in `build.py`: no crowd noise, cheer or camera click next to a text that already has its own sound. No deflating balloon, falling game tone or trombone under numbers; the soft bloop is the number sound.

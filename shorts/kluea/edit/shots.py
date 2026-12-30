@@ -158,9 +158,9 @@ SH=[
 # Sounds, placed by hand: shot | when sound, when sound ...   when: s = shot starts, e0 e1 = its 3D signs, t0 t1 = its texts, c0 c1 = its inner cuts.
 # Taken from the reference clips: about one change in three has a sound, near 20 a minute, each acts out the line, none is above the voice. A shot that is not here stays silent on purpose.
 STORY="""
-0|s st_murmur, t0 whoosh-short
-1|t0 gasp, e0 whoosh-short
-2|s shutter_user, t0 sting
+0|t0 whoosh-short
+1|t0 gasp
+2|t0 sting
 3|t0 ding_user
 4|t0 shutter_user
 5|s st_bell
@@ -170,7 +170,7 @@ STORY="""
 7|t0 st_scratch
 8|t0 sparkle
 9|t0 poof
-10|e0 bloop_user, @0.75 st_gate, @2.07 st_gate, @2.96 st_gate, @3.85 st_gate, @5.55 st_lock
+10|e0 bloop_user, @0.75 st_gate, @2.07 st_gate, @2.96 st_gate, @3.85 st_gate
 12|t0 correct_user, t1 stamp
 15|e1 stamp, e0 click_user
 17|e0 stamp, e1 stamp
@@ -187,18 +187,18 @@ STORY="""
 30|t0 st_buzz
 31|s st_bell
 32|e0 bloop_user, e1 bloop_user, e2 st_coins3
-35|s blink, t0 deflate
+35|t0 deflate
 37|e0 bloop_user, e1 bloop_user, e2 kaching
 40|e0 bloop_user, e1 bloop_user, e2 bloop_user
 42|e0 bloop_user, e1 st_count
 44|t0 boing, t1 click_user
-46|s st_cheer, t0 kaching, t1 run
-48|e0 bloop_user, e1 st_coins3, e2 bloop_user, e3 slidedown
-50|s st_applause, t0 st_scratch
-52|e0 bloop_user, e1 deflate, e3 st_trombone, e2 bitfall, @1.10 click_user
+46|t0 kaching, t1 run
+48|e0 bloop_user, e1 st_coins3, e2 bloop_user, e3 bloop_user
+50|t0 st_scratch
+52|e0 bloop_user, @1.10 bloop_user, e1 bloop_user, e2 bloop_user, e3 stamp
 56|c0 blink
 58|t0 st_count
-59|s cricket, e0 st_slide, t0 st_count, t1 kaching, @0.60 click_user
+59|t0 st_count, t1 kaching, @0.60 bloop_user
 62|t0 st_lock, t1 snore
 64|s boing
 65|e1 click-soft, e2 notification, e0 st_select
@@ -207,8 +207,8 @@ STORY="""
 69|s snore
 70|s st_boxopen
 70:เขียน|e0 cow, e1 sneaky
-72|e0 st_twinkle, e2 slideup, e1 st_wrapper
-75|s slidedown, e0 gasp
+72|e0 st_twinkle, e1 slideup, e2 slidedown
+75|e0 slidedown
 76|e1 bloop_user, e2 deflate, e0 bloop_user
 79|t0 blink
 80|e0 aww

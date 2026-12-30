@@ -106,7 +106,17 @@ for c in cuts:
         k,snd=q.split();P={'e':[c['s']+u for u in c.get('ev',[])],'t':tx,'c':[c['s']+u for u in c.get('cut',[])]}.get(k[0],[]);t=c['s'] if k=='s' else c['s']+float(k[1:]) if k[0]=='@' else P[int(k[1:])] if int(k[1:])<len(P) else None
         if t is None:print('no such moment',c['a'],c['n'],q,{a:len(b) for a,b in dict(t=tx,e=c.get('ev',[]),c=c.get('cut',[])).items()});continue
         Q.append((snd,t,.5 if snd=='kaching' else -3.5,min(KEEP.get(snd,1.5),c['e']-t+.12)))
-    if c['n']=='Ftitle':Q.append(('impact-bass-1',c['s'],-7,1.2))
+# One text or sign = one sound. A sound that lands on no text, sign or chapter title goes out; of two on the same text the later one stays. Only the doors and moments written with @ (drawn labels) may stand alone.
+AT={q.split()[0]+q.split()[1]+k for k,v in ST.items() for q in v.split(', ') if q[:1]=='@'};out=[]
+for c in cuts:
+    M=sorted([v[0] for v in T if c['s']<=v[0]<c['e']]+[c['s']+u for u in c.get('ev',[])]+([c['s']] if c['n']=='Ftitle' else []));got={}
+    for q in sorted([q for q in Q if c['s']-.001<=q[1]<c['e']-.001],key=lambda q:q[1]):
+        if q[0]=='st_gate' or any(abs(c['s']+float(a[1:5])-q[1])<.002 and a.endswith(q[0]+c['a']) for a in AT):out.append(q);continue
+        j=min(range(len(M)),key=lambda j:abs(M[j]-q[1]),default=None)
+        if j is not None and abs(M[j]-q[1])<=.2:got[j]=q
+        else:print('sound without a text, left out',round(q[1],2),q[0],c['a'])
+    out+=got.values()
+Q=out
 E=sorted(Q,key=lambda q:q[1])
 BED={'st_murmur','st_aircon','st_cafe','cricket','snore','choir','st_tick','typing_user','st_water','st_heart','impact-bass-1','st_gate'} # one sound at a time: a sound stops when the next one starts
 E=[q if q[0] in BED else (*q[:3],min([q[3]]+[p[1]-q[1]+.03 for p in E if p[1]-q[1]>.12])) for q in E]
