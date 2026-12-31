@@ -62,3 +62,9 @@ Recordings, by clock time in the file name (kept outside git; crop the black bar
 - 18-44-06 owner tour, sign; 18-44-31 tasting before opening; 18-45-19, 18-45-45, 18-47-13, 18-47-55 opening day crowd, band, flowers, guests eating; 18-46-25, 18-46-52 guests interviewed outside
 - 18-48-27 vertical review: sign, menu close-up, plates, dips; 18-52-02 the 569 set on the table; 18-52-36 menu in hand; 18-51-46 pork flavours in boxes
 - 18-49-08 table talk with owner; 18-49-37, 18-50-00 dark interview look, set names, raw pork; 18-51-06 three guests eating
+
+## New film, part 1 (hook to the end of storm 1)
+- `edit/shots_v2.py` is the shot list for `script_voice_v2.txt`; build with `SHOTS=shots_v2 SCRIPT=<first 46 lines>`. `edit/music.py` = songs per part.
+- `V r<mmss><slice>` shots are ~3 s slices of the owner's 16 recordings. Slices are not aligned to the cuts inside the source: check the first and last frame, move with `at` / `sp`. `up=1` puts the caption at the top where the source has its own words at the bottom.
+- The person in white beside the owner in the interview recordings is the host, not the partner คุณใหม่: never caption them as such.
+- Voice: 13.9 min in one file, all script lines are there.

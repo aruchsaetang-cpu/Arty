@@ -10,3 +10,4 @@ canvas,#im,svg{position:absolute;inset:0;width:1920px;height:1080px}#im{object-f
 .l{bottom:44px}
 path{fill:none;stroke:#e02b2b;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
 #src{position:absolute;left:36px;bottom:26px;font:500 38px K;line-height:1.25;color:#fff;background:#1d1a1ddd;border-radius:12px;padding:6px 18px 8px}#src.a{background:#ffc21f;color:#1d1a1d}
+.tx.up{top:34px!important;bottom:auto!important}

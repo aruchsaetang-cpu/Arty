@@ -1,8 +1,8 @@
 # shots.py + script + aligned voice -> edl.json, data.json (cuts, texts), sfx.json, cut voice at 16 kHz.  WOLF=media build.py <scratch with al0-2.txt and asr/v16.wav>
 import json,re,sys,os,wave,hashlib,subprocess,numpy as np
 from rapidfuzz.distance import Levenshtein
-from shots import SH,SECT
-S=sys.argv[1]+'/';MED=os.environ['WOLF'];FPS=24;SR=16000;L=[l.strip() for l in open('../script_voice.txt') if l.strip()];seg=sorted(json.loads(x) for k in range(3) for x in open(S+f'al{k}.txt'))
+SH,SECT=(lambda m:(m.SH,m.SECT))(__import__(os.environ.get('SHOTS','shots')))
+S=sys.argv[1]+'/';MED=os.environ['WOLF'];FPS=24;SR=16000;L=[l.strip() for l in open(os.environ.get('SCRIPT','../script_voice.txt')) if l.strip()];seg=sorted(json.loads(x) for k in range(3) for x in open(S+f'al{k}.txt'))
 n=lambda s:re.sub(r'[^\wก-๙]|ๆ','',s.lower())
 a='';ai=[];b='';bt=[]
 for i,l in enumerate(L):
@@ -52,8 +52,8 @@ for i,(an,k,o) in enumerate(SH):
     if k[0] in'VRG':assert k not in used,('used twice',k,an,used[k]);used[k]=an
     if k[0]=='V':
         c['o']=o.get('at',0);need=c['o']+(e-s);have=VN[k[1:]]/24;assert have-need>-1.2,('clip too short',k,an,need,have)
-        c['sp']=round(min(1,(have-.05-c['o'])/(e-s)),3)
-    for q in('p','src'):
+        c['sp']=round(min(o.get('sp',1),(have-.05-c['o'])/(e-s)),3)
+    for q in('p','src','up'):
         if q in o:c[q]=o[q]
     lo=s+.05
     if 'ev' in o:c['ev']=[round(max(tm(v)-s-.03,.04),3) for v in o['ev']]
