@@ -88,3 +88,4 @@ Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, 
 - `script_part1.txt` = hook + the 8 new lines + the kept lines; `edit/shots_p1.py` takes its shots from `shots_v2.py` and moves the line numbers (`M`). `music.py` uses the same `M`.
 - Part 2 GIFs, the owner said "choose the ones you recommend": S1 waiting, S3 cheaper, S6 still hungry, S8 never comes back.
 - The page screen ("ไม่พบเพจนี้") is drawn, so it is tagged ภาพจำลอง.
+- Part 2 line 59: the recording said "เชื่อได้ใจได้ไหม"; the extra "ได้" was cut out of the voice (owner: it is wrong).
