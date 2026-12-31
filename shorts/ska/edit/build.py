@@ -1,7 +1,7 @@
 # shots.py + script + aligned voice -> edl.json, data.json (cuts, texts), sfx.json, cut voice at 16 kHz.  WOLF=media build.py <scratch with al0-2.txt and asr/v16.wav>
 import json,re,sys,os,wave,hashlib,subprocess,numpy as np
 from rapidfuzz.distance import Levenshtein
-SH,SECT=(lambda m:(m.SH,m.SECT))(__import__(os.environ.get('SHOTS','shots')))
+_m=__import__(os.environ.get('SHOTS','shots'));SH,SECT,BREATH=_m.SH,_m.SECT,getattr(_m,'BREATH',0)
 S=sys.argv[1]+'/';MED=os.environ['WOLF'];FPS=24;SR=16000;L=[l.strip() for l in open(os.environ.get('SCRIPT','../script_voice.txt')) if l.strip()];seg=sorted(json.loads(x) for k in range(3) for x in open(S+f'al{k}.txt'))
 n=lambda s:re.sub(r'[^\wก-๙]|ๆ','',s.lower())
 a='';ai=[];b='';bt=[]
@@ -28,7 +28,7 @@ for i in range(int(T0*100),len(sp)):
 edl=[];cur=T0;out=.1;M=[(T0,out)]
 for g0,g1 in gaps: # no silent parts: only a breath stays
     near=lambda A:min(abs(g1-v) for v in A)<.25
-    keep=min(g1-g0,.18 if near(sect) else .09 if near(line) else .06);c0=g0+keep*.4;c1=g1-keep*.6
+    BR=BREATH;calm=BR and g1<line[BR]+.25;keep=min(g1-g0,(.5 if near(line[1:2]) else .36 if near([v for v,l in zip(line,L) if l.strip()]) else .14) if calm else .18 if near(sect) else .09 if near(line) else .06);c0=g0+keep*.4;c1=g1-keep*.6
     if c0-cur>.05:edl.append([cur,c0,out]);out+=c0-cur;M+=[(c0,out),(c1,out)];cur=c1
 edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+.6)*FPS)/FPS
 mx,my=zip(*M);f=lambda t:float(np.interp(t,mx,my));tm=lambda an:f(src(an));fr=lambda t:round(t*FPS)/FPS

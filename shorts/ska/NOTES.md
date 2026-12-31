@@ -65,6 +65,8 @@ Recordings, by clock time in the file name (kept outside git; crop the black bar
 
 ## New film, part 1 (hook to the end of storm 1)
 - `edit/shots_v2.py` is the shot list for `script_voice_v2.txt`; build with `SHOTS=shots_v2 SCRIPT=<first 46 lines>`. `edit/music.py` = songs per part.
-- `V r<mmss><slice>` shots are ~3 s slices of the owner's 16 recordings. Slices are not aligned to the cuts inside the source: check the first and last frame, move with `at` / `sp`. `up=1` puts the caption at the top where the source has its own words at the bottom.
+- Footage from the owner's recordings: `edit/takes.txt` + `takes.sh` cut single takes with no hidden cut and **no burned-in words** (owner: "use the scene that not have original sub"). Never use the old ~3 s slices again: cuts hidden inside them made the intro feel rushed. Short takes are slowed with motion interpolation.
+- Intro: owner found three pictures in two seconds rushed. One picture per sentence, at least 1.6 s, and `BREATH` leaves 0.36 s between intro sentences (0.5 s after the hook).
+- `y..` takes = the owner's clip for street barbecue shops, used when the story talks about them.
 - The person in white beside the owner in the interview recordings is the host, not the partner คุณใหม่: never caption them as such.
 - Voice: 13.9 min in one file, all script lines are there.
