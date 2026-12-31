@@ -9,7 +9,7 @@ One plate (กินเอาตาย, 569 baht) is put in front of four people
 Pages could not be opened from here (network rules / bot checks). Everything below was read through web search extracts, so re-read the page before publishing.
 - 100 branches in 5 years (2565-2569), modern franchise, first food business of both, from 269 baht: Brand Buffet https://www.brandbuffet.in.th/2022/06/bie-the-ska-launch-new-business-thai-bbq/ , บ้านเมือง https://www.banmuang.co.th/column/economy/6794
 - ถนนวัฒนธรรม, 200 people, Chinese tourists as one reason: เส้นทางเศรษฐี https://www.sentangsedtee.com/celebrity-avocation/article_214378
-- Opening day is 1 June in one report and 2 June in others: the script says "ต้นเดือน".
+- Opening day: 1 June 2565 (ไทยโพสต์ 154082, บ้านเมือง 6794); คมชัดลึก 517423 says 2 June. The new script says 1 June. The working copy of the script is now the owner's Google Doc "SKA หมูกระทะ - script".
 - Sets 269 / 369 / 569: Kapook https://hilight.kapook.com/view/224262 , คมชัดลึก https://www.komchadluek.net/entertainment/517423
 - Soil on vegetables, slow service, pricey for something that is not a buffet: เดลินิวส์ https://www.dailynews.co.th/news/1113499/
 - Owner's reply, 3 June 2565: มติชน https://www.matichon.co.th/entertainment/news_3381584
