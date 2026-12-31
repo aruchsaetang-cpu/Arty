@@ -1,4 +1,5 @@
 # Part 2 (../script_voice_v2.txt, lines 46-105): storm 2 (clean), 3 (people gone), 4 (rivals). Same columns as shots.py.
+TAIL=.08
 SECT=[46,70,82]
 # song for what happens: soil and trust = low worry, the famous name = lounge, people gone = sad piano, the circle = serious, rivals and sums = light
 MUSIC=[(None,'thief'),('60','backbay'),('66','fretless'),('70','bittersweet'),('77','mirror'),('82','koolkats'),('95','guy'),('102','hepcats'),('104','mirror')]

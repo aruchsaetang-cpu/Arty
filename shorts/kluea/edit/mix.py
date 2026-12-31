@@ -14,7 +14,7 @@ def loud(a):
 r=rms(x);VO=np.sqrt((r[r>.02]**2).mean());BED={'st_murmur','st_aircon','st_cafe','cricket','snore','choir','st_tick','typing_user','st_water','st_heart'}
 for f,t,db,mx in json.load(open('sfx.json')):
     if f not in C:C[f]=soft(rd(LIB.get(f) or f'{d}/{f}.wav'))
-    a=C[f];p=abs(a);k=int(np.argmax(p>p.max()*.05));h=min(int(np.argmax(p>p.max()*.5))-k,int(.3*SR));t-=h/SR;a=a[k:k+int(mx*SR)+h].copy() # the hit itself lands on the cut
+    a=C[f];p=abs(a);k=int(np.argmax(p>p.max()*.05));h=min(int(np.argmax(p>p.max()*.5))-k,int(.3*SR));t-=h/SR;c=max(0,h-int(float(os.environ.get('LEAD','.3'))*SR));t+=c/SR;a=a[k+c:k+int(mx*SR)+h].copy() # the hit itself lands on the cut; LEAD: how early the run-up may start, so it never covers the last word
     a*=VO*10**((db-(4 if f in BED else 0))/20)/max(loud(a),1e-6);a*=min(1,.75/abs(a).max());n=min(len(a)//2,int(.2*SR));a[-n:]*=np.linspace(1,0,n);a[:96]*=np.linspace(0,1,96);i=max(0,int(t*SR));m[i:i+len(a)]+=a
 b=np.zeros(len(m),'f4');h=int(.012*SR)
 for a,e,t in json.load(open('edl.json')):s=x[int(a*SR):int(e*SR)].copy();s[:h]*=np.linspace(0,1,h);s[-h:]*=np.linspace(1,0,h);i=int(t*SR);b[i:i+len(s)]+=s
@@ -28,5 +28,5 @@ if mu:
     ev,es=env(b[:N0],60),env(m[:N0],12);g=np.where(ev<VO*.25,2.0,1.0)*np.where(es>VO*.3,.8,1.0);g=np.convolve(np.pad(g,(30,30),'edge'),np.hanning(41)/np.hanning(41).sum(),'same')[30:-30];z*=np.interp(np.arange(N0),np.arange(len(g))*480,g)[:len(z),None]
     wet=np.zeros((N0,2),'f4');wet[:len(z)]=z
 else:wet=np.zeros((N0,2),'f4')
-m=dry[:,None]+wet;f=int(.4*SR);m[-f:]*=np.linspace(1,0,f)[:,None]
+m=dry[:,None]+wet;f=int(float(os.environ.get('FADE','.4'))*SR);m[-f:]*=np.linspace(1,0,f)[:,None]
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','volume=4.5dB,aresample=192000,alimiter=limit=0.8:level=0:attack=3:release=60,aresample=48000,volume=-3dB','-ac','2',o],input=m.astype('<f4').tobytes(),check=True);print(o,D,'peak',20*np.log10(abs(m).max()))

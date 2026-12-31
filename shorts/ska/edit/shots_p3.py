@@ -1,4 +1,5 @@
 # Part 3 (../script_voice_v2.txt, lines 106-152): storm 5 (place), the advertising, four ways out. Same columns as shots.py.
+TAIL=.08
 SECT=[106,119,130,143]
 MUSIC=[(None,'thief'),('112','mirror'),('119','guy'),('130','koolkats'),('143','hepcats'),('151','backbay')]
 SH=[

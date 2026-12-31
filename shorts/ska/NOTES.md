@@ -75,7 +75,7 @@ Recordings, by clock time in the file name (kept outside git; crop the black bar
 ## Story curve (owner's order: Hook, Build, Twist, Peak, Payoff; the words stay as they are)
 Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, storm 1). Twist 46-152 (dirty, people gone, rivals, place, marketing, choices: each one a new problem). Peak 153-165 (last storm, silence). Payoff 166-217 (strengths and weaknesses, why, what we would do, ending). Music and pictures grow until line 165, then calm down.
 - No cover picture inside the film (owner adds the cover).
-- Pauses: cut hard everywhere, intro too (owner). build.py cuts only gaps of 0.17 s or more and keeps 0.12 s inside a line, 0.14 s between lines, 0.16 s at sections; most of that is the tail of the last word, so "บอก" is never cut.
+- Pauses (owner asked three times: no silence, no gaps): build.py cuts every gap of 0.15 s or more down to 0.09 s inside a line, 0.12 s between lines, 0.14 s at sections. A breath standing alone counts as a gap. 70% of what stays is the tail of the last word, so no word loses its end. `TAIL` = room at the end of a part (0.08 s when another part follows).
 
 ## Part 1 structure (same order as the main reference channel)
 - Real event and date, then the name, then the character tells and asks. Key question in black and white (`bw=1` in `shots_v2.py`), then the title card, then storm by storm.
@@ -102,4 +102,5 @@ Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, 
 - The recording is split at the storm cards into four parts. Each part keeps its old line numbers, so `shots_p1.py`-`shots_p3.py` work without changes.
 - `edit/shots_p4.py`: storm 6 (silence), strong and weak points, the six storms against the trust bar, what we would do, the ending. New scenes in `cut.js`: `hits1` `hits2` `pick1` `pick2` `zero` `review` `sw` `closed3` `cam` `hero` `label` `pause` `still` `hold` `again2`.
 - Chapter cards now move slowly the whole time.
-- Whole film: 10:37, no clip or GIF used twice across the parts. Chapter times and music credits are in `description.txt`.
+- Whole film: 9:57, no clip or GIF used twice across the parts. Chapter times and music credits are in `description.txt`.
+- "ผมจะบอก" sounded cut twice. The word was whole, but the swoosh of the next picture ran over its end and the recorded word is only 0.15 s long. Fix: the word is stretched (same pitch), and `mix.py` starts the run-up of an effect at most 0.08 s early (`LEAD=.08`; `FADE` = fade at the end of a part). Check effects against word ends, not only the voice cuts.

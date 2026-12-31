@@ -13,6 +13,7 @@ def mv(o):
     return o
 at=lambda a:next(i for i,s in enumerate(OLD) if s[0]==a)
 old=lambda i,j=None:[(M(a),k,mv(o)) for a,k,o in OLD[i:j]]
+TAIL=.08
 SECT=[9,15,26,32];HOOK=1;BREATH=0
 SH=old(0,at('1'))+[
 ("1","Vr27",dict(t=[("1","ปลายปี","<i>2567</i>")])),

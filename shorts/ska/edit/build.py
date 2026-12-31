@@ -19,18 +19,21 @@ def src(an): # voice time of "line" or "line:phrase", moved to the nearest speec
     l,_,p=an.partition(':');l=int(l);q=n(L[l]).find(n(p)) if p else 0;assert q>=0,(an,L[l]);t=float(np.interp(idx[(l,q)],X,Y));d=on-t;c=d[np.abs(d).argmin()];return t+c if abs(c)<(.22 if p else .45) else t
 w=wave.open(S+'asr/v16.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f4')/32768;h=SR//100
 db=20*np.log10(np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1))+1e-7);sp=np.convolve(db>-39,np.ones(5),'same')>0
+r=np.flatnonzero(np.diff(np.r_[0,sp.astype(int),0]))
+for p,q in zip(r[::2],r[1::2]):
+    if db[p:q].max()<-30:sp[p:q]=False # a breath standing alone is a gap too
 T0=max(0,np.flatnonzero(sp)[0]/100-.06);T1=min(len(x)/SR,np.flatnonzero(sp)[-1]/100+.15);sect=[src(str(i)) for i in SECT];line=[src(str(i)) for i in range(len(L))];gaps=[];s=None
 for i in range(int(T0*100),len(sp)):
     if not sp[i] and s is None:s=i
     if sp[i] and s is not None:
-        if i-s>=17:gaps.append((s/100,i/100)) # a shorter stop belongs to the word: cut it and "บอก" sounds unfinished
+        if i-s>=11:gaps.append((s/100,i/100)) # a shorter stop belongs to the word: cut it and "บอก" sounds unfinished
         s=None
 edl=[];cur=T0;out=.1;M=[(T0,out)]
 for g0,g1 in gaps: # no silent parts: only a breath stays
     near=lambda A:min(abs(g1-v) for v in A)<.25
-    BR=BREATH;calm=BR and g1<line[BR]+.25;keep=min(g1-g0,(.5 if near(line[1:2]) else .36 if near([v for v,l in zip(line,L) if l.strip()]) else .22) if calm else .16 if near(sect) else .14 if near(line) else .12);c0=g0+keep*.65;c1=g1-keep*.35 # most of what stays is the tail of the word
+    BR=BREATH;calm=BR and g1<line[BR]+.25;keep=min(g1-g0,(.5 if near(line[1:2]) else .36 if near([v for v,l in zip(line,L) if l.strip()]) else .22) if calm else .10 if near(sect) else .08 if near(line) else .05);c0=g0+keep*.7;c1=g1-keep*.3 # most of what stays is the tail of the word
     if c0-cur>.05:edl.append([cur,c0,out]);out+=c0-cur;M+=[(c0,out),(c1,out)];cur=c1
-edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+.6)*FPS)/FPS
+edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+getattr(_m,'TAIL',.6))*FPS)/FPS # TAIL: a part that another part follows has no room at its end
 mx,my=zip(*M);f=lambda t:float(np.interp(t,mx,my));tm=lambda an:f(src(an));fr=lambda t:round(t*FPS)/FPS
 json.dump([[round(i,3) for i in e] for e in edl],open('edl.json','w'))
 WC={'a':('09_open_palm',.5,5.2),'b':('09_open_palm',5.2,9.3),'c':('02_hands_together',3.45,6.9),'d':('09_open_palm',.9,6.2),'p':('08_point_at_you',.5,7.6),'n':('07_count_123',.5,9.3),'w':('01_wave',.5,8.8)}
