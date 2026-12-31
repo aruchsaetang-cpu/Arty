@@ -90,3 +90,4 @@ Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, 
 - The page screen ("ไม่พบเพจนี้") is drawn, so it is tagged ภาพจำลอง.
 - Part 2 line 59: the recording said "เชื่อได้ใจได้ไหม"; the extra "ได้" was cut out of the voice (owner: it is wrong).
 - Part 1 line 7: owner wants "ไม่มีใครบอกเลย"; "เค้า" was cut out of the voice.
+- Part 1 line 44: "ค่าที่เช่าที่" -> "ค่าเช่าที่", the extra "ที่" cut out of the voice.
