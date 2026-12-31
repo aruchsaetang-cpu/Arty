@@ -1,9 +1,9 @@
 # Lovely Drink, long film
 
-`script_voice_v2.txt` is the new script, waiting for the owner's OK and voice. `script_voice.txt` is the first one (film exists).
+`script_voice_v3.txt` is the current script (detective case, five suspects), waiting for the owner's OK and voice. `script_voice_v2.txt` told it as storms, the same shape as SKA, so it was replaced. `script_voice.txt` is the first one (film exists).
 
 ## Owner's idea (three voice notes)
-- Tell it as storms, like the SKA film. Not about drama, not about the person. Not only "costs were high".
+- (Replaced: storms are SKA's shape now.) Not about drama, not about the person. Not only "costs were high".
 - Every clip, from now on, has a strengths and weaknesses part.
 - 70% of a drink is the recipe. Fame sells the first bottle only.
 - Positioning: Sponsor has one clear job, Lovely Drink sat in the middle (not water, not soda, not function). The love image does not move thirsty people.

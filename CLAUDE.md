@@ -32,5 +32,11 @@ Rules:
 
 ## Every clip tells its story in its own way (user request)
 - Before the outline (step 3), search YouTube for the same topic. If others already tell it that way, change the angle.
-- No two of the user's own clips share the same story device. In use: เกลือ TCG = follow one box, Big C = the shopping cart, Fastwork = the bridge, SKA = six storms + trust bar.
-- Lovely Drink v2 still has "five storms", the same as SKA: it needs a new device before its voice is recorded.
+- The wrapper may repeat: intro, outro, the wolf, edit and sound style. The filling must not (YouTube's rule on repetitive content): each clip needs its own 1 question, 2 evidence, 3 conclusion, and its own story shape.
+- Taken so far, do not reuse:
+  - เกลือ TCG: follow one box. Why open a shop that loses? Conclusion: the shop earns through the next video.
+  - Big C: the shopping cart. Why close stores while profit rises? Conclusion: the people changed, not the building.
+  - Fastwork: the bridge. Why does more sales mean more loss? Conclusion: once people have met, where do we stand.
+  - SKA: six storms + trust bar. Which storm made people never return? Conclusion: trust brings people back.
+  - Lovely Drink (script v3): a detective case with five suspects. Who killed a bottle that sold well? Conclusion: a drink with no job is one nobody needs.
+- Before a new script is shown, compare its question, evidence and conclusion with this list and add it here.

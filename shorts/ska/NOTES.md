@@ -80,3 +80,6 @@ Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, 
 ## Part 1 structure (same order as the main reference channel)
 - Real event and date, then the name, then the character tells and asks. Key question in black and white (`bw=1` in `shots_v2.py`), then the title card, then storm by storm.
 - GIFs fill the whole screen (`gifScene` in `cut.js`). The owner checks each GIF before it is used.
+
+## New opening (waiting for the owner's voice)
+`script_intro_new.txt`: 8 new lines go after the hook, in place of script lines 2-7. The old take of "ย้อนกลับไปวันที่หนึ่งมิถุนายน" moves to just before the owner's real name. Everything else keeps its voice. Reason: other videos open with the launch date and the 100-branch goal.
