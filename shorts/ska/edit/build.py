@@ -18,17 +18,17 @@ on=np.array([s for _,s,_,_ in seg])
 def src(an): # voice time of "line" or "line:phrase", moved to the nearest speech start
     l,_,p=an.partition(':');l=int(l);q=n(L[l]).find(n(p)) if p else 0;assert q>=0,(an,L[l]);t=float(np.interp(idx[(l,q)],X,Y));d=on-t;c=d[np.abs(d).argmin()];return t+c if abs(c)<(.22 if p else .45) else t
 w=wave.open(S+'asr/v16.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f4')/32768;h=SR//100
-db=20*np.log10(np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1))+1e-7);sp=np.convolve(db>-44,np.ones(7),'same')>0
+db=20*np.log10(np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1))+1e-7);sp=np.convolve(db>-39,np.ones(5),'same')>0
 T0=max(0,np.flatnonzero(sp)[0]/100-.06);T1=min(len(x)/SR,np.flatnonzero(sp)[-1]/100+.15);sect=[src(str(i)) for i in SECT];line=[src(str(i)) for i in range(len(L))];gaps=[];s=None
 for i in range(int(T0*100),len(sp)):
     if not sp[i] and s is None:s=i
     if sp[i] and s is not None:
-        if i-s>=9:gaps.append((s/100,i/100))
+        if i-s>=8:gaps.append((s/100,i/100))
         s=None
 edl=[];cur=T0;out=.1;M=[(T0,out)]
 for g0,g1 in gaps: # no silent parts: only a breath stays
     near=lambda A:min(abs(g1-v) for v in A)<.25
-    BR=BREATH;calm=BR and g1<line[BR]+.25;keep=min(g1-g0,(.5 if near(line[1:2]) else .36 if near([v for v,l in zip(line,L) if l.strip()]) else .14) if calm else .18 if near(sect) else .09 if near(line) else .06);c0=g0+keep*.4;c1=g1-keep*.6
+    BR=BREATH;calm=BR and g1<line[BR]+.25;keep=min(g1-g0,(.5 if near(line[1:2]) else .36 if near([v for v,l in zip(line,L) if l.strip()]) else .14) if calm else .12 if near(sect) else .07 if near(line) else .04);c0=g0+keep*.4;c1=g1-keep*.6
     if c0-cur>.05:edl.append([cur,c0,out]);out+=c0-cur;M+=[(c0,out),(c1,out)];cur=c1
 edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+.6)*FPS)/FPS
 mx,my=zip(*M);f=lambda t:float(np.interp(t,mx,my));tm=lambda an:f(src(an));fr=lambda t:round(t*FPS)/FPS

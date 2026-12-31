@@ -2,7 +2,7 @@
 # V r....x = a slice of the owner's screen recordings (takes.txt: one take, no burned-in words).
 SECT=[7,12,23,29]
 HOOK=1
-BREATH=12 # up to this line the voice gets room to breathe (owner: the intro was a bit rushed)
+BREATH=0 # owner: cut the quiet parts and gaps, the intro too
 def T(*a):return list(a)
 SH=[
 ("0","Vr33",dict(t=[("0","เจ้าของบอก","“กิน<i>เอาตาย</i>”")])),
