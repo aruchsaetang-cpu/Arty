@@ -53,7 +53,7 @@ for i,(an,k,o) in enumerate(SH):
     if k[0]=='V':
         c['o']=o.get('at',0);need=c['o']+(e-s);have=VN[k[1:]]/24;assert have-need>-1.2,('clip too short',k,an,need,have)
         c['sp']=round(min(o.get('sp',1),(have-.05-c['o'])/(e-s)),3)
-    for q in('p','src','up'):
+    for q in('p','src','up','tag'):
         if q in o:c[q]=o[q]
     lo=s+.05
     if 'ev' in o:c['ev']=[round(max(tm(v)-s-.03,.04),3) for v in o['ev']]
@@ -86,7 +86,7 @@ for nm,v,c in sorted(SP,key=lambda q:q[1]):
         if last[0]==last[1]==f:f=('whoosh-short','click_user','bloop_user')[(alt+1)%3];f='click_user' if f==last[0] else f
     last=[last[1],f];E.append([f,round(max(v,0),3),{'kaching':-.5,'st_gate':-5}.get(f,-3.5),1.5])
 for q,p in zip(E,E[1:]):q[3]=round(min(q[3],max(.15,p[1]-q[1]+.03)),3)
-if getattr(_m,'HOOK',0):E=[['hook_build',0,2,4]]+[q for q in E if q[1]>=cuts[2]['s']-.1] # one built sound for the hook (hook_sfx.py)
+if getattr(_m,'HOOK',0):E=[q for q in E if q[1]>.5] # the clip opens with the owner's impact sound alone (hook_add.py)
 y=np.zeros(int(D*SR)+SR,'f4')
 for p,q,o in edl:v=x[int(p*SR):int(q*SR)];i=int(o*SR);y[i:i+len(v)]+=v
 w=wave.open(S+'voice_cut16.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(y[:int(D*SR)],-1,1)*32767).astype('<i2').tobytes());w.close()

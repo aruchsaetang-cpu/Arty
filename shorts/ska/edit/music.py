@@ -35,6 +35,7 @@ m[:K*h]*=np.interp(np.arange(K*h),np.arange(K)*h+h/2,u)[:,None]
 if END>at('13')+20: # after the intro: thin beginnings of songs are lifted, thick parts held back
     i0=int(at('13')*SR)//h;K=len(m)//h-i0;z=m[i0*h:(i0+K)*h].mean(1);N=1<<int(np.ceil(np.log2(len(z))));z=np.fft.irfft(np.fft.rfft(z,N)*(np.fft.rfftfreq(N,1/SR)>350),N)[:len(z)]
     u=np.clip((.03/lev(z,300))**.6,.6,2.5);u[:100]=1+(u[100]-1)*np.linspace(0,1,100);m[i0*h:(i0+K)*h]*=np.interp(np.arange(K*h),np.arange(K)*h+h/2,u)[:,None]
+T=np.arange(len(m))/SR;m*=np.interp(T,[at('20'),at('23'),at('23')+3],[1,1.3,1]).astype('f4')[:,None] # the music leans in towards the trust bar
 g=np.ones(len(m),'f4')
 for a,b,q in HOLE:
     s,e=at(a)+q,en(b)

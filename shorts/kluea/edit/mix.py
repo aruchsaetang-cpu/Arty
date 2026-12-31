@@ -14,7 +14,7 @@ def loud(a):
 r=rms(x);VO=np.sqrt((r[r>.02]**2).mean());BED={'st_murmur','st_aircon','st_cafe','cricket','snore','choir','st_tick','typing_user','st_water','st_heart'}
 for f,t,db,mx in json.load(open('sfx.json')):
     if f not in C:C[f]=soft(rd(LIB.get(f) or f'{d}/{f}.wav'))
-    a=C[f];p=abs(a);k=int(np.argmax(p>p.max()*.05));h=min(int(np.argmax(p>p.max()*.5))-k,int(.3*SR));k,h=(0,0) if f=='hook_build' else (k,h);t-=h/SR;a=a[k:k+int(mx*SR)+h].copy() # the hit itself lands on the cut
+    a=C[f];p=abs(a);k=int(np.argmax(p>p.max()*.05));h=min(int(np.argmax(p>p.max()*.5))-k,int(.3*SR));t-=h/SR;a=a[k:k+int(mx*SR)+h].copy() # the hit itself lands on the cut
     a*=VO*10**((db-(4 if f in BED else 0))/20)/max(loud(a),1e-6);a*=min(1,.75/abs(a).max());n=min(len(a)//2,int(.2*SR));a[-n:]*=np.linspace(1,0,n);a[:96]*=np.linspace(0,1,96);i=max(0,int(t*SR));m[i:i+len(a)]+=a
 b=np.zeros(len(m),'f4');h=int(.012*SR)
 for a,e,t in json.load(open('edl.json')):s=x[int(a*SR):int(e*SR)].copy();s[:h]*=np.linspace(0,1,h);s[-h:]*=np.linspace(1,0,h);i=int(t*SR);b[i:i+len(s)]+=s

@@ -66,7 +66,7 @@ Recordings, by clock time in the file name (kept outside git; crop the black bar
 ## New film, part 1 (hook to the end of storm 1)
 - `edit/shots_v2.py` is the shot list for `script_voice_v2.txt`; build with `SHOTS=shots_v2 SCRIPT=<first 46 lines>`. `edit/music.py` = songs per part.
 - Footage from the owner's recordings: `edit/takes.txt` + `takes.sh` cut single takes with no hidden cut and **no burned-in words** (owner: "use the scene that not have original sub"). Never use the old ~3 s slices again: cuts hidden inside them made the intro feel rushed. Short takes are slowed with motion interpolation.
-- Hook sound (owner asked for one that grabs viewers): `edit/hook_sfx.py` = meat sizzle at frame 0, rising tension, drum hit on the CLOSED sign. Sounds from the vidIQ library, kept out of the repo.
+- Hook sound: the owner's own impact sound (their pick, sound 3) opens the clip at 0 s (`hook_add.py`, file `hook_c.wav`, kept outside git).
 - Intro: owner found three pictures in two seconds rushed. One picture per sentence, at least 1.6 s, and `BREATH` leaves 0.36 s between intro sentences (0.5 s after the hook).
 - `y..` takes = the owner's clip for street barbecue shops, used when the story talks about them.
 - The person in white beside the owner in the interview recordings is the host, not the partner คุณใหม่: never caption them as such.

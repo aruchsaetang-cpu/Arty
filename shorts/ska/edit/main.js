@@ -23,6 +23,7 @@ const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n
   for(const e of d.children){const W=e.getBoundingClientRect().width;if(W>1700)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*1700/W+'px'}
   for(const e of d.querySelectorAll('i')){const h=document.createElement('u');h.style.width=100*io(P(t,q[0]+.2,.3))+'%';e.append(h)}
   d.style.opacity=Math.min(1,u*3);d.style.transform=`rotate(${i%2?1.6:-1.8}deg) scale(${u<1?1.7-.7*out(u):1+.045*Math.exp(-9*(t-q[0]-.16))*Math.cos((t-q[0])*38)})`}
+ if(c.tag){const d=document.createElement('div');d.className='tag';d.textContent=c.tag;d.style.opacity=Math.min(1,k/.12);$('txt').append(d)}
  return n};
 const TD=.34;let last=-1;
 window.renderAt=async t=>{const st=$('st'),pv=$('prev');if(t<.02){await paint(0);const g=$('fl').getContext('2d');g.setTransform(1,0,0,1,0,0);$('fl').style.display='';$('txt').replaceChildren();$('cr').textContent='';$('scr').style.opacity=0;g.drawImage(A.cover,0,0,1920,1080);return'cover'} // the owner's cover is the very first frame
