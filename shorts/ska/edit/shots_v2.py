@@ -1,10 +1,11 @@
 # Part 1 of the new script (../script_voice_v2.txt, lines 0-45): hook, intro, the start, storm 1. Same columns as shots.py.
 # V r....x = a slice of the owner's screen recordings (takes.txt: one take, no burned-in words).
 SECT=[7,12,23,29]
+HOOK=1
 BREATH=12 # up to this line the voice gets room to breathe (owner: the intro was a bit rushed)
 def T(*a):return list(a)
 SH=[
-("0","Vr33",dict(t=[("0","เจ้าของบอก","“กิน<i>เอาตาย</i>”")],snd=[("0","kaching")])),
+("0","Vr33",dict(t=[("0","เจ้าของบอก","“กิน<i>เอาตาย</i>”")])),
 ("0:แต่ร้าน","Vclosed",dict(at=2.3,t=[("0:แต่ร้าน","แต่ร้านดัน","<i>ตายก่อน</i>")])),
 ("1","Vr08",dict(t=[("1","ย้อนกลับไป","<i>1 มิถุนายน</i> 2565")])),
 ("2","Xowner",dict(ev=["2","2:ที่มีคนตาม"])),
