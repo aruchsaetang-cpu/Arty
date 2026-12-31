@@ -8,7 +8,7 @@ const load=u=>{let i=VC.get(u);if(!i){i=new Image();i.src=u;VC.set(u,i);Q.push(i
 const p4=n=>String(n).padStart(4,'0');
 // one frame of a real clip (name, seconds into it) / of a GIF
 const vid=(n,s)=>load(`/wolf/ska/v_${n}/${p4(1+Math.min(VN[n]-1,Math.max(0,Math.floor(s*24))))}.jpg`);
-const GN={a_eat4:31,a_jaw6:144,a_nod8:30,a_panic2:115,a_shock3:25,a_spark4:25,m_cry1:24,m_drool1:45,m_hungry5:102,m_math5:138,m_mind2:47,m_pop3:144,m_shock2:133,m_shock5:66,m_travolta2:96,g_n11:99,g_n12:23,g_r1:43,c28663010:120,c30198820:120,c35597687:120,c6980085:120,c8627749:120};
+const GN={a_eat4:31,a_jaw6:144,a_nod8:30,a_panic2:115,a_shock3:25,a_spark4:25,m_cry1:24,m_drool1:45,m_hungry5:102,m_math5:138,m_mind2:47,m_pop3:144,m_shock2:133,m_shock5:66,m_travolta2:96,g_n11:99,g_n12:23,g_r1:43,g_s1:22,g_s3:91,g_s6:46,g_s8:65,c28663010:120,c30198820:120,c35597687:120,c6980085:120,c8627749:120};
 const gif=(n,s)=>load(`/wolf/ska2/${n}/${p4(1+Math.floor(Math.max(0,s)*24)%GN[n])}.jpg`);
 const P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**4,lerp=(a,b,x)=>a+(b-a)*x,back=x=>x<=0?0:1+2.4*(x-1)**3+1.4*(x-1)**2;
 const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
@@ -106,6 +106,11 @@ const S={
  // what a mall price pays for
  mall(k,e){bg(930,1);['ค่าแอร์','ค่าเช่าที่','ค่าบริการ'].forEach((s,i)=>{const X=[360,960,1560][i];drop(k,.12+i*.14,X,900,420,()=>shop('ห้าง',[BLU,GRN,'#b8690a'][i]));bar(k,e[i+1],s,'จ่ายให้',X,330,[BLU,GRN,RED][i],96)});bar(k,e[0],'ร้านในห้าง','',960,70,INK,90)},
  // the owner in front of his shop
+ owner2(k,e){bg(930,1);at(1290,900,0,1,()=>shopP(1080));const q=out(P(k,-.05,.4));at(560-(1-q)*700,1080,0,1,()=>face('owner',930));bar(k,e[0],'คุณบี้ เดอะสกา','ร้านของ',1300,130,RED,110)},
+ // the shop's page is gone
+ page(k,e){bg(0,1);const q=out(P(k,-.1,.35));at(960,590+(1-q)*900,-.03,1,()=>phone(500,(w,h)=>{const g=k>=e[0];x.fillStyle=g?'#c9cdd6':'#b8323f';x.fillRect(-w/2,-h/2,w,250);x.fillStyle='#fff';x.beginPath();x.arc(0,-h/2+250,82,0,7);x.fill();x.fillStyle=g?'#a4aab6':RED;x.beginPath();x.arc(0,-h/2+250,72,0,7);x.fill();T(g?'?':'SKA',0,-h/2+270,56,'#fff');T(g?'ไม่พบเพจนี้':'SKA หมูกระทะ',0,-h/2+410,50,g?GRY:INK);x.fillStyle='#dde1e8';for(let i=0;i<4;i++)x.fillRect(-w/2+60,-h/2+470+i*70,w-120-(i%2)*110,34)}));bar(k,.05,'เพจร้าน','',470,250,INK,96);bar(k,e[0],'ปิดไปแล้ว','เพจ',1560,440,RED,110)},
+ // opening day and closing day, and the question between them
+ twodays(k,e){bg(930,1);const d=(X,t,a,b,c,g)=>side(k,t,X,930,X<960?-1:1,()=>{shopP(620,{g})});d(430,.0,0,0,0,0);d(1490,.12,0,0,0,1);bar(k,e[0],'วันเปิด','',430,410,GRN,90);bar(k,e[1],'วันปิด','',1490,410,GRY,90);if(k>=e[1])arrow([770,720],[1150,720],[960,640],out(P(k,e[1],.35)),20,RED);bar(k,e[2],'เกิดอะไรขึ้น?','ระหว่างนั้น',960,40,RED,110)},
  owner(k,e){bg(930,1);at(1290,900,0,1,()=>shopP(1080));const q=out(P(k,-.05,.4));at(560-(1-q)*700,1080,0,1,()=>face('owner',930));bar(k,e[0],'เจ้าของร้าน','คือยูทูบเบอร์',1330,130,BLU,96);bar(k,e[1],'10 ล้านคน','มีคนตามเป็น',1330,800,RED,140)},
  // a hundred shops in five years
  hundred(k,e){bg(0,1);const q=P(k,.15,2.1);for(let i=0;i<100;i++){const u=P(q*100,i,2);if(u>0)at(150+(i%20)*85.5,420+Math.floor(i/20)*128,0,back(u),()=>little([RED,GRN,BLU,'#d98a12'][i%4],1.12,1))}bar(k,e[0],'100 สาขา','ประกาศว่าจะเปิดให้ครบ',e[1]&&k>e[1]?620:960,120,RED,130);if(k>=e[1])bar(k,e[1],'ใน 5 ปี','',1400,120,BLU,130)},

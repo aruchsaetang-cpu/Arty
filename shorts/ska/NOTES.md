@@ -83,3 +83,8 @@ Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, 
 
 ## New opening (waiting for the owner's voice)
 `script_intro_new.txt`: 8 new lines go after the hook, in place of script lines 2-7. The old take of "ย้อนกลับไปวันที่หนึ่งมิถุนายน" moves to just before the owner's real name. Everything else keeps its voice. Reason: other videos open with the launch date and the 100-branch goal.
+
+## New opening recorded (part 1 rebuilt)
+- `script_part1.txt` = hook + the 8 new lines + the kept lines; `edit/shots_p1.py` takes its shots from `shots_v2.py` and moves the line numbers (`M`). `music.py` uses the same `M`.
+- Part 2 GIFs, the owner said "choose the ones you recommend": S1 waiting, S3 cheaper, S6 still hungry, S8 never comes back.
+- The page screen ("ไม่พบเพจนี้") is drawn, so it is tagged ภาพจำลอง.

@@ -22,3 +22,5 @@
 
 ## Assumed numbers (tag on screen: ตัวเลขสมมติ)
 15 = 3 shop + 7 make + 4 ship and marketing + 1 profit; 35M bottles to pay back 35M; 100,000 triers; 15,000 branches x 48 bottles x 7 baht. The wallet and "70% is the recipe" are the channel's opinion.
+
+- Script v3 recorded in full by the owner (7:58); next: shot list, after the SKA parts. Still waiting for the owner's own videos.

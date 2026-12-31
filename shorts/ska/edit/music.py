@@ -4,7 +4,7 @@
 import json,os,sys,subprocess,wave,importlib,numpy as np
 MOD=importlib.import_module(os.environ.get('SHOTS','shots_v2')) # a later part brings its own song list: MUSIC=[(anchor,song)]
 o,d=sys.argv[1:3];D=json.load(open('data.json'));END=float(sys.argv[3]) if len(sys.argv)>3 else D['D'];SR=48000
-C=D['cuts'];at=lambda a:next(c['s'] for c in C if c['a']==a);en=lambda a:next(c['e'] for c in C if c['a']==a)
+C=D['cuts'];mv=getattr(MOD,'M',lambda a:a);at=lambda a:next(c['s'] for c in C if c['a']==mv(a));en=lambda a:next(c['e'] for c in C if c['a']==mv(a)) # M: line numbers moved by a new opening
 # The song follows the story: what happens, then which song.
 PLAN=[(None,'rynos'), # the hook and the storms to come: serious strings that slowly grow
  ('12','bittersweet'), # who he is, how it began
