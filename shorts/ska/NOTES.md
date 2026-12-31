@@ -66,7 +66,7 @@ Recordings, by clock time in the file name (kept outside git; crop the black bar
 ## New film, part 1 (hook to the end of storm 1)
 - `edit/shots_v2.py` is the shot list for `script_voice_v2.txt`; build with `SHOTS=shots_v2 SCRIPT=<first 46 lines>`. `edit/music.py` = songs per part.
 - Footage from the owner's recordings: `edit/takes.txt` + `takes.sh` cut single takes with no hidden cut and **no burned-in words** (owner: "use the scene that not have original sub"). Never use the old ~3 s slices again: cuts hidden inside them made the intro feel rushed. Short takes are slowed with motion interpolation.
-- Hook sound: the owner's own pick "Sundon: Impact sound" (`hook_d.wav`, outside git) plays alone for 0.75 s before the voice, untouched except volume (`hook_add.py`). The owner rejected pitched-up layers: not like the sound they picked.
+- Hook sound: the owner's own pick "Sundon: Impact sound" (`hook_d.wav`, outside git) hits at 0 s together with the voice and text (no pause), untouched except volume (`hook_add.py`). The owner rejected pitched-up layers: not like the sound they picked.
 - Intro: owner found three pictures in two seconds rushed. One picture per sentence, at least 1.6 s, and `BREATH` leaves 0.36 s between intro sentences (0.5 s after the hook).
 - `y..` takes = the owner's clip for street barbecue shops, used when the story talks about them.
 - The person in white beside the owner in the interview recordings is the host, not the partner คุณใหม่: never caption them as such.
