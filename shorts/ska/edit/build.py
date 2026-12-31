@@ -23,12 +23,12 @@ T0=max(0,np.flatnonzero(sp)[0]/100-.06);T1=min(len(x)/SR,np.flatnonzero(sp)[-1]/
 for i in range(int(T0*100),len(sp)):
     if not sp[i] and s is None:s=i
     if sp[i] and s is not None:
-        if i-s>=8:gaps.append((s/100,i/100))
+        if i-s>=17:gaps.append((s/100,i/100)) # a shorter stop belongs to the word: cut it and "บอก" sounds unfinished
         s=None
 edl=[];cur=T0;out=.1;M=[(T0,out)]
 for g0,g1 in gaps: # no silent parts: only a breath stays
     near=lambda A:min(abs(g1-v) for v in A)<.25
-    BR=BREATH;calm=BR and g1<line[BR]+.25;keep=min(g1-g0,(.5 if near(line[1:2]) else .36 if near([v for v,l in zip(line,L) if l.strip()]) else .14) if calm else .12 if near(sect) else .07 if near(line) else .04);c0=g0+keep*.4;c1=g1-keep*.6
+    BR=BREATH;calm=BR and g1<line[BR]+.25;keep=min(g1-g0,(.5 if near(line[1:2]) else .36 if near([v for v,l in zip(line,L) if l.strip()]) else .22) if calm else .16 if near(sect) else .14 if near(line) else .12);c0=g0+keep*.65;c1=g1-keep*.35 # most of what stays is the tail of the word
     if c0-cur>.05:edl.append([cur,c0,out]);out+=c0-cur;M+=[(c0,out),(c1,out)];cur=c1
 edl.append([cur,T1,out]);out+=T1-cur;M.append((T1,out));D=round((out+.6)*FPS)/FPS
 mx,my=zip(*M);f=lambda t:float(np.interp(t,mx,my));tm=lambda an:f(src(an));fr=lambda t:round(t*FPS)/FPS
