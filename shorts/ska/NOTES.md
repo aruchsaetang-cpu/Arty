@@ -71,3 +71,6 @@ Recordings, by clock time in the file name (kept outside git; crop the black bar
 - `y..` takes = the owner's clip for street barbecue shops, used when the story talks about them.
 - The person in white beside the owner in the interview recordings is the host, not the partner คุณใหม่: never caption them as such.
 - Voice: 13.9 min in one file, all script lines are there.
+
+## Story curve (owner's order: Hook, Build, Twist, Peak, Payoff; the words stay as they are)
+Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, storm 1). Twist 46-152 (dirty, people gone, rivals, place, marketing, choices: each one a new problem). Peak 153-165 (last storm, silence). Payoff 166-217 (strengths and weaknesses, why, what we would do, ending). Music and pictures grow until line 165, then calm down.

@@ -20,3 +20,12 @@ Rules:
 ## Brainstorm first (user request)
 - Before starting a new project, or before fixing something the user says is wrong, use the `superpowers:brainstorming` skill first.
 - Find out what is wrong and what they want, then fix. Skip it only for tiny, fully clear requests.
+
+## Clip order and structure (user request, for every clip from now on)
+- Work in this order: 1 Idea, 2 Title + thumbnail, 3 Outline, 4 Record (the user's voice), 5 Edit. Steps 1-3 are done and shown to the user before the voice is recorded. Do not skip ahead.
+- Story structure: Hook, Build, Twist, Peak, Payoff. Each step is stronger than the one before.
+- Hook, right away: the viewer must know "What is this?" and "Why should I care?".
+- Something must change all the time: a new challenge, discovery, obstacle or piece of information. No flat stretch.
+- Payoff must be satisfying: tension rises to the peak, then falls and answers the question from the hook.
+- The edit follows the same curve: pictures, music and sound build up to the peak, then calm down.
+- A script the user has called final is not rewritten for this; carry the structure with the edit instead (SKA: see `shorts/ska/NOTES.md`).
