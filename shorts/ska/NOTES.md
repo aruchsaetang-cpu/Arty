@@ -91,3 +91,8 @@ Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, 
 - Part 2 line 59: the recording said "เชื่อได้ใจได้ไหม"; the extra "ได้" was cut out of the voice (owner: it is wrong).
 - Part 1 line 7: owner wants "ไม่มีใครบอกเลย"; "เค้า" was cut out of the voice.
 - Part 1 line 44: "ค่าที่เช่าที่" -> "ค่าเช่าที่", the extra "ที่" cut out of the voice.
+
+## Long film, part 3 (lines 106-152)
+- `edit/shots_p3.py`: storm 5 (place), the advertising, four ways out, "first time". No clip from parts 1-2 is used again.
+- New scenes in `cut.js`: `loc`, `way1`-`way4` (tried ways get crossed out), `cost2`, `extra`, `sale`, `loud`. All prices from line 131 on carry a "ตัวเลขสมมุติ" tag.
+- Three sentences were recorded again by the owner (two in part 1, one in part 2) and put in whole, instead of cutting words out.
