@@ -25,7 +25,7 @@ Pages could not be opened from here (network rules / bot checks). Everything bel
 Closing date. News says after one year; สาขาสุดท้าย says the owner told Epic Time it ran about three years. The script says the date is not settled. Watch the owner's own clip.
 
 ## Assumed numbers (tag on screen: ตัวเลขสมมติ)
-Cost split of the 569 set (228 / 114 / 85 / 46 / 40, 56 left), 300 g of pork at 220 baht/kg = 66, top-up tray sold at 99.
+Cost split of the 569 set (228 / 114 / 85 / 46 / 40, 56 left), 300 g of pork at 220 baht/kg = 66. The 99 baht tray of the first script is gone: the real menu already sells pork plates at 69.
 
 ## Look
 Same as the Lovely Drink edit: wolf about half the time, SKA news pictures and clips for events, 3D plate and grill for the explanation, 2D for sums. The plate is the recurring picture: mountain in the fan's head, buffet table, bill, franchise box.
@@ -52,3 +52,12 @@ Extra facts, read through web search extracts only:
 
 ## State of edit/
 Moved to the guyknid standard (cut.js collage scenes, gifs, stock clips, captions), wolf kept. All 88 drawn scenes were tested as stills with the FIRST script; no film rendered. Next: shots.py for the new script, trust-bar scene, pull labels that touch the top edge down, lip-sync, music, render.
+
+## Fourth voice note and 16 screen recordings (31 Dec)
+Owner's point: the price is the main reason (near department-store prices, but open air), then cleanliness, staff, quality and amount. The script now names price as the root and cleanliness as the reason people did not come back.
+Menu read from the recordings (real prices, no tag needed): sets 269 / 369 / 569, SKA SET (pork only) 199, pork plates 69, bacon, shrimp and squid 89, mixed vegetables 69, Pepsi 20/50. One visitor says the 569 set is a light meal for three. 569/3 = 190, with two more plates 707/3 = 236 against 219 at สุกี้ตี๋น้อย.
+Staff: only a branch 2 review found (long wait for the pan, staff slow with the stove): https://www.wongnai.com/reviews/11d77f39abd841309cb8642418cc62ca . "Too expensive for what you get": https://pantip.com/topic/41538514 . Nothing found about dirty pork, only vegetables, so the script says vegetables.
+Recordings, by clock time in the file name (kept outside git; crop the black bars, drop the last second where the control centre opens):
+- 18-44-06 owner tour, sign; 18-44-31 tasting before opening; 18-45-19, 18-45-45, 18-47-13, 18-47-55 opening day crowd, band, flowers, guests eating; 18-46-25, 18-46-52 guests interviewed outside
+- 18-48-27 vertical review: sign, menu close-up, plates, dips; 18-52-02 the 569 set on the table; 18-52-36 menu in hand; 18-51-46 pork flavours in boxes
+- 18-49-08 table talk with owner; 18-49-37, 18-50-00 dark interview look, set names, raw pork; 18-51-06 three guests eating
