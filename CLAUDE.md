@@ -29,3 +29,8 @@ Rules:
 - Payoff must be satisfying: tension rises to the peak, then falls and answers the question from the hook.
 - The edit follows the same curve: pictures, music and sound build up to the peak, then calm down.
 - A script the user has called final is not rewritten for this; carry the structure with the edit instead (SKA: see `shorts/ska/NOTES.md`).
+
+## Every clip tells its story in its own way (user request)
+- Before the outline (step 3), search YouTube for the same topic. If others already tell it that way, change the angle.
+- No two of the user's own clips share the same story device. In use: เกลือ TCG = follow one box, Big C = the shopping cart, Fastwork = the bridge, SKA = six storms + trust bar.
+- Lovely Drink v2 still has "five storms", the same as SKA: it needs a new device before its voice is recorded.
