@@ -8,7 +8,7 @@ const load=u=>{let i=VC.get(u);if(!i){i=new Image();i.src=u;VC.set(u,i);Q.push(i
 const p4=n=>String(n).padStart(4,'0');
 // one frame of a real clip (name, seconds into it) / of a GIF
 const vid=(n,s)=>load(`/wolf/ska/v_${n}/${p4(1+Math.min(VN[n]-1,Math.max(0,Math.floor(s*24))))}.jpg`);
-const GN={a_eat4:31,a_jaw6:144,a_nod8:30,a_panic2:115,a_shock3:25,a_spark4:25,m_cry1:24,m_drool1:45,m_hungry5:102,m_math5:138,m_mind2:47,m_pop3:144,m_shock2:133,m_shock5:66,m_travolta2:96,c28663010:120,c30198820:120,c35597687:120,c6980085:120,c8627749:120};
+const GN={a_eat4:31,a_jaw6:144,a_nod8:30,a_panic2:115,a_shock3:25,a_spark4:25,m_cry1:24,m_drool1:45,m_hungry5:102,m_math5:138,m_mind2:47,m_pop3:144,m_shock2:133,m_shock5:66,m_travolta2:96,g_n11:99,g_n12:23,c28663010:120,c30198820:120,c35597687:120,c6980085:120,c8627749:120};
 const gif=(n,s)=>load(`/wolf/ska2/${n}/${p4(1+Math.floor(Math.max(0,s)*24)%GN[n])}.jpg`);
 const P=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**4,lerp=(a,b,x)=>a+(b-a)*x,back=x=>x<=0?0:1+2.4*(x-1)**3+1.4*(x-1)**2;
 const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
@@ -172,8 +172,9 @@ const COL={RED,GRN,BLU,YEL,INK};
 const again=async(g,f)=>{for(let i=0;i<4;i++){Q=[];x=g;g.save();f();g.restore();if(!Q.length)break;await Promise.all(Q)}};
 export const collage=(g,n,k,e,end)=>again(g,()=>{const z=1+.007*k;g.setTransform(z,0,0,z,960*(1-z),620*(1-z));K=k;NP=0;g.globalAlpha=1;g.filter='none';g.shadowColor='transparent';S[n](k,e,end)});
 export const chapter=(g,k,p)=>again(g,()=>{K=k;NP=0;g.setTransform(1,0,0,1,0,0);title(k,p)});
-// a GIF as a big framed card on the studio background, the caption goes under it
-export const gifScene=(g,n,k)=>again(g,()=>{g.setTransform(1,0,0,1,0,0);K=k;bg(0,1);const i=gif(n,k),r=i.width?i.width/i.height:1,H=760,W=Math.min(1500,H*r),q=back(P(k,-.06,.26));at(960,430,-.015,Math.max(.01,q),()=>win(i,W,W/r))});
+// a GIF fills the whole screen: full height, its own blurred picture at the sides
+const FULL=(i,k)=>{if(!i.width)return;const r=i.width/i.height,s=1+.03*k,W=Math.max(1920,1080*r)*1.1;x.imageSmoothingQuality='high';x.filter='blur(38px) brightness(.72)';x.drawImage(i,960-W/2,540-W/r/2,W,W/r);x.filter='none';const h=1080*s*(1+.1*(1-out(P(k,0,.22))));x.drawImage(i,960-h*r/2,540-h/2,h*r,h)};
+export const gifScene=(g,n,k)=>again(g,()=>{g.setTransform(1,0,0,1,0,0);K=k;FULL(gif(n,k),k)});
 // label bars over a 3D scene
 export const labels=(g,k,L)=>again(g,()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1920,1080);K=k;for(const[t,b,s,X,Y,c,z]of L)bar(k,t,b,s,X,Y,COL[c],z)});
 // pictures beside the wolf: a GIF, or @picture; side l / r

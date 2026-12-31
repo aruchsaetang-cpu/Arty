@@ -76,3 +76,7 @@ Recordings, by clock time in the file name (kept outside git; crop the black bar
 Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, storm 1). Twist 46-152 (dirty, people gone, rivals, place, marketing, choices: each one a new problem). Peak 153-165 (last storm, silence). Payoff 166-217 (strengths and weaknesses, why, what we would do, ending). Music and pictures grow until line 165, then calm down.
 - No cover picture inside the film (owner adds the cover).
 - Pauses: cut hard everywhere, intro too (owner). build.py keeps 0.04 s inside a line, 0.07 s between lines.
+
+## Part 1 structure (same order as the main reference channel)
+- Real event and date, then the name, then the character tells and asks. Key question in black and white (`bw=1` in `shots_v2.py`), then the title card, then storm by storm.
+- GIFs fill the whole screen (`gifScene` in `cut.js`). The owner checks each GIF before it is used.

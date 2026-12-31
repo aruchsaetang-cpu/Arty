@@ -58,6 +58,7 @@ for i,(an,k,o) in enumerate(SH):
     lo=s+.05
     if 'ev' in o:c['ev']=[round(max(tm(v)-s-.03,.04),3) for v in o['ev']]
     if 'ring' in o:c['ring']=o['ring']
+    if 'bw' in o:c['bw']=1 # the key question: the picture goes black and white
     if 'black' in o:c['black']=round(tm(o['black'])-s,3)
     if 'b' in o:c['b']=[[round(max(tm(v[0])-s-.03,.04),3),*v[1:]] for v in o['b']]
     if 'card' in o:c['card']=[[round(max(tm(v[0])-.03,lo),3),*v[1:]] for v in o['card']]
