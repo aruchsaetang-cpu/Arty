@@ -26,7 +26,7 @@ const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n
  if(c.tag){const d=document.createElement('div');d.className='tag';d.textContent=c.tag;d.style.opacity=Math.min(1,k/.12);$('txt').append(d)}
  return n};
 const TD=.34;let last=-1;
-window.renderAt=async t=>{const st=$('st'),pv=$('prev');if(t<.02){await paint(0);const g=$('fl').getContext('2d');g.setTransform(1,0,0,1,0,0);$('fl').style.display='';$('txt').replaceChildren();$('cr').textContent='';$('scr').style.opacity=0;g.drawImage(A.cover,0,0,1920,1080);return'cover'} // the owner's cover is the very first frame
+window.renderAt=async t=>{const st=$('st'),pv=$('prev');
  const c=at(t),k=t-c.s,pu=push.some(a=>Math.abs(a-c.s)<.02),sl=pu&&k<TD-.01;st.style.transform='';
  if(sl){if(last!==c.s){await paint(c.s-1/24);const q=st.cloneNode(true),f=q.querySelector('#fl'),g=q.querySelector('#gl');f.getContext('2d').drawImage($('fl'),0,0);g.getContext('2d').drawImage($('gl'),0,0);q.removeAttribute('id');q.style.cssText='position:absolute;inset:0;overflow:hidden';await Promise.all([...q.querySelectorAll('img')].filter(i=>i.src).map(i=>i.decode().catch(()=>0)));pv.replaceChildren(q);last=c.s}
   const e=io(Math.min(1,(k+1/24)/TD));pv.style.transform=`translateX(${-e*1920}px)`;const n=await paint(t);st.style.transform=`translateX(${(1-e)*1920}px)`;return n}
