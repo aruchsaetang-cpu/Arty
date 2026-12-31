@@ -1,7 +1,8 @@
 # Background music: whole songs by Kevin MacLeod (incompetech.com, CC BY 4.0, credit in description.txt; the files stay outside git). Untouched sound: no short loops, no slowing.
 # music.py out.wav loops_dir [end]   one tune per part; a tune that comes back goes on where it stopped, so nothing repeats soon.
 # Music stops just before a punch line and comes back after it (HOLE).
-import json,sys,subprocess,wave,numpy as np
+import json,os,sys,subprocess,wave,importlib,numpy as np
+MOD=importlib.import_module(os.environ.get('SHOTS','shots_v2')) # a later part brings its own song list: MUSIC=[(anchor,song)]
 o,d=sys.argv[1:3];D=json.load(open('data.json'));END=float(sys.argv[3]) if len(sys.argv)>3 else D['D'];SR=48000
 C=D['cuts'];at=lambda a:next(c['s'] for c in C if c['a']==a);en=lambda a:next(c['e'] for c in C if c['a']==a)
 # The song follows the story: what happens, then which song.
@@ -11,8 +12,9 @@ PLAN=[(None,'rynos'), # the hook and the storms to come: serious strings that sl
  ('29','thief'), # storm 1: the price
  ('37','hepcats'), # the shop you usually eat at
  ('42','ddgroove')] # the name becomes a meme
+P1=not hasattr(MOD,'MUSIC');PLAN=PLAN if P1 else MOD.MUSIC;I0='13' if P1 else None
 FROM={'funkorama':10,'bittersweet':5} # start this far in (seconds)
-RISE=[(0,-6),(at('7'),-2),(at('12')-1,0),(at('12')+1.5,-4),(at('13'),-3)] # intro: one smooth rise, nothing jumps out
+RISE=[(0,-6),(at('7'),-2),(at('12')-1,0),(at('12')+1.5,-4),(at('13'),-3)] if P1 else [(0,0)] # intro: one smooth rise, nothing jumps out
 HOLE=[] # music stops for these shots (first, last, seconds after the first starts)
 def load(n):
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{d}/{n}.mp3','-af','bass=g=-8:f=220:w=.7','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2).copy()
@@ -27,15 +29,16 @@ def take(n,k):
 m=np.zeros((int(END*SR)+SR,2),'f4');P=[(0 if a is None else at(a),n) for a,n in PLAN];P=[p for p in P if p[0]<END]
 for i,(s,n) in enumerate(P):
     e=P[i+1][0] if i+1<len(P) else END;a=take(n,int((e-s)*SR)+f);a[-f:]*=np.linspace(1,0,f)[:,None];j=int(s*SR);k=min(len(a),len(m)-j);m[j:j+k]+=a[:k]
-h=480;K=int(at('13')*SR)//h;z=m[:K*h].mean(1);F=np.fft.rfft(z);z=np.fft.irfft(F*(np.fft.rfftfreq(len(z),1/SR)>350),len(z))
+h=480;K=int(at(I0)*SR)//h if P1 else 600;z=m[:K*h].mean(1);F=np.fft.rfft(z);z=np.fft.irfft(F*(np.fft.rfftfreq(len(z),1/SR)>350),len(z))
 def lev(z,w):e=(z.reshape(K,h)**2).mean(1);k=np.hanning(w+2)[1:-1];return np.sqrt(np.convolve(np.pad(e,w,'edge'),k/k.sum(),'same')[w:-w])+3e-4
 u=(.03/lev(z,300))**.85;z=z*np.repeat(u,h);q=lev(z,15);u*=np.minimum(1,(.03/q))**.7 # first the slow swells, then single loud notes
 k=np.hanning(9);u=np.convolve(np.pad(u,4,'edge'),k/k.sum(),'valid')*10**(np.interp(np.arange(K)*h/SR,*zip(*RISE))/20);u[-30:]=u[-31]+(1-u[-31])*np.linspace(0,1,30)
 m[:K*h]*=np.interp(np.arange(K*h),np.arange(K)*h+h/2,u)[:,None]
-if END>at('13')+20: # after the intro: thin beginnings of songs are lifted, thick parts held back
-    i0=int(at('13')*SR)//h;K=len(m)//h-i0;z=m[i0*h:(i0+K)*h].mean(1);N=1<<int(np.ceil(np.log2(len(z))));z=np.fft.irfft(np.fft.rfft(z,N)*(np.fft.rfftfreq(N,1/SR)>350),N)[:len(z)]
+if not P1 or END>at('13')+20: # after the intro: thin beginnings of songs are lifted, thick parts held back
+    i0=int(at(I0)*SR)//h if P1 else 600;K=len(m)//h-i0;z=m[i0*h:(i0+K)*h].mean(1);N=1<<int(np.ceil(np.log2(len(z))));z=np.fft.irfft(np.fft.rfft(z,N)*(np.fft.rfftfreq(N,1/SR)>350),N)[:len(z)]
     u=np.clip((.03/lev(z,300))**.6,.6,2.5);u[:100]=1+(u[100]-1)*np.linspace(0,1,100);m[i0*h:(i0+K)*h]*=np.interp(np.arange(K*h),np.arange(K)*h+h/2,u)[:,None]
-T=np.arange(len(m))/SR;m*=np.interp(T,[at('20'),at('23'),at('23')+3],[1,1.3,1]).astype('f4')[:,None] # the music leans in towards the trust bar
+T=np.arange(len(m))/SR
+if P1:m*=np.interp(T,[at('20'),at('23'),at('23')+3],[1,1.3,1]).astype('f4')[:,None] # the music leans in towards the trust bar
 g=np.ones(len(m),'f4')
 for a,b,q in HOLE:
     s,e=at(a)+q,en(b)

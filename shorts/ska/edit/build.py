@@ -77,7 +77,7 @@ for i,(an,k,o) in enumerate(SH):
         SP.append([nm or k,v,c])
     cuts.append(c)
     if i and k[0]!='W' and cuts[-2]['n']!='W' and k!='Ftitle' and e-s>1.2 and (not push or s-push[-1]>12):push.append(s)
-if T:T[0][0]=-.3
+if T and T[0][0]<.4:T[0][0]=-.3
 # The owner's own four sounds carry the clip: shutter on real pictures, bloop on numbers and drawn scenes, click and swoosh by turns on the rest. Never the same one three times in a row.
 E=[];alt=0;last=['','']
 for nm,v,c in sorted(SP,key=lambda q:q[1]):
