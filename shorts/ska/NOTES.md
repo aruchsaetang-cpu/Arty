@@ -39,3 +39,16 @@ Also seen: the 79-baht noodle buffet is confirmed by reviews such as https://foo
 30 seconds to the owner's own script (short2/script.txt): hook question "เจ๊งได้ไง", opening year, 100 branch target, "so famous it must grow", then the 569 set as the build-up. The ending is held back: the plate stays under its lid. Earlier 20 second cut is in git history.
 Anime and meme GIFs are allowed (never emoji), found on giphy.com, kept outside git in WOLF/ska2. The voice is the owner's own file (outside git); scene starts in build.py and word times in main.js follow it.
 Run: `python3 build.py`, `DIR=short2 node ../short/render.js frames 0-30`, `python3 music.py music.wav loops_dir`, `python3 ../../kluea/edit/mix.py v.wav sfx_dir out.wav music.wav`.
+
+## New script (script_voice_v2.txt), waiting for the owner's OK and voice
+Owner's voice note: tell it as storms that come in stages and drain trust (cleanliness is the turning point), then fewer customers, less attention, thinking of closing; compare with rivals such as สุกี้ตี๋น้อย; location and land; marketing; why people did not love the shop; what to do next.
+Extra facts, read through web search extracts only:
+- สุกี้ตี๋น้อย: 2565 revenue 3,976 / profit 591 million baht; 55 branches at the end of 2566. ไทยรัฐ Money https://www.thairath.co.th/money/business_marketing/trends/2763565 , Brand Buffet https://www.brandbuffet.in.th/2024/02/suki-teenoi-pay-bonus-2023/
+- Vegetables looked unwashed, slow service, reply on 3 June: TNews https://www.tnews.co.th/entertainment/thai-entertainment/567548 , เดลินิวส์ 1113499
+- Three branches found (ถนนวัฒนธรรม, เกษตรนวมินทร์, เจริญนคร); page closed, customer note "ไม่ขายแล้ว รบกวนอัปเดต": TNews https://www.tnews.co.th/entertainment/thai-entertainment/617892 and 617899. The third branch rests on that one report.
+- First branch opposite Utopia: Brand Buffet https://www.brandbuffet.in.th/?p=197768
+- "คิดปิดร้าน..." and "ดราม่าอีกแล้ว!!" are words on two YouTube covers, not quotes from the owner.
+- Not found: view counts over time and the rent. The trust bar and the "fewer customers, fewer clips" circle are the channel's opinion and must be tagged so.
+
+## State of edit/
+Moved to the guyknid standard (cut.js collage scenes, gifs, stock clips, captions), wolf kept. All 88 drawn scenes were tested as stills with the FIRST script; no film rendered. Next: shots.py for the new script, trust-bar scene, pull labels that touch the top edge down, lip-sync, music, render.
