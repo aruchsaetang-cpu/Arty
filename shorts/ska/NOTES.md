@@ -41,6 +41,7 @@ Anime and meme GIFs are allowed (never emoji), found on giphy.com, kept outside 
 Run: `python3 build.py`, `DIR=short2 node ../short/render.js frames 0-30`, `python3 music.py music.wav loops_dir`, `python3 ../../kluea/edit/mix.py v.wav sfx_dir out.wav music.wav`.
 
 ## New script (script_voice_v2.txt), waiting for the owner's OK and voice
+Hook is the owner's exact line, do not change: เจ้าของบอกกินเอาตายแต่ร้านดันตายก่อน
 Owner's voice note: tell it as storms that come in stages and drain trust (cleanliness is the turning point), then fewer customers, less attention, thinking of closing; compare with rivals such as สุกี้ตี๋น้อย; location and land; marketing; why people did not love the shop; what to do next.
 Extra facts, read through web search extracts only:
 - สุกี้ตี๋น้อย: 2565 revenue 3,976 / profit 591 million baht; 55 branches at the end of 2566. ไทยรัฐ Money https://www.thairath.co.th/money/business_marketing/trends/2763565 , Brand Buffet https://www.brandbuffet.in.th/2024/02/suki-teenoi-pay-bonus-2023/
