@@ -123,3 +123,8 @@ Shots: `edit/shots_v4.py` (file 1 so far), built from the v3 shots plus new draw
 Hook voice: in file 1 the word "บอก" lasts only 0.13 s and sounds odd. The hook sentence is taken from the v3 voice (0.19 s with a natural stop after it, same pitch). `build.py` leaves stops under 0.22 s alone in the first 2 s, and the impact drops to a quarter after 0.5 s so it does not cover the word.
 Owner's notes on the first five minutes: the small shop / famous shop lines (2|61, 2|62) are out, the motorbikes and the Ferrari already say it. Storm 1 ended on "it became a meme" with no "so what": the owner's wording (1|47, 47m1-47m3) says what the meme cost (people come in to test if it is worth the price, so storm 2 hurts more). They wait for the owner's recording.
 The owner recorded the meme lines again (25 s); they replace 1|46 and 1|47 of file 1. Two drawn scenes show them: the thought bubble (Xprice1) and the magnifying glass over the plate (Xworth).
+
+## Script v4, voice file 2 (storm 4 to the three other shops)
+- Shot list: `edit/shots_v4b.py` (old shots from v3 parts 2-4 plus the new lines). New scenes in `edit/cut.js`: dinner table, mum's search, far fan, zero layers, ads against training, three mystery cards.
+- Every made-up scene carries the tag สมมุติ. No cross or mark is drawn over a real face.
+- New Pexels clips: 8410761 (boy at table), 6671806 (exam), 1535670 (people walking).
