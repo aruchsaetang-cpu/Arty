@@ -128,3 +128,8 @@ The owner recorded the meme lines again (25 s); they replace 1|46 and 1|47 of fi
 - Shot list: `edit/shots_v4b.py` (old shots from v3 parts 2-4 plus the new lines). New scenes in `edit/cut.js`: dinner table, mum's search, far fan, zero layers, ads against training, three mystery cards.
 - Every made-up scene carries the tag สมมุติ. No cross or mark is drawn over a real face.
 - New Pexels clips: 8410761 (boy at table), 6671806 (exam), 1535670 (people walking).
+
+## Script v4, parts 2-4 after the user's check
+- Part 2: no footage with its own text under our captions. The menu board and the newspaper are drawn (`c2_menu`, `c2_news`); the interview clip whose source has burned-in subtitles gave way to another shop clip.
+- Part 3: the user said it goes round in circles. Ten lines cut from the voice (and from `script_v4.txt`): the same-year remark, "followers cannot fix a burger", the muddy vegetable callback, two of the three "people did not forgive" lines, the four-line recap of the three shops, and the last "we cannot find it".
+- Rule for next scripts: a story just told is not recapped; a point is made once.

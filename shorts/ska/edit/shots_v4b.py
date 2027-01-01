@@ -52,6 +52,11 @@ NEW=[
 # more real pictures, and never two wolves in a row
 Z=[((a,'Vbuffet',t(('2/80.10','เค้าถามว่า','<i>คุ้ม</i>ไหม'),('2/80.10:สะอาด','แล้วก็','<i>สะอาด</i>ไหม'))) if a=='2/80.10' else (a,'Vr4755c',o) if a=='3/124:นี่' else (a,k,o)) for a,k,o in Z]
 Z=[(a+':โรงเรียน',k,o) if k=='Xschool' else (a,k,dict(o,t=o['t']+[('2/80.4','คลิปหลายตอน','เป็นเรื่อง<i>อะไร</i>')])) if k=='Vscroll' else (a,k,o) for a,k,o in Z]
+# no footage with its own text under our captions: the menu board and newspaper are drawn, the interview clip gives way
+def clean(a,k,o):
+    if k in('Rmenu','Vnews'):return a,{'Rmenu':'Xc2_menu','Vnews':'Xc2_news'}[k],dict(ev=[x[0] for x in o['t']])
+    return a,'Vr14' if k=='Vr4625c' else k,o
+Z=[clean(*z) for z in Z]
 Z+=NEW;Z=sorted(Z,key=lambda z:K.index(z[0].partition(':')[0]))
 SH=[(ix(a),k,refs_map(o,ix)) for a,k,o in Z]
 SECT=[int(ix(a.partition(':')[0])) for a,k,o in Z if k=='Ftitle']
