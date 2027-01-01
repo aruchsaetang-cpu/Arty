@@ -26,7 +26,7 @@ T0=max(0,np.flatnonzero(sp)[0]/100-.06);T1=min(len(x)/SR,np.flatnonzero(sp)[-1]/
 for i in range(int(T0*100),len(sp)):
     if not sp[i] and s is None:s=i
     if sp[i] and s is not None:
-        if i-s>=11:gaps.append((s/100,i/100)) # a shorter stop belongs to the word: cut it and "บอก" sounds unfinished
+        if i-s>=(22 if s<200 else 11):gaps.append((s/100,i/100)) # a shorter stop belongs to the word: cut it and "บอก" sounds unfinished
         s=None
 edl=[];cur=T0;out=.1;M=[(T0,out)]
 for g0,g1 in gaps: # no silent parts: only a breath stays
