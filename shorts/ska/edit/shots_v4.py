@@ -32,7 +32,11 @@ t=lambda *a:dict(t=list(a));ev=lambda *a:dict(ev=list(a))
 def trust(n,s=''):return f'1/30.{n}a'+(':'+s if s else '')
 def ae(n,s=''):
     base=[i for p,i in I if p=='2' and i.startswith('69.')][0].split('.')[0];return f'2/{base}.{n}a'+(':'+s if s else '')
-NEW=[ # 61.1u-61.4u: lines the owner added while recording
+NEW=[
+('1/47m1','Xprice1',ev('1/47m1','1/47m1:จากคำ','1/47m1:ก่อนจะ')),
+('1/47m2','Xworth',ev('1/47m2:ใคร','1/47m2:มันคุ้ม')),
+('1/47m3','Wa',t(('1/47m3','แล้วถ้าวันนั้น','มีอะไร<i>พลาด</i>'),('1/47m3:มันจะ','มันจะ','<i>ไม่ใช่เรื่องเล็ก</i>'))),
+# 61.1u-61.4u: lines the owner added while recording
 ('2/61.1u','Vmoto',t(('2/61.1u','เหมือนคนขี่','<i>มอเตอร์ไซค์</i>'))),
 ('2/61.1u:ย้อนศร','Xbikes',ev('2/61.1u:ย้อนศร','2/61.1u:ไม่มีใคร')),
 ('2/61.2u','Vferr1',t(('2/61.2u','แต่ถ้าขับ','<i>เฟอร์รารี่</i>คันเดียว'))),
