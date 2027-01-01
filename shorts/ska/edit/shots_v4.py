@@ -39,7 +39,6 @@ NEW=[ # 61.1u-61.4u: lines the owner added while recording
 ('2/61.2u:คนทั้ง','Vferr2',t(('2/61.2u:คนทั้ง','คนทั้งประเทศ','<i>จะเห็น</i>'))),
 ('2/61.3u','Wp',t(('2/61.3u:พอคุณ','พอร้านคุณ','<i>ได้รับความสนใจ</i>'))),
 ('2/61.4u','Xwatch',ev('2/61.4u')),
-('2/62','Xeyes2',ev('2/62','2/62:คนเห็น')),
 (trust(1),'Wa',t((trust(1),'คำว่าเชื่อใจ','ไม่ได้มี<i>แบบเดียว</i>'))),
 (trust(2),'Xlay0',ev(trust(2),trust(2,'สามชั้น'))),
 (trust(3),'Xlay1',ev(trust(3))),
@@ -74,7 +73,7 @@ NEW=[ # 61.1u-61.4u: lines the owner added while recording
 (ae(16),'Xstats',ev(ae(16),ae(16,'ตัวเลข'))),
 (ae(17),'Vstreet',t((ae(17),'ที่หายไป','คือคน<i>ที่โต๊ะ</i>'))),
 ]
-Z=[(a,'Xeyes1',dict(o,ev=o['ev'][:2])) if k=='Xeyes' else (a,k,o) for a,k,o in old]
+Z=[z for z in old if z[1]!='Xeyes'] # small shop / famous shop is out: the Ferrari says it
 used={k for _,k,_ in Z}
 assert not [k for _,k,_ in NEW if k[0]=='V' and k in used],[k for _,k,_ in NEW if k[0]=='V' and k in used]
 for s in NEW: # each goes after the last shot that starts on an earlier line
