@@ -12,7 +12,7 @@ PLAN=[(None,'rynos'), # the hook and the storms to come: serious strings that sl
  ('29','thief'), # storm 1: the price
  ('37','hepcats'), # the shop you usually eat at
  ('42','ddgroove')] # the name becomes a meme
-P1=not hasattr(MOD,'MUSIC');PLAN=PLAN if P1 else MOD.MUSIC;I0='13' if P1 else None
+P1=not hasattr(MOD,'MUSIC');PLAN=getattr(MOD,'PLAN1',PLAN) if P1 else MOD.MUSIC;I0='13' if P1 else None
 FROM={'funkorama':10,'bittersweet':5} # start this far in (seconds)
 RISE=[(0,-6),(at('7'),-2),(at('12')-1,0),(at('12')+1.5,-4),(at('13'),-3)] if P1 else [(0,0)] # intro: one smooth rise, nothing jumps out
 HOLE=[] # music stops for these shots (first, last, seconds after the first starts)

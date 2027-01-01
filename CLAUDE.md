@@ -37,6 +37,6 @@ Rules:
   - เกลือ TCG: follow one box. Why open a shop that loses? Conclusion: the shop earns through the next video.
   - Big C: the shopping cart. Why close stores while profit rises? Conclusion: the people changed, not the building.
   - Fastwork: the bridge. Why does more sales mean more loss? Conclusion: once people have met, where do we stand.
-  - SKA: six storms + trust bar. Which storm made people never return? Conclusion: trust brings people back.
+  - SKA: six storms + trust bar. When did the trust of ten million followers go? Conclusion: to like is not to trust, people come back only when they trust.
   - Lovely Drink (script v3): a detective case with five suspects. Who killed a bottle that sold well? Conclusion: a drink with no job is one nobody needs.
 - Before a new script is shown, compare its question, evidence and conclusion with this list and add it here.

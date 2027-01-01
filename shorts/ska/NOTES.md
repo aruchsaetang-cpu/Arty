@@ -104,3 +104,10 @@ Script line numbers count from 0. Hook 0-11. Build 12-45 (the start, trust bar, 
 - Chapter cards now move slowly the whole time.
 - Whole film: 9:57, no clip or GIF used twice across the parts. Chapter times and music credits are in `description.txt`.
 - "ผมจะบอก" sounded cut twice. The word was whole, but the swoosh of the next picture ran over its end and the recorded word is only 0.15 s long. Fix: the word is stretched (same pitch), and `mix.py` starts the run-up of an effect at most 0.08 s early (`LEAD=.08`; `FADE` = fade at the end of a part). Check effects against word ends, not only the voice cuts.
+
+## Script v3 (script_v3.txt), 1 January: trust first
+Two big clips already explain this shop (สาขาสุดท้าย, Mr.MakeMoney). Everything they also say was cut: the pork price, the buffet sums against สุกี้ตี๋น้อย, Chinese tourists, the cost split of a set. Only those two were compared, not all of YouTube.
+Question: when did the trust of ten million followers go? Conclusion: to like is not to trust; people follow because they like, they come back to eat because they trust.
+New parts: storm 4 "คนดู ไม่ใช่คนจ่าย" (viewers may still be in school, parents pay; the channel's opinion, no figures found, and the script says so), and in storm 5 fans all over the country against one shop in Bangkok.
+Lines are "part|id|text": old lines keep their old number, new ones are <line before>.<k>. Shots: `edit/shots_v3.py` (PART=1-4), which takes the old shots and adds the new ones. The line "แล้วร้านนี้นั่งได้สองร้อยคน" is in the recording but cut from the film, because it stood alone.
+Extra footage from Pexels: Antoni Shkraba 7580161, Ron Lach 9509576, Ketut Subiyanto 4512895, Gokuldham Nar 39704991, Nguyễn Thành Nhơn 29469400 and 35556572, cottonbro studio 5999688 and 6940968.
