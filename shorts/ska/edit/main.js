@@ -18,7 +18,7 @@ const paint=async t=>{const c=at(t),n=c.n,k=Math.max(0,t-c.s),p=k/(c.e-c.s),d3=n
  if(re&&!small){const[f,W,a0,b0,,rg]=REAL[re],e=io(p),W0=W||IM[f].naturalWidth,H0=W0*IM[f].naturalHeight/IM[f].naturalWidth,m=W?1:W0,a=a0.map(q=>q*m),b=b0.map(q=>q*m),ww=lerp(a[2],b[2],e),X=lerp(a[0],b[0],e),Y=lerp(a[1],b[1],e),s=1920/ww,i=$('ri');if(i.getAttribute('src')!==IM[f].getAttribute('src')){i.setAttribute('src',IM[f].getAttribute('src'));await i.decode()}
   i.style.width=W0+'px';const mx=Math.max(0,Math.min(W0-ww,X)),my=Math.max(0,Math.min(H0-ww*9/16,Y));i.style.transform=`scale(${s}) translate(${-mx}px,${-my}px)`;if(c.ring!==undefined&&rg){oval((rg[0]-mx)*s,(rg[1]-my)*s,rg[2]*s,rg[3]*s);ring=P(k,c.ring,.35)}}
  draw('ci',ring);$('blk').style.opacity=c.black!==undefined?.86*io(P(k,c.black,.35)):0;
- const N=T.filter(q=>t>=q[0]&&t<q[1]);$('scr').style.opacity=Math.max(0,...N.map(q=>P(t,q[0],.3)));$('txt').replaceChildren();
+ const N=T.filter(q=>t>=q[0]&&t<q[1]);$('scr').style.opacity=c.n==='Xendcard'?0:Math.max(0,...N.map(q=>P(t,q[0],.3)));$('txt').replaceChildren();
  for(const q of N){const d=document.createElement('div'),u=P(t,q[0],.16),i=T.indexOf(q);d.className='tx l'+(c.up?' up':'');d.innerHTML=(q[3]?`<small>${q[3]}</small>`:'')+`<b>${q[4]}</b>`;$('txt').append(d);
   for(const e of d.children){const W=e.getBoundingClientRect().width;if(W>1700)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*1700/W+'px'}
   for(const e of d.querySelectorAll('i')){const h=document.createElement('u');h.style.width=100*io(P(t,q[0]+.2,.3))+'%';e.append(h)}
