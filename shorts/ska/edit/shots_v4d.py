@@ -9,10 +9,14 @@ m=v3(4)
 def f(a):return a and f'4/{a}'
 Z=[(f(a),k,refs_map(o,f)) for a,k,o in m.Z if f(a).partition(':')[0] in K]
 # clips already seen in the earlier files give way to others
-Z=[(a,{'Vcash1':'Vr4827c','Vsign1':'Vr4827b'}.get(k,k),o) for a,k,o in Z]
+Z=[(a,{'Vcash1':'Vy01'}.get(k,k),o) for a,k,o in Z]
+# footage with its own text, or shots the earlier files already show, give way
+Z=[z for z in Z if not(z[0]=='4/171' or z[1]=='Vsign1')]
 def L(n,s=''):return f'4/{n}'+(':'+s if s else '')
 def X(n,name,*ev):Z.append((L(n),'X'+name,dict(ev=[L(*e) if isinstance(e,tuple) else L(e) for e in ev])))
 def T(n,k,*t):Z.append((L(n),k,dict(t=[(L(n,s),a,b) for s,a,b in t])))
+T('171','Wb',('','จุดอ่อนที่ 2','ของที่ได้ <i>น้อย</i>'),('กว่า','','น้อยกว่าที่<i>คิดไว้</i>'))
+X('188','c4_price','188',('188','ยังแก้'))
 X('182.1a','c4_l0','182.1a')
 X('182.2a','c4_l1','182.2a',('182.2a','ยังอยู่'))
 X('182.3a','c4_l2','182.3a',('182.3a','หายไป'))
@@ -36,7 +40,7 @@ X('207.4a','c4_photo','207.4a',('207.4a','เราแค่'))
 X('207.5a','c4_check','207.5a',('207.5a','ผักจาน'))
 T('207.6a','Vbuffet2',('','เค้ามาเจอ','พนักงานที่<i>เราเลือก</i>'))
 X('207.7a','c4_day','207.7a',('207.7a','เราจะบอก'))
-T('207.8a','Vr4625b',('','ข้อนี้ไม่มีใครอยากคิด','ใน<i>วันเปิดร้าน</i>'))
+T('207.8a','Vdoor1',('','ข้อนี้ไม่มีใครอยากคิด','ใน<i>วันเปิดร้าน</i>'))
 X('207.9a','c4_next','207.9a',('207.9a','คนจะ'))
 Z.sort(key=lambda z:K.index(z[0].partition(':')[0]))
 SH=[(ix(a),k,refs_map(o,ix)) for a,k,o in Z]

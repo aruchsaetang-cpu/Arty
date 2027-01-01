@@ -250,6 +250,7 @@ c4_next(k,e){bg(930,1);box(1420,660,520,540,'#fff',24);box(1420,360,580,110,GRN,
 // part 2: the menu board and the news item drawn again, so no old text sits under our captions
 ...(()=>({
 c2_menu(k,e){bg(0,1);[['กินเอาเป็น','269',GRN],['กินเอาอยู่','369',BLU],['กินเอาตาย','569',RED]].forEach(([s,p,c],i)=>pop(k,e[0]+.1+i*.2,380+i*580,570,()=>{x.save();sh(34,18);x.fillStyle='#fff';x.beginPath();x.roundRect(-255,-280,510,560,36);x.fill();x.restore();T(s,0,-110,82,INK);T(p,0,120,200,c);T('บาท',0,220,52,GRY)}));bar(k,e[0],'ชื่อเมนู','ข้อดีที่ 1',960,50,INK,100);bar(k,e[1],'ทั้งประเทศ','คนจำได้',960,900,RED,90)},
+c4_price(k,e){bg(0,1);const c=(n,p,col)=>{x.save();sh(34,18);x.fillStyle='#fff';x.beginPath();x.roundRect(-290,-230,580,460,34);x.fill();x.restore();T(n,0,-110,76,INK);T(p,0,70,190,col)};pop(k,e[0]+.02,520,600,()=>c('กินเอาตาย','569',RED));pop(k,e[1],1400,600,()=>c('ชุดหมูล้วน','199',GRN));bar(k,e[1],'ยังแก้เมนูได้','เรื่องราคา',960,90,INK,96)},
 c2_news(k,e){bg(0,1);at(960,600,-.015,1,()=>paper(1100,760,()=>{T('SKA หมูกระทะ',30,-100,96,RED);x.fillStyle='#c9cede';for(let i=0;i<5;i++)x.fillRect(-410,20+i*64,i===4?520:880,22)}));bar(k,e[0],'ปลายปี 2567','ข่าว',960,60,INK,110)},
 }))(),
  // storm 5 of script v3: fans everywhere, one shop
