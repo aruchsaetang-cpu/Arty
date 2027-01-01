@@ -134,3 +134,4 @@ The owner recorded the meme lines again (25 s); they replace 1|46 and 1|47 of fi
 - Part 3: the user said it goes round in circles. Ten lines cut from the voice (and from `script_v4.txt`): the same-year remark, "followers cannot fix a burger", the muddy vegetable callback, two of the three "people did not forgive" lines, the four-line recap of the three shops, and the last "we cannot find it".
 - Parts 3 and 4: every shop clip looked at frame by frame. Clips with the maker's own text burned in, or holding a shot an earlier part already shows, are out (`Vr4431a`, `Vr4827b/c`, `Vr4625b`, `Vr4713a`, `Vr4755a`, `Vr4937a`).
 - Rule for next scripts: a story just told is not recapped; a point is made once.
+- The full film is the four parts joined (`.r5`-`.r8` = parts 1-4), 14:50. In part 2 the opening-day shots no longer repeat: the influencers are drawn (`c2_influ`) and the crowd is another moment (`Vt06`).
