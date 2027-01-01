@@ -55,7 +55,7 @@ NEW=[ # 61.1u-61.4u: lines the owner added while recording
 (trust(12),'Xlay5',ev(trust(12),trust(12,'วันเปิด'))),
 (trust(13),'Xskill',ev(trust(13),trust(13,'ไม่ได้แปล'),trust(13,'มันคนละ'))),
 (trust(14),'Xmerge',ev(trust(14),trust(14,'มันรวม'))),
-(trust(15),'Xlay0',ev(trust(15),trust(15,'เพราะ'))),
+(trust(15),'Xlay6',ev(trust(15),trust(15,'เพราะ'))),
 (ae(1),'Wb',t((ae(1),'ลองเป็น','<i>แฟนคลับ</i>คนนึง'))),
 (ae(2),'Xae0',ev(ae(2),ae(2,'เป็นคน'))),
 (ae(3),'Xae1',ev(ae(3),ae(3,'ตอนนี้'))),
