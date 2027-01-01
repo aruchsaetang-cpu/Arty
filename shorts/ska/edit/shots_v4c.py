@@ -63,4 +63,4 @@ X(69,'c3_views',69)
 SH=[(ix(a),k,{q:([ix(v) for v in o[q]] if q=='ev' else [(ix(v[0]),*v[1:]) for v in o[q]] if q=='t' else o[q]) for q in o}) for a,k,o in Z]
 SECT=[int(ix(a.partition(':')[0])) for a,k,o in Z if k=='Ftitle']
 TAIL=.08;BREATH=0
-MUSIC=[(a and ix(a),n) for a,n in[(None,'thief'),(L(28),'hepcats'),(L(46),'guy'),(L(60),'fretless'),(L(63),'bittersweet')]]
+MUSIC=[(a and ix(a),n) for a,n in[(None,'thief'),(L(28),'hepcats'),(L(46),'guy'),(L(63),'bittersweet')]]
