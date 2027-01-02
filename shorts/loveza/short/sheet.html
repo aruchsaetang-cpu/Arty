@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/loveza/hook/fonts.css"><style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:K}canvas{display:block}.t{position:absolute;color:#fff;font-weight:700;text-align:center;-webkit-text-stroke:10px #17131c;paint-order:stroke fill}</style>
+<div class="t" style="top:90px;width:1080px;font-size:96px">ใครฆ่าน้ำขวดนี้?</div><div id="n"></div>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js"}}</script>
+<script type="module">
+import{THREE,wolf,owner1,owner2,bottle,part,box}from'./cast.js';
+await Promise.all(['700 50px K','800 50px K'].flatMap(f=>['ก','A'].map(a=>document.fonts.load(f,a))));
+const R=new THREE.WebGLRenderer({antialias:true});R.setSize(1080,1920);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color('#2a2350');
+S.add(new THREE.HemisphereLight('#ffffff','#5a4a78',1.7));const d=new THREE.DirectionalLight('#fff4e4',1.9);d.position.set(3,6,5);d.castShadow=true;d.shadow.mapSize.set(2048,2048);Object.assign(d.shadow.camera,{left:-5,right:5,top:6,bottom:-3});S.add(d);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshToonMaterial({color:'#5b4a9c'}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const board=new THREE.Group();board.position.set(0,3.25,-1.9);S.add(board);part(box(3.7,2.1,.12,.1),'#b9875a',board);
+[-1.35,-.675,0,.675,1.35].forEach((x,i)=>{part(box(.56,.8,.05,.05),'#fdf6e6',board,x,0,.09).rotation.z=(i%2?-1:1)*.07;part(new THREE.SphereGeometry(.055,16,12),'#e5483f',board,x,.34,.15)});
+const w=wolf(),a=owner1(),b=owner2();w.g.position.set(0,0,.9);a.g.position.set(-1.18,0,-.2);a.g.rotation.y=.28;b.g.position.set(1.18,0,-.2);b.g.rotation.y=-.28;
+w.arms[1].rotation.z=1.15;S.add(w.g,a.g,b.g);
+const st=part(box(.6,.34,.6,.07),'#f2c14e',S,.78,.17,2.0),bt=bottle();bt.position.set(.78,.34,2.0);S.add(bt);
+const cam=new THREE.PerspectiveCamera(34,1080/1920,.1,50);cam.position.set(0,3.0,11.2);cam.lookAt(0,1.4,0);R.render(S,cam);
+for(const[o,t]of[[w,'หมาป่า (คนเล่า)'],[a,'ซุง'],[b,'ซ้อก้าด']]){const p=o.g.position.clone().add(new THREE.Vector3(0,-.28,o===w?.4:0)).project(cam),e=document.createElement('div');e.className='t';e.textContent=t;e.style.cssText=`left:${(p.x+1)*540-250}px;top:${(1-p.y)*960}px;width:500px;font-size:46px`;n.appendChild(e)}
+window.ready=1;
+</script>
