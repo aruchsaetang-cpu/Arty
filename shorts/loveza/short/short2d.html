@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/loveza/hook/fonts.css">
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:K;background:#000}canvas{display:block}div,img{position:absolute;box-sizing:border-box}
+#real{left:0;top:0;width:1080px;height:1920px;overflow:hidden}#bg{left:-100px;top:-100px;width:1280px;height:2120px;object-fit:cover;filter:blur(34px) brightness(.45)}#fg{left:0;width:1080px;transform-origin:50% 50%}
+#cr{left:36px;bottom:250px;padding:4px 18px;background:#000a;color:#fff;font:600 30px/46px K;border-radius:8px}
+#card{left:90px;top:150px;width:900px;height:400px;background:#241c3a;border:10px solid #fff;border-radius:26px;box-shadow:0 22px 0 #0006;text-align:center;color:#fff}
+#tab{left:40px;top:-74px;height:76px;padding:0 40px;background:#e5383b;color:#fff;font:700 44px/76px K;border:10px solid #17131c;border-bottom:0;border-radius:22px 22px 0 0}
+#lab{top:26px;width:100%;font:700 66px K}#num{top:120px;width:100%;font:800 190px/240px K;color:#fff}#num span{font-size:84px;color:#fff;margin-left:24px}
+#sub{left:0;top:875px;width:1080px;text-align:center;font:800 116px/170px K;color:#fff;-webkit-text-stroke:22px #17131c;paint-order:stroke fill}#sub b,#sub em{font-style:normal}
+.tg{color:#fff;font:800 54px/70px K;text-align:center;width:420px;-webkit-text-stroke:12px #17131c;paint-order:stroke fill}#fl{left:0;top:0;width:1080px;height:1920px;background:#fff}</style>
+<div id="real"><img id="bg"><img id="fg"><div id="cr"></div></div><div id="card"><div id="tab">แฟ้มคดี</div><div id="lab"></div><div id="num"></div></div><div id="tags"></div><div id="sub"></div><div id="fl"></div>
+<script type="module">
+import{cl,pop,lerp,ease,cv,G}from'./art2d.js';
+await Promise.all(['700 50px K','800 50px K'].flatMap(f=>['ก','A'].map(a=>document.fonts.load(f,a))));
+document.body.prepend(cv);const small=v=>Math.max(.001,v);
+const P={pink:['n_pink','@Love Potion'],hero:['n_hero','@Instagram lovepotiondrink'],four:['four','Miramarvelfamily (YouTube)'],ware:['ware','Lovepotion (YouTube)'],trio:['n_trio','@Instagram Love Potion']};
+const IM={};await Promise.all(Object.entries(P).map(async([k,[f]])=>{const i=new Image();i.src=`/real/${f}.jpg`;await i.decode();IM[k]=i}));
+// shot list: [start, kind, card(label,number,unit)] ; timing is estimated until the voice is recorded
+const SHOTS=[[0,'pink'],[1.4,'graph'],[2.8,'fall',['อยู่ได้ไม่ถึง','4','เดือน']],[5,'hero'],[6.5,'owners'],[8.2,'four'],[9.6,'shelf'],[11.4,'ware'],[12.1,'stop'],[12.9,'coins',['เงินหายไป','35','ล้าน']],[15.2,'scale'],[17.5,'trio'],[18.9,'shadow'],[20.5,'suspects'],[23,'pink'],[24.1,'suspects',null,2.5],[25,'wrong'],[28,'end']],END=31.5;
+const W=[[0,'ทำไม'],[.45,'น้ำที่<b>ขายดี</b>'],[1.5,'ถึง<em>ตาย</em>'],[2.9,'ใน<b>สี่เดือน</b>'],[5,'น้ำของ'],[5.7,'<b>คุณซุง</b>'],[6.5,'กับ<b>ซ้อก้าด</b>'],[8.2,'สามเดือนแรก'],[9.6,'ขายจน'],[10.3,'แทบ<b>ไม่ทัน</b>'],[11.4,'แล้วอยู่ดี ๆ'],[12.2,'ก็<em>หยุดผลิต</em>'],[13,'เงินหายไป'],[14,'<em>หลักสิบล้านบาท</em>'],[15.2,'ขายไม่ดี'],[16,'แล้วเจ๊ง'],[16.7,'อันนี้เข้าใจได้'],[17.5,'แต่<b>ขายดี</b>'],[18.2,'แล้ว<em>เจ๊ง</em>'],[18.9,'มันต้องมี'],[19.6,'<em>คนร้าย</em>'],[20.5,'ผู้ต้องสงสัย'],[21.5,'มี<b>ห้าราย</b>'],[22.5,'ไม่มีรายไหน'],[23.7,'เป็นคนเลยนะ'],[25,'แล้วรายที่'],[25.7,'<b>ทุกคนชี้</b>...'],[26.6,'<em>ไม่ใช่ตัวจริง</em>'],[28,'ใครฆ่า'],[28.7,'น้ำขวดนี้'],[29.6,'ติดตามต่อ'],[30.4,'<b>คลิปเต็ม</b>']];
+window.END=END;window.renderAt=async t=>{let i=0;SHOTS.forEach((s,k)=>{if(t>=s[0])i=k});const[a,k,c,off=0]=SHOTS[i],b=SHOTS[i+1]?.[0]??END,u=t-a+off;
+ const isR=!!P[k];real.style.display=isR?'block':'none';
+ if(isR){const im=IM[k],tall=im.naturalHeight/im.naturalWidth>1.45;if(fg.dataset.k!==k){fg.dataset.k=k;fg.src=bg.src=im.src;await fg.decode();await bg.decode()}
+  const w=tall?Math.max(1080,1920*im.naturalWidth/im.naturalHeight):1080,h=w*im.naturalHeight/im.naturalWidth,z=lerp(1.03,1.16,(t-a)/(b-a));fg.style.cssText=`width:${w}px;left:${(1080-w)/2}px;top:${(1920-h)/2}px;transform-origin:${k==='ware'?'70% 100%':'50% 50%'};transform:scale(${k==='ware'?z+.14:z}) translateX(${(i%2?-1:1)*lerp(14,-14,(t-a)/(b-a))}px)`;cr.textContent='ภาพ: '+P[k][1]}
+ else G[k](u);
+ card.style.display=c?'block':'none';if(c){lab.textContent=c[0];num.innerHTML=c[1]+`<span>${c[2]}</span>`;card.style.transform=`scale(${small(pop((u-.2)/.35))}) rotate(${i%2?1.6:-1.6}deg)`}
+ fl.style.opacity=i&&t-a<.12?.75*(1-(t-a)/.12):0;
+ let q=W[0];for(const x of W)if(t>=x[0])q=x;sub.innerHTML=q[1];sub.style.transform=`scale(${.72+.28*pop((t-q[0])/.18)})`};
+await window.renderAt(0);window.SHOTS=SHOTS;window.W=W;window.ready=1;
+</script>
