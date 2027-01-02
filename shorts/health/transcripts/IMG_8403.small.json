@@ -1,0 +1,21 @@
+{
+ "clip": "IMG_8403",
+ "model": "small.en",
+ "segments": [
+  {
+   "s": 3.52,
+   "e": 4.92,
+   "text": "three.",
+   "no_speech": 0.527,
+   "logprob": -1.268,
+   "words": [
+    {
+     "w": "three.",
+     "s": 3.52,
+     "e": 4.92,
+     "p": 0.079
+    }
+   ]
+  }
+ ]
+}

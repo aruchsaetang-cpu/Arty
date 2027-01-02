@@ -1,0 +1,20 @@
+{
+ "final": "/home/user/Arty/shorts/gatsby/out/Gatsby_Funeral_Final.mp4",
+ "intro_src": "/home/user/Arty/shorts/gatsby/out/intro.mp4",
+ "outro_src": "/home/user/Arty/shorts/gatsby/out/outro.mp4",
+ "intro_frames": 129,
+ "film_frames": 4721,
+ "outro_frames": 171,
+ "film_start_s": 4.3,
+ "film_end_s": 161.66666666666666,
+ "total_s": 167.36666666666667,
+ "film_lufs": -26.2,
+ "gain_db": {
+  "intro": -6.699999999999999,
+  "outro": -3.599999999999998
+ },
+ "global_trim_db": -0.7,
+ "preset": "medium",
+ "peak": 0.8207952427521784,
+ "placeholder": false
+}

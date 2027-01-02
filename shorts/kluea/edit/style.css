@@ -1,0 +1,19 @@
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#111;font-family:K;font-weight:700;color:#fff}
+#clean{position:absolute;inset:0;background:radial-gradient(1500px 950px at 50% 45%,#f8f4f1,#e2dad4)}
+#st,#prev{position:absolute;inset:0;overflow:hidden}#blk{position:absolute;inset:0;background:#000}
+canvas,#im,svg{position:absolute;inset:0;width:1920px;height:1080px}#im{object-fit:cover}
+#re{position:absolute;inset:0;overflow:hidden;background:#111}#re img{position:absolute;left:0;top:0;transform-origin:0 0}#cr{position:absolute;right:28px;top:24px;font:500 24px K;color:#fff;text-shadow:0 1px 5px #000c,0 0 2px #000}
+.tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-family:M;font-weight:700;color:#fff;paint-order:stroke fill;-webkit-text-stroke:16px #15171f;filter:drop-shadow(0 7px 9px #0008)}
+.tx small,.tx b{display:block;width:max-content;margin:0 auto;font-weight:700}.tx small{font-size:62px;line-height:1.3;-webkit-text-stroke-width:12px;margin-bottom:30px}.tx b{font-size:132px;line-height:1.38}.tx i{font-style:normal;color:#ffe033}
+#scr{position:absolute;inset:auto 0 0;height:420px;background:linear-gradient(#0000,#0008)}
+.l{bottom:44px}.d{top:40px}.d b{font-size:108px}
+.tx u{position:absolute;left:0;bottom:-2px;height:16px;border-radius:9px;background:#ef2b2b;transform-origin:0 50%;transform:rotate(-1deg)}.tx i{position:relative}
+.k{left:auto;right:70px;width:1090px;top:50%;translate:0 -50%}.k.r{right:auto;left:70px}.k small{font-size:70px}.k b{font-size:158px;line-height:1.32}
+path{fill:none;stroke:#e02b2b;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+/* line being spoken: only while the real voice is missing */
+#guide{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:500 30px K;color:#ffe27a;text-shadow:0 0 5px #000,0 0 5px #000,0 0 9px #000}
+
+#src{position:absolute;left:36px;bottom:30px;font:500 44px K;line-height:1.25;color:#fff;background:#1d1a1ddd;border-radius:12px;padding:8px 20px 10px}#src.a{background:#ffc21f;color:#1d1a1d}
+
+#fx{position:absolute;inset:0}
+#src.n{bottom:auto;top:36px}

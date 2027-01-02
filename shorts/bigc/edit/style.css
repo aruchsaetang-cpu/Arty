@@ -1,0 +1,12 @@
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#111;font-family:K;font-weight:700;color:#fff}
+#clean{position:absolute;inset:0;background:radial-gradient(1500px 950px at 50% 45%,#f8f4f1,#e2dad4)}
+#st,#prev{position:absolute;inset:0;overflow:hidden}#blk{position:absolute;inset:0;background:#000}
+canvas,#im,svg{position:absolute;inset:0;width:1920px;height:1080px}#im{object-fit:cover}
+#re{position:absolute;inset:0;overflow:hidden;background:#111}#re img{position:absolute;left:0;top:0;transform-origin:0 0}#cr{position:absolute;right:28px;top:24px;font:500 24px K;color:#fff;text-shadow:0 1px 5px #000c,0 0 2px #000}
+.tx{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1.25;text-shadow:0 4px 18px #000c,0 0 5px #000a}.tx small{display:block;font:600 46px K;margin-bottom:2px}.tx b{display:block;font:800 124px/1.25 K;letter-spacing:-.02em;transform:scaleX(.9)}.tx i{font-style:normal;color:#ff1f1f}.tx hr{height:10px;border:0;background:#e61717;margin:10px auto 0}
+#scr{position:absolute;inset:auto 0 0;height:560px;background:linear-gradient(#0000,#000000d9)}
+.l{bottom:70px}.q{bottom:50px}.q b{color:#ffd83a;font-size:150px}.c{top:425px}.c b{font-size:170px}.d{top:40px;color:#2a2224;text-shadow:none}
+.bx{position:absolute;left:1215px;top:0;height:1000px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}.b{position:relative;text-align:left;background:#262626e6;border-radius:24px;padding:18px 36px 24px;text-shadow:none}.b small{color:#d2d2d2;font-size:38px}.b img{display:block;width:440px;height:290px;object-fit:cover;object-position:50% 86%;border-radius:12px;margin:8px 0 6px}.b img.p{height:300px;width:387px;object-position:50% 50%}.bx:has(img ~ b):has(.b + .b + .b) img{height:200px}.b b{font-size:80px;transform:none;letter-spacing:-.03em}
+path{fill:none;stroke:#e02b2b;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+/* line being spoken: only while the real voice is missing */
+#guide{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:500 30px K;color:#ffe27a;text-shadow:0 0 5px #000,0 0 5px #000,0 0 9px #000}

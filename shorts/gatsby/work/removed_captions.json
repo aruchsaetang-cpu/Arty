@@ -1,0 +1,67 @@
+[
+ {
+  "start": 3.28,
+  "end": 7.19,
+  "text": "Are you able to come to Gatsby's home to help?",
+  "unsure": [
+   "home (other run: room)"
+  ]
+ },
+ {
+  "start": 90.2,
+  "end": 90.94,
+  "text": "Have a good rest.",
+  "unsure": [
+   "Have (other run: I'm impressed.)",
+   "a (other run: I'm impressed.)",
+   "rest. (other run: night,)"
+  ]
+ },
+ {
+  "start": 95.49,
+  "end": 95.87,
+  "text": "Jimmy!",
+  "unsure": [
+   "Jimmy! (other run: Daddy! Daddy!)"
+  ]
+ },
+ {
+  "start": 96.96,
+  "end": 97.75,
+  "text": "Jimmy!",
+  "unsure": [
+   "Jimmy! (other run: Daddy! Daddy!)"
+  ]
+ },
+ {
+  "start": 98.4,
+  "end": 98.83,
+  "text": "Jimmy!",
+  "unsure": [
+   "Jimmy! (other run: Daddy! Daddy!)"
+  ]
+ },
+ {
+  "start": 107.94,
+  "end": 109.06,
+  "text": "Hello, where is he?",
+  "unsure": [
+   "where (other run: buddy, sir.)",
+   "is (other run: buddy, sir.)",
+   "he? (other run: buddy, sir.)"
+  ]
+ },
+ {
+  "start": 114.12,
+  "end": 116.81,
+  "text": "Yes, I think this is it.",
+  "unsure": [
+   "Yes, (other run: (nothing))",
+   "I (other run: (nothing))",
+   "think (other run: (nothing))",
+   "this (other run: (nothing))",
+   "is (other run: (nothing))",
+   "it. (other run: (nothing))"
+  ]
+ }
+]

@@ -1,0 +1,1 @@
+export const fonts=()=>Promise.all([['500 50px K','กA'],['700 50px K','ก'],['700 50px K','A'],['500 50px K','A'],['800 50px Rok','A'],['700 50px Cou','A'],['400 50px Cap','A']].map(a=>document.fonts.load(...a)));

@@ -1,0 +1,81 @@
+{
+ "clip": "IMG_8399",
+ "model": "small.en",
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 4.1,
+   "text": "Assertive communications mean you are expressing your feeling normally and respectfully.",
+   "no_speech": 0.012,
+   "logprob": -0.375,
+   "words": [
+    {
+     "w": "Assertive",
+     "s": 0.0,
+     "e": 0.82,
+     "p": 0.858
+    },
+    {
+     "w": "communications",
+     "s": 0.82,
+     "e": 1.22,
+     "p": 0.777
+    },
+    {
+     "w": "mean",
+     "s": 1.22,
+     "e": 1.62,
+     "p": 0.621
+    },
+    {
+     "w": "you",
+     "s": 1.62,
+     "e": 1.76,
+     "p": 0.934
+    },
+    {
+     "w": "are",
+     "s": 1.76,
+     "e": 1.82,
+     "p": 0.506
+    },
+    {
+     "w": "expressing",
+     "s": 1.82,
+     "e": 2.16,
+     "p": 0.984
+    },
+    {
+     "w": "your",
+     "s": 2.16,
+     "e": 2.4,
+     "p": 0.993
+    },
+    {
+     "w": "feeling",
+     "s": 2.4,
+     "e": 2.72,
+     "p": 0.723
+    },
+    {
+     "w": "normally",
+     "s": 2.72,
+     "e": 3.42,
+     "p": 0.647
+    },
+    {
+     "w": "and",
+     "s": 3.42,
+     "e": 3.68,
+     "p": 0.983
+    },
+    {
+     "w": "respectfully.",
+     "s": 3.68,
+     "e": 4.1,
+     "p": 0.995
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/1111 [00:00<?, ?frames/s]100%|██████████| 1111/1111 [01:00<00:00, 18.40frames/s]100%|██████████| 1111/1111 [01:00<00:00, 18.40frames/s]
+8377 | Hey RT, I have an idea. What do you say to this problem? / No, my idea was better. / What do you think about that? / Stop talking. Just listen to me.
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/872 [00:00<?, ?frames/s]100%|██████████| 872/872 [00:40<00:00, 21.61frames/s]100%|██████████| 872/872 [00:40<00:00, 21.61frames/s]
+8392 | I feel disrespected when you shout at me. Please listen to me. / You're right. Let's use your idea.
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/2675 [00:00<?, ?frames/s]100%|██████████| 2675/2675 [01:35<00:00, 28.15frames/s]100%|██████████| 2675/2675 [01:35<00:00, 28.15frames/s]
+8391 | Boom, explain your idea. We are listening. / I think we should make the presentation shorter, so everyone could understand. / So you want to help with it? It would be easier to understand, right? / Exactly. / Wait, that idea is actually cool. / See, that's active listening. You pay attention, don't interrupt, and check that you understand. / I'm sorry, Boom. I didn't consider you feel that.
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/947 [00:00<?, ?frames/s]100%|██████████| 947/947 [00:37<00:00, 25.44frames/s]100%|██████████| 947/947 [00:37<00:00, 25.44frames/s]
+8395 | Healthy relationships aren't about being right, they're about respect, understanding, and empathy. / Choose empathy over ego!
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/1151 [00:00<?, ?frames/s]100%|██████████| 1151/1151 [00:46<00:00, 24.57frames/s]100%|██████████| 1151/1151 [00:46<00:00, 24.57frames/s]
+8379 | Ati's ego makes him believe that he's always right. He uses aggressive / communication while Pung responds passively by hiding his feelings.
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/1689 [00:00<?, ?frames/s]100%|██████████| 1689/1689 [00:58<00:00, 29.10frames/s]100%|██████████| 1689/1689 [00:58<00:00, 29.10frames/s]
+8381 | Do you really know why PooPoo didn't change? / No, and I don't care. / That's the problem. You're so focused on being right, but you forgot to listen. / What if his idea is actually better?
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/1941 [00:00<?, ?frames/s]100%|██████████| 1941/1941 [00:36<00:00, 53.09frames/s]100%|██████████| 1941/1941 [00:36<00:00, 53.09frames/s]
+8380 | Bye.
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/272 [00:00<?, ?frames/s]100%|██████████| 272/272 [00:31<00:00,  8.76frames/s]100%|██████████| 272/272 [00:31<00:00,  8.76frames/s]
+8387 | What if his ideas actually better?
+/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
+  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
+  0%|          | 0/659 [00:00<?, ?frames/s]100%|██████████| 659/659 [00:54<00:00, 12.14frames/s]100%|██████████| 659/659 [00:54<00:00, 12.14frames/s]
+8372 | Why can't you do anything, right? / Because I was trying to help. / Nobody asked you.

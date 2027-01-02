@@ -1,0 +1,129 @@
+{
+ "clip": "IMG_8395",
+ "model": "medium",
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 4.62,
+   "text": "Healthy relationships aren't about being right, they're about respect, understanding",
+   "no_speech": 0.068,
+   "logprob": -0.282,
+   "words": [
+    {
+     "w": "Healthy",
+     "s": 0.0,
+     "e": 1.12,
+     "p": 0.806
+    },
+    {
+     "w": "relationships",
+     "s": 1.12,
+     "e": 1.7,
+     "p": 0.967
+    },
+    {
+     "w": "aren't",
+     "s": 1.7,
+     "e": 2.16,
+     "p": 0.975
+    },
+    {
+     "w": "about",
+     "s": 2.16,
+     "e": 2.36,
+     "p": 0.994
+    },
+    {
+     "w": "being",
+     "s": 2.36,
+     "e": 2.54,
+     "p": 0.989
+    },
+    {
+     "w": "right,",
+     "s": 2.54,
+     "e": 2.9,
+     "p": 0.992
+    },
+    {
+     "w": "they're",
+     "s": 3.22,
+     "e": 3.36,
+     "p": 0.789
+    },
+    {
+     "w": "about",
+     "s": 3.36,
+     "e": 3.46,
+     "p": 0.995
+    },
+    {
+     "w": "respect,",
+     "s": 3.46,
+     "e": 3.94,
+     "p": 0.961
+    },
+    {
+     "w": "understanding",
+     "s": 4.42,
+     "e": 4.62,
+     "p": 0.991
+    }
+   ]
+  },
+  {
+   "s": 4.62,
+   "e": 5.88,
+   "text": "and empathy.",
+   "no_speech": 0.068,
+   "logprob": -0.282,
+   "words": [
+    {
+     "w": "and",
+     "s": 4.62,
+     "e": 5.16,
+     "p": 0.566
+    },
+    {
+     "w": "empathy.",
+     "s": 5.16,
+     "e": 5.88,
+     "p": 0.982
+    }
+   ]
+  },
+  {
+   "s": 6.52,
+   "e": 8.4,
+   "text": "Choose empathy over ego.",
+   "no_speech": 0.068,
+   "logprob": -0.282,
+   "words": [
+    {
+     "w": "Choose",
+     "s": 6.52,
+     "e": 6.72,
+     "p": 0.798
+    },
+    {
+     "w": "empathy",
+     "s": 6.72,
+     "e": 7.38,
+     "p": 0.952
+    },
+    {
+     "w": "over",
+     "s": 7.38,
+     "e": 7.98,
+     "p": 0.981
+    },
+    {
+     "w": "ego.",
+     "s": 7.98,
+     "e": 8.4,
+     "p": 0.968
+    }
+   ]
+  }
+ ]
+}

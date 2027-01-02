@@ -1,0 +1,19 @@
+{
+ "final": "/home/user/Arty/shorts/gatsby/out/Gatsby_Funeral_Final_PLACEHOLDER.mp4",
+ "intro_src": "/home/user/Arty/shorts/gatsby/work/ph_intro.mp4",
+ "outro_src": "/home/user/Arty/shorts/gatsby/work/ph_outro.mp4",
+ "intro_frames": 135,
+ "film_frames": 4721,
+ "outro_frames": 165,
+ "film_start_s": 4.5,
+ "film_end_s": 161.86666666666667,
+ "total_s": 167.36666666666667,
+ "film_lufs": -26.2,
+ "gain_db": {
+  "intro": 0.0,
+  "outro": 0.0
+ },
+ "preset": "medium",
+ "peak": 0.8896820545196533,
+ "placeholder": true
+}

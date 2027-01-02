@@ -1,0 +1,807 @@
+[
+ {
+  "start": 0.0,
+  "end": 2.86,
+  "text": "Hello, this is Gatsby's house.",
+  "first_word": 0.0,
+  "line_px": [
+   1061
+  ],
+  "max_px": 1680,
+  "last_word_end": 2.61,
+  "words": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "start": 8.11,
+  "end": 10.26,
+  "text": "Okay, thank you.",
+  "first_word": 8.14,
+  "line_px": [
+   581
+  ],
+  "max_px": 1680,
+  "last_word_end": 10.01,
+  "words": [
+   15,
+   16,
+   17
+  ]
+ },
+ {
+  "start": 12.51,
+  "end": 18.55,
+  "text": "Dear Mr. Carraway, Mr. Wolfsheim, / this has been one of the most terrible",
+  "first_word": 12.54,
+  "line_px": [
+   1349,
+   1301
+  ],
+  "max_px": 1680,
+  "last_word_end": 18.63,
+  "words": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ]
+ },
+ {
+  "start": 18.59,
+  "end": 19.71,
+  "text": "shocks of my life to me.",
+  "first_word": 18.62,
+  "line_px": [
+   824
+  ],
+  "max_px": 1680,
+  "last_word_end": 19.63,
+  "words": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ]
+ },
+ {
+  "start": 19.75,
+  "end": 21.71,
+  "text": "I hardly can believe it.",
+  "first_word": 19.78,
+  "line_px": [
+   758
+  ],
+  "max_px": 1680,
+  "last_word_end": 21.79,
+  "words": [
+   37,
+   38,
+   39,
+   40,
+   41
+  ]
+ },
+ {
+  "start": 21.75,
+  "end": 27.69,
+  "text": "I cannot come down now as I am tied / up in some very important business",
+  "first_word": 21.78,
+  "line_px": [
+   1272,
+   1250
+  ],
+  "max_px": 1680,
+  "last_word_end": 27.77,
+  "words": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56
+  ]
+ },
+ {
+  "start": 27.73,
+  "end": 30.83,
+  "text": "and cannot get mixed / up in this thing now.",
+  "first_word": 27.76,
+  "line_px": [
+   758,
+   701
+  ],
+  "max_px": 1680,
+  "last_word_end": 30.63,
+  "words": [
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65
+  ]
+ },
+ {
+  "start": 30.87,
+  "end": 33.3,
+  "text": "Yours truly, Meyer Wolfsheim.",
+  "first_word": 30.9,
+  "line_px": [
+   1126
+  ],
+  "max_px": 1680,
+  "last_word_end": 33.05,
+  "words": [
+   66,
+   67,
+   68,
+   69
+  ]
+ },
+ {
+  "start": 33.83,
+  "end": 37.26,
+  "text": "Oh, Klipspringer! / Gatsby's funeral will be tomorrow.",
+  "first_word": 33.86,
+  "line_px": [
+   684,
+   1383
+  ],
+  "max_px": 1680,
+  "last_word_end": 37.01,
+  "words": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76
+  ]
+ },
+ {
+  "start": 37.41,
+  "end": 40.09,
+  "text": "Be sure to bring some / flowers with you.",
+  "first_word": 37.44,
+  "line_px": [
+   759,
+   664
+  ],
+  "max_px": 1680,
+  "last_word_end": 39.84,
+  "words": [
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84
+  ]
+ },
+ {
+  "start": 40.15,
+  "end": 42.357,
+  "text": "A picnic. You're going on a picnic.",
+  "first_word": 40.18,
+  "line_px": [
+   1253
+  ],
+  "max_px": 1680,
+  "last_word_end": 42.35,
+  "words": [
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91
+  ]
+ },
+ {
+  "start": 42.51,
+  "end": 45.14,
+  "text": "Forgot what? / You're supposed to be joking me.",
+  "first_word": 42.54,
+  "line_px": [
+   482,
+   1149
+  ],
+  "max_px": 1680,
+  "last_word_end": 44.89,
+  "words": [
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99
+  ]
+ },
+ {
+  "start": 45.31,
+  "end": 46.85,
+  "text": "You were there the whole time",
+  "first_word": 45.34,
+  "line_px": [
+   1060
+  ],
+  "max_px": 1680,
+  "last_word_end": 46.93,
+  "words": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105
+  ]
+ },
+ {
+  "start": 46.89,
+  "end": 50.27,
+  "text": "and now you're not gonna / come to his funeral and ask",
+  "first_word": 46.92,
+  "line_px": [
+   905,
+   1007
+  ],
+  "max_px": 1680,
+  "last_word_end": 50.35,
+  "words": [
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116
+  ]
+ },
+ {
+  "start": 50.31,
+  "end": 53.27,
+  "text": "to bring you a tennis shoes?",
+  "first_word": 50.34,
+  "line_px": [
+   1074
+  ],
+  "max_px": 1680,
+  "last_word_end": 53.14,
+  "words": [
+   117,
+   118,
+   119,
+   120,
+   121,
+   122
+  ]
+ },
+ {
+  "start": 53.31,
+  "end": 56.12,
+  "text": "Hi, I'm Henry Gatz,",
+  "first_word": 53.34,
+  "line_px": [
+   682
+  ],
+  "max_px": 1680,
+  "last_word_end": 55.87,
+  "words": [
+   123,
+   124,
+   125,
+   126
+  ]
+ },
+ {
+  "start": 56.33,
+  "end": 59.71,
+  "text": "Gatsby's father. / I saw the Chicago paper.",
+  "first_word": 56.36,
+  "line_px": [
+   672,
+   855
+  ],
+  "max_px": 1680,
+  "last_word_end": 59.46,
+  "words": [
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133
+  ]
+ },
+ {
+  "start": 60.34,
+  "end": 61.97,
+  "text": "It was all over the newspaper.",
+  "first_word": 60.37,
+  "line_px": [
+   1034
+  ],
+  "max_px": 1680,
+  "last_word_end": 61.72,
+  "words": [
+   134,
+   135,
+   136,
+   137,
+   138,
+   139
+  ]
+ },
+ {
+  "start": 62.83,
+  "end": 65.37,
+  "text": "Would you like a coffee?",
+  "first_word": 62.86,
+  "line_px": [
+   849
+  ],
+  "max_px": 1680,
+  "last_word_end": 65.12,
+  "words": [
+   140,
+   141,
+   142,
+   143,
+   144
+  ]
+ },
+ {
+  "start": 66.45,
+  "end": 70.223,
+  "text": "No, thank you. Mr...? Carraway.",
+  "first_word": 66.48,
+  "line_px": [
+   1138
+  ],
+  "max_px": 1680,
+  "last_word_end": 70.13,
+  "words": [
+   145,
+   146,
+   147,
+   148,
+   149
+  ]
+ },
+ {
+  "start": 71.65,
+  "end": 75.31,
+  "text": "I don't know what you want, Mister.",
+  "first_word": 71.68,
+  "line_px": [
+   1235
+  ],
+  "max_px": 1680,
+  "last_word_end": 75.06,
+  "words": [
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156
+  ]
+ },
+ {
+  "start": 76.15,
+  "end": 78.92,
+  "text": "Gatz is my name.",
+  "first_word": 76.18,
+  "line_px": [
+   629
+  ],
+  "max_px": 1680,
+  "last_word_end": 78.67,
+  "words": [
+   157,
+   158,
+   159,
+   160
+  ]
+ },
+ {
+  "start": 80.15,
+  "end": 82.48,
+  "text": "Were you close friends with Jimmy?",
+  "first_word": 80.18,
+  "line_px": [
+   1323
+  ],
+  "max_px": 1680,
+  "last_word_end": 82.23,
+  "words": [
+   161,
+   162,
+   163,
+   164,
+   165,
+   166
+  ]
+ },
+ {
+  "start": 83.13,
+  "end": 84.05,
+  "text": "We're good friends.",
+  "first_word": 83.16,
+  "line_px": [
+   689
+  ],
+  "max_px": 1680,
+  "last_word_end": 83.8,
+  "words": [
+   167,
+   168,
+   169
+  ]
+ },
+ {
+  "start": 84.94,
+  "end": 87.27,
+  "text": "Jimmy liked it back in the East.",
+  "first_word": 84.97,
+  "line_px": [
+   1120
+  ],
+  "max_px": 1680,
+  "last_word_end": 87.02,
+  "words": [
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176
+  ]
+ },
+ {
+  "start": 88.35,
+  "end": 89.34,
+  "text": "No, not here.",
+  "first_word": 88.38,
+  "line_px": [
+   448
+  ],
+  "max_px": 1680,
+  "last_word_end": 89.09,
+  "words": [
+   177,
+   178,
+   179
+  ]
+ },
+ {
+  "start": 91.41,
+  "end": 92.857,
+  "text": "Goodnight, goodnight, baby.",
+  "first_word": 91.44,
+  "line_px": [
+   994
+  ],
+  "max_px": 1680,
+  "last_word_end": 92.78,
+  "words": [
+   184,
+   185,
+   186
+  ]
+ },
+ {
+  "start": 100.29,
+  "end": 101.19,
+  "text": "Jimmy!",
+  "first_word": 100.32,
+  "line_px": [
+   315
+  ],
+  "max_px": 1680,
+  "last_word_end": 100.72,
+  "words": [
+   190
+  ]
+ },
+ {
+  "start": 102.32,
+  "end": 103.22,
+  "text": "Jimmy!",
+  "first_word": 102.35,
+  "line_px": [
+   315
+  ],
+  "max_px": 1680,
+  "last_word_end": 102.83,
+  "words": [
+   191
+  ]
+ },
+ {
+  "start": 104.47,
+  "end": 105.37,
+  "text": "Jimmy!",
+  "first_word": 104.5,
+  "line_px": [
+   315
+  ],
+  "max_px": 1680,
+  "last_word_end": 105.03,
+  "words": [
+   192
+  ]
+ },
+ {
+  "start": 110.13,
+  "end": 112.14,
+  "text": "Hello, is this everyone?",
+  "first_word": 110.16,
+  "line_px": [
+   813
+  ],
+  "max_px": 1680,
+  "last_word_end": 111.89,
+  "words": [
+   197,
+   198,
+   199,
+   200
+  ]
+ },
+ {
+  "start": 117.1,
+  "end": 122.94,
+  "text": "We are here today to say / goodbye to Mr. Gatsby.",
+  "first_word": 117.13,
+  "line_px": [
+   859,
+   915
+  ],
+  "max_px": 1680,
+  "last_word_end": 122.69,
+  "words": [
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216
+  ]
+ },
+ {
+  "start": 123.01,
+  "end": 127.07,
+  "text": "He was a man with big dreams / who worked hard to achieve them.",
+  "first_word": 123.04,
+  "line_px": [
+   1057,
+   1201
+  ],
+  "max_px": 1680,
+  "last_word_end": 126.82,
+  "words": [
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   226,
+   227,
+   228,
+   229
+  ]
+ },
+ {
+  "start": 127.13,
+  "end": 132.97,
+  "text": "And it's not only about how much / money we have, but who is there for us",
+  "first_word": 127.16,
+  "line_px": [
+   1167,
+   1354
+  ],
+  "max_px": 1680,
+  "last_word_end": 132.98,
+  "words": [
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245
+  ]
+ },
+ {
+  "start": 133.01,
+  "end": 134.43,
+  "text": "when we need them most.",
+  "first_word": 133.04,
+  "line_px": [
+   918
+  ],
+  "max_px": 1680,
+  "last_word_end": 134.36,
+  "words": [
+   246,
+   247,
+   248,
+   249,
+   250
+  ]
+ },
+ {
+  "start": 134.47,
+  "end": 137.25,
+  "text": "May he rest in peace. Amen.",
+  "first_word": 134.5,
+  "line_px": [
+   1024
+  ],
+  "max_px": 1680,
+  "last_word_end": 137.0,
+  "words": [
+   251,
+   252,
+   253,
+   254,
+   255,
+   256
+  ]
+ },
+ {
+  "start": 142.65,
+  "end": 144.35,
+  "text": "Nobody could get to / the house for real.",
+  "first_word": 142.68,
+  "line_px": [
+   709,
+   639
+  ],
+  "max_px": 1680,
+  "last_word_end": 144.1,
+  "words": [
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264
+  ]
+ },
+ {
+  "start": 144.52,
+  "end": 146.29,
+  "text": "It's impossible to get in here.",
+  "first_word": 144.55,
+  "line_px": [
+   1002
+  ],
+  "max_px": 1680,
+  "last_word_end": 146.04,
+  "words": [
+   265,
+   266,
+   267,
+   268,
+   269,
+   270
+  ]
+ },
+ {
+  "start": 146.38,
+  "end": 148.59,
+  "text": "Ah, almost, almost.",
+  "first_word": 146.41,
+  "line_px": [
+   680
+  ],
+  "max_px": 1680,
+  "last_word_end": 148.34,
+  "words": [
+   271,
+   272,
+   273
+  ]
+ },
+ {
+  "start": 148.69,
+  "end": 150.87,
+  "text": "On God, people used to / come here by the hundreds.",
+  "first_word": 148.72,
+  "line_px": [
+   805,
+   973
+  ],
+  "max_px": 1680,
+  "last_word_end": 150.62,
+  "words": [
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283
+  ]
+ },
+ {
+  "start": 152.65,
+  "end": 153.55,
+  "text": "Poor Gatsby.",
+  "first_word": 152.68,
+  "line_px": [
+   502
+  ],
+  "max_px": 1680,
+  "last_word_end": 153.01,
+  "words": [
+   284,
+   285
+  ]
+ }
+]

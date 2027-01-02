@@ -1,0 +1,3 @@
+file '/home/user/Arty/shorts/gatsby/work/intro_v.mp4'
+file '/home/user/Arty/shorts/gatsby/work/film_part_medium.mp4'
+file '/home/user/Arty/shorts/gatsby/work/outro_v.mp4'
