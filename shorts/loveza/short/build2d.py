@@ -20,9 +20,9 @@ for i,((a,b,words),(s,e,_)) in enumerate(zip(PH,T)):
     for w in words:W.append([round(s+(e-s)*k/n,2),w]);at[(i,w)]=W[-1][0];k+=seen(w)
 P=[x[2] for x in T] # start of each phrase, in the trimmed voice
 # [start, kind, card, time offset inside the scene, length the scene was drawn for]
-S=[[0,'pink'],[at[(0,'น้ำที่ขายดี')]+.25,'graph',None,0,1.3],[P[1],'fall',['อยู่ได้ไม่ถึง','4','เดือน'],0,1.4],[P[2],'hero'],[at[(2,'กับซ้อก้าด')],'owners',None,0,1.1],
- [P[3],'bowl'],[at[(3,'ขายจน')],'shelf',None,0,1.7],[P[4],'ad'],[at[(4,'ก็หยุดผลิต')],'stop',None,0,.8],[P[5],'coins',['เงินหายไป','35','ล้าน'],0,2.1],
- [P[6],'scale',None,0,2.1],[P[7],'trio'],[P[8],'shadow',None,0,1.2],[P[9],'suspects',None,0,1.6],[P[10],'suspects',None,2.0,1],
+S=[[0,'five5'],[at[(0,'น้ำที่ขายดี')]+.25,'graph',None,0,1.3],[P[1],'fall',['อยู่ได้ไม่ถึง','4','เดือน'],0,1.4],[P[2],'owners',None,0,1.1],
+ [P[3],'four'],[at[(3,'ขายจน')],'shelf',None,0,1.7],[P[4],'sign'],[at[(4,'ก็หยุดผลิต')],'stop',None,0,.8],[P[5],'coins',['เงินหายไป','35','ล้าน'],0,2.1],
+ [P[6],'scale',None,0,2.1],[P[7],'two'],[P[8],'shadow',None,0,1.2],[P[9],'suspects',None,0,1.6],[P[10],'suspects',None,2.0,1],
  [P[11],'wrong',None,0,1],[P[12],'wrong',None,1.3,1],[P[13],'end',None,0,2]]
 for i,s in enumerate(S):
     s+=[None,0,1][len(s)-2:] if len(s)<5 else []
@@ -42,7 +42,7 @@ def put(n,t,vol):
     a=load(f'{X}/{n}.wav');i=np.nonzero(np.abs(a).max(1)>np.abs(a).max()*.05)[0][0];a=a[i:i+SR];a*=vol/np.abs(a).max();k=int(t*SR);a=a[:N-k];m[k:k+len(a)]+=a
 for s in S:
     t,k,off=s[0],s[1],s[3]
-    if k in('pink','hero','bowl','ad','trio'):put('shutter_user',t+.01,.16)
+    if k in('five5','four','sign','two'):put('shutter_user',t+.01,.16)
     elif k in('fall','owners','shelf','stop','coins','shadow'):put('whoosh_user',t,.16)
     elif not off:put('click',t,.2)
 put('boom',P[1]+.25,.22);put('coins',P[5]+.15,.14);put('boom',P[12],.22)
