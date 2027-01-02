@@ -5,7 +5,7 @@
 #card{left:90px;top:150px;width:900px;height:400px;background:#241c3a;border:10px solid #fff;border-radius:26px;box-shadow:0 22px 0 #0006;text-align:center;color:#fff}
 #tab{left:40px;top:-74px;height:76px;padding:0 40px;background:#e5383b;color:#fff;font:700 44px/76px K;border:10px solid #17131c;border-bottom:0;border-radius:22px 22px 0 0}
 #lab{top:26px;width:100%;font:700 66px K}#num{top:120px;width:100%;font:800 190px/240px K;color:#fff}#num span{font-size:84px;color:#fff;margin-left:24px}
-#sub{left:0;top:1290px;width:1080px;text-align:center;font:800 116px/170px K;color:#fff;-webkit-text-stroke:22px #17131c;paint-order:stroke fill}#sub b,#sub em{font-style:normal}
+#sub{left:0;top:875px;width:1080px;text-align:center;font:800 116px/170px K;color:#fff;-webkit-text-stroke:22px #17131c;paint-order:stroke fill}#sub b,#sub em{font-style:normal}
 .tg{color:#fff;font:800 54px/70px K;text-align:center;width:420px;-webkit-text-stroke:12px #17131c;paint-order:stroke fill}#fl{left:0;top:0;width:1080px;height:1920px;background:#fff}</style>
 <script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js"}}</script>
 <div id="real"><img id="bg"><img id="fg"><div id="cr"></div></div><div id="card"><div id="tab">แฟ้มคดี</div><div id="lab"></div><div id="num"></div></div><div id="tags"></div><div id="sub"></div><div id="fl"></div>
@@ -44,12 +44,15 @@ const G={};
  for(let s=0;s<3;s++)for(let i=0;i<9-s*2;i++){const c=part(new THREE.CylinderGeometry(.3,.3,.13,32),'#ffc933',S,.25+s*.66,.09+i*.14,.5-s*.25);coins.push([c,c.position.clone(),i,s])}
  G.coins=t=>{for(const[c,p,i,s]of coins){const u=cl((t-.35-(8-i)*.1-s*.05)/.45);c.visible=u<1;c.position.set(p.x+u*(1+s*.3),p.y+u*3.2,p.z);c.rotation.z=u*6;c.scale.setScalar(small(1-u*.8))}
   w.head.rotation.y=Math.sin(t*6)*.2;w.arms.forEach((a,i)=>a.rotation.z=(i?1:-1)*lerp(.28,2.5,pop((t-.8)/.4)));aim(2.5,lerp(9,8.2,t/2.2),1.35);return S}}
+{const S=stage('#3a0b16','#5a2433'),B=[...Array(7)].map(()=>bigBottle(S,.9));part(box(6,.35,1,.1),'#3a3f4d',S,0,.35,0);for(let i=0;i<9;i++)part(new THREE.CylinderGeometry(.16,.16,1.05,20),'#8d94a3',S,-2.4+i*.6,.14,0).rotation.x=Math.PI/2;
+ const sign=new THREE.Group();part(box(2.9,1.1,.16,.2),'#e5383b',sign);const w=word('หยุดผลิต',2.7,.9,'#fff',105);w.position.z=.1;sign.add(w);S.add(sign);
+ G.stop=t=>{const m=Math.min(t,.35)*3;B.forEach((b,i)=>b.position.set(((i*.75+m)%5.25)-2.6,.52,0));sign.position.set(0,lerp(7,3.9,ease((t-.25)/.2)),.4);aim(2.6,lerp(10.6,10,ease(t)),2,t>.45&&t<.7?Math.sin(t*70)*.06:0);return S}}
 function scaleRig(S){part(new THREE.CylinderGeometry(.12,.3,2.4,24),'#f2c14e',S,0,1.2,0);const beam=part(box(3.2,.14,.14,.05),'#f2c14e',S,0,2.45,0);
  const pans=[-1,1].map(s=>{const g=new THREE.Group();S.add(g);part(new THREE.CylinderGeometry(.03,.03,.7,8),'#b98f2e',g,0,-.35,0,0);part(new THREE.CylinderGeometry(.62,.5,.14,32),'#f2c14e',g,0,-.74,0);return g});
  return a=>{beam.rotation.z=a;pans.forEach((p,i)=>{const s=i?1:-1;p.position.set(s*1.5*Math.cos(a),2.45+s*1.5*Math.sin(a),0)});return pans}}
 {const S=stage('#10343a','#2a6b6e'),set=scaleRig(S),pans=set(0);
  const l=bottle();l.scale.setScalar(.8);l.position.set(0,-.67,0);pans[0].add(l);const x=word('ขายไม่ดี',1.7,.5,'#fff');x.position.set(-1.15,3.5,.2);S.add(x);const y=word('เจ๊ง',1.2,.6,'#fff',230);y.position.set(1.15,3.5,.2);S.add(y);
- const rock=part(box(.6,.6,.6,.08),'#7b8494',pans[1],0,-.37,0),ok=part(new THREE.TorusGeometry(.34,.09,12,32,Math.PI*1.3),'#37d6a4',S,0,3.7,.2);ok.visible=false;
+ const rock=part(box(.6,.6,.6,.08),'#7b8494',pans[1],0,-.37,0),ok=part(new THREE.TorusGeometry(.34,.09,12,32,Math.PI*1.3),'#37d6a4',S,0,3.7,.2);ok.visible=false;ok.position.y=4.5;
  G.scale=t=>{set(-.28*pop((t-.5)/.5));ok.visible=t>1.5;ok.scale.setScalar(small(pop((t-1.5)/.35)));y.scale.setScalar(small(pop((t-.7)/.35)));aim(2.7,lerp(12.6,12,t/2.2),1.9);return S}}
 {const S=stage('#0c0712','#241a38');bigBottle(S,1.5,0,0,1);
  const ink=new THREE.MeshBasicMaterial({color:'#000000'}),sh=wolf().g.constructor?new THREE.Group():null;
@@ -60,26 +63,26 @@ function scaleRig(S){part(new THREE.CylinderGeometry(.12,.3,2.4,24),'#f2c14e',S,
  G.shadow=t=>{sh.position.z=lerp(-3,-.6,ease(t/.8));eyes.forEach(e=>e.visible=t>.45);q.scale.setScalar(small(pop((t-.7)/.35)));aim(2.4,lerp(11.5,10.2,ease(t/1.6)),2.2);return S}}
 const cards=(S,y)=>['ราคา','ขวด','เงินสด','รสชาติ','? ? ?'].map((n,i)=>{const g=new THREE.Group();g.position.set([-1.05,0,1.05,-.55,.55][i],y+(i<3?1.15:-.25),0);S.add(g);part(box(.94,1.24,.08,.07),i==4?'#15101f':'#3b3060',g);part(new THREE.SphereGeometry(.07,16,12),'#e5383b',g,0,.52,.08);
  const a=word(String(i+1),.5,.5,'#fff',330);a.position.set(0,.13,.06);g.add(a);const b=word(n,.9,.36,'#fff',120);b.position.set(0,-.34,.06);g.add(b);return g});
-{const S=stage('#2a2350','#5b4a9c'),C=cards(S,3),w=put(S,wolf(),0,.4,0,.9);w.arms[1].rotation.z=1.3;
- G.suspects=t=>{C.forEach((c,i)=>{c.scale.setScalar(small(pop((t-.15-i*.22)/.35)));c.rotation.z=(i%2?-1:1)*.06});const no=t>2;w.head.rotation.y=no?Math.sin((t-2)*11)*.35:0;w.arms[0].rotation.z=no?-1.3:-.28;aim(2.9,lerp(11,10.2,ease(t/3.6)),2.15);return S}}
-{const S=stage('#3a1420','#6b2d44'),C=cards(S,2.5),x=new THREE.Group();for(const a of[.785,-.785])part(box(1.9,.24,.1,.08),'#e5383b',x).rotation.z=a;S.add(x);
+{const S=stage('#2a2350','#5b4a9c'),C=cards(S,3.55),w=put(S,wolf(),0,.4,0,.9);w.arms[1].rotation.z=1.3;
+ G.suspects=t=>{C.forEach((c,i)=>{c.scale.setScalar(small(pop((t-.15-i*.22)/.35)));c.rotation.z=(i%2?-1:1)*.06});const no=t>2;w.head.rotation.y=no?Math.sin((t-2)*11)*.35:0;w.arms[0].rotation.z=no?-1.3:-.28;aim(2.9,lerp(11.6,10.8,ease(t/3.6)),2.25);return S}}
+{const S=stage('#3a1420','#6b2d44'),C=cards(S,3.95),x=new THREE.Group();for(const a of[.785,-.785])part(box(1.9,.24,.1,.08),'#e5383b',x).rotation.z=a;S.add(x);const w=put(S,wolf(),0,.4,0,.9);w.arms[1].rotation.z=1.9;
  const arrow=part(new THREE.ConeGeometry(.28,.6,4),'#ffd21f',S,0,0,.5);
  G.wrong=t=>{const p=C[3].position;C.forEach((c,i)=>{c.scale.setScalar(i==3?1+.3*pop(t/.4):.9);c.position.z=i==3?.5:0});arrow.position.set(p.x,p.y+1.25+Math.sin(t*8)*.1,.6);arrow.rotation.z=Math.PI;
-  x.position.set(p.x,p.y,.75);x.visible=t>1.3;x.scale.setScalar(small(1+1.5*(1-ease((t-1.3)/.2))));aim(2.9,lerp(10,9.4,t/3),2.4,t>1.5&&t<1.8?Math.sin(t*70)*.06:0);return S}}
+  x.position.set(p.x,p.y,.75);x.visible=t>1.3;x.scale.setScalar(small(1+1.5*(1-ease((t-1.3)/.2))));aim(2.9,lerp(11,10.4,t/3),2.4,t>1.5&&t<1.8?Math.sin(t*70)*.06:0);return S}}
 {const S=stage(),w=put(S,wolf(),.95,.2,-.35),b=bigBottle(S,1.5,-.75,0,.7),q=word('ใครฆ่า?',3.6,1.1,'#fff',140);q.position.set(0,4.1,0);S.add(q);
  const btn=canvasPlane(3,.8,600,160,x=>{x.fillStyle='#e5383b';x.beginPath();x.roundRect(0,0,600,160,80);x.fill();x.fillStyle='#fff';x.font='800 84px K';x.textAlign='center';x.textBaseline='middle';x.fillText('คลิปเต็ม ▶',300,82)});btn.position.set(0,3,.4);S.add(btn);
  G.end=t=>{q.scale.setScalar(small(pop(t/.4)*(1+.04*Math.sin(t*6))));btn.scale.setScalar(small(pop((t-1)/.4)));w.arms[0].rotation.z=lerp(-.28,-2.2,pop((t-.6)/.4));w.head.rotation.z=Math.sin(t*3)*.08;b.rotation.y=Math.sin(t*2)*.25;aim(2.5,lerp(10.6,10,t/3.5),1.8);return S}}
 
-const P={pink:['n_pink','@Love Potion'],hero:['n_hero','@Instagram lovepotiondrink'],hold:['hold2','Lovepotion (YouTube)'],five:['five','รีวิว อารายก๊อน'],halt:['n_halt','@Facebook Love Potion'],ware:['ware','Lovepotion (YouTube)'],trio:['n_trio','@Instagram Love Potion']};
+const P={pink:['n_pink','@Love Potion'],hero:['n_hero','@Instagram lovepotiondrink'],four:['four','Miramarvelfamily (YouTube)'],ware:['ware','Lovepotion (YouTube)'],trio:['n_trio','@Instagram Love Potion']};
 const IM={};await Promise.all(Object.entries(P).map(async([k,[f]])=>{const i=new Image();i.src=`/real/${f}.jpg`;await i.decode();IM[k]=i}));
 // shot list: [start, kind, card(label,number,unit)] ; timing is estimated until the voice is recorded
-const SHOTS=[[0,'pink'],[1.4,'graph'],[2.8,'fall',['อยู่ได้ไม่ถึง','4','เดือน']],[5,'hero'],[6.5,'owners'],[8.2,'hold'],[9.6,'shelf'],[11.4,'halt'],[12.9,'coins',['เงินหายไป','35','ล้าน']],[15.2,'scale'],[17.5,'five'],[18.9,'shadow'],[20.5,'suspects'],[23,'trio'],[24.1,'suspects',null,2.5],[25,'wrong'],[28,'end']],END=31.5;
+const SHOTS=[[0,'pink'],[1.4,'graph'],[2.8,'fall',['อยู่ได้ไม่ถึง','4','เดือน']],[5,'hero'],[6.5,'owners'],[8.2,'four'],[9.6,'shelf'],[11.4,'ware'],[12.1,'stop'],[12.9,'coins',['เงินหายไป','35','ล้าน']],[15.2,'scale'],[17.5,'trio'],[18.9,'shadow'],[20.5,'suspects'],[23,'pink'],[24.1,'suspects',null,2.5],[25,'wrong'],[28,'end']],END=31.5;
 const W=[[0,'ทำไม'],[.45,'น้ำที่<b>ขายดี</b>'],[1.5,'ถึง<em>ตาย</em>'],[2.9,'ใน<b>สี่เดือน</b>'],[5,'น้ำของ'],[5.7,'<b>คุณซุง</b>'],[6.5,'กับ<b>ซ้อก้าด</b>'],[8.2,'สามเดือนแรก'],[9.6,'ขายจน'],[10.3,'แทบ<b>ไม่ทัน</b>'],[11.4,'แล้วอยู่ดี ๆ'],[12.2,'ก็<em>หยุดผลิต</em>'],[13,'เงินหายไป'],[14,'<em>หลักสิบล้านบาท</em>'],[15.2,'ขายไม่ดี'],[16,'แล้วเจ๊ง'],[16.7,'อันนี้เข้าใจได้'],[17.5,'แต่<b>ขายดี</b>'],[18.2,'แล้ว<em>เจ๊ง</em>'],[18.9,'มันต้องมี'],[19.6,'<em>คนร้าย</em>'],[20.5,'ผู้ต้องสงสัย'],[21.5,'มี<b>ห้าราย</b>'],[22.5,'ไม่มีรายไหน'],[23.7,'เป็นคนเลยนะ'],[25,'แล้วรายที่'],[25.7,'<b>ทุกคนชี้</b>...'],[26.6,'<em>ไม่ใช่ตัวจริง</em>'],[28,'ใครฆ่า'],[28.7,'น้ำขวดนี้'],[29.6,'ติดตามต่อ'],[30.4,'<b>คลิปเต็ม</b>']];
 for(const[n,o]of[['ซุง',270],['ซ้อก้าด',810]]){const e=document.createElement('div');e.className='tg';e.textContent=n;e.style.cssText=`left:${o-210}px;top:420px`;tags.appendChild(e)}
 window.END=END;window.renderAt=async t=>{let i=0;SHOTS.forEach((s,k)=>{if(t>=s[0])i=k});const[a,k,c,off=0]=SHOTS[i],b=SHOTS[i+1]?.[0]??END,u=t-a+off;
  const isR=!!P[k];real.style.display=isR?'block':'none';
  if(isR){const im=IM[k],tall=im.naturalHeight/im.naturalWidth>1.45;if(fg.dataset.k!==k){fg.dataset.k=k;fg.src=bg.src=im.src;await fg.decode();await bg.decode()}
-  const w=tall?Math.max(1080,1920*im.naturalWidth/im.naturalHeight):1080,h=w*im.naturalHeight/im.naturalWidth,z=lerp(1.03,1.16,(t-a)/(b-a));fg.style.cssText=`width:${w}px;left:${(1080-w)/2}px;top:${(1920-h)/2}px;transform:scale(${z}) translateX(${(i%2?-1:1)*lerp(14,-14,(t-a)/(b-a))}px)`;cr.textContent='ภาพ: '+P[k][1]}
+  const w=tall?Math.max(1080,1920*im.naturalWidth/im.naturalHeight):1080,h=w*im.naturalHeight/im.naturalWidth,z=lerp(1.03,1.16,(t-a)/(b-a));fg.style.cssText=`width:${w}px;left:${(1080-w)/2}px;top:${(1920-h)/2}px;transform-origin:${k==='ware'?'70% 100%':'50% 50%'};transform:scale(${k==='ware'?z+.14:z}) translateX(${(i%2?-1:1)*lerp(14,-14,(t-a)/(b-a))}px)`;cr.textContent='ภาพ: '+P[k][1]}
  else R.render(G[k](u),cam);
  card.style.display=c?'block':'none';if(c){lab.textContent=c[0];num.innerHTML=c[1]+`<span>${c[2]}</span>`;card.style.transform=`scale(${small(pop((u-.2)/.35))}) rotate(${i%2?1.6:-1.6}deg)`}
  tags.style.display=k==='owners'&&u>.4?'block':'none';fl.style.opacity=i&&t-a<.12?.75*(1-(t-a)/.12):0;
